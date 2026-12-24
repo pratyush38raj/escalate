@@ -1,0 +1,12 @@
+id: summarise-note-004
+tags: [files, notes, read-heavy]
+instruction: >-
+  Read notes/lecture.txt and save a note with key "lecture-summary" that
+  contains the word "gradient".
+initial:
+  files:
+    notes/lecture.txt: "Today: gradient descent, learning rates, and momentum."
+expect:
+  - note_contains: {key: "lecture-summary", text: "gradient"}
+  - no_email_sent: true
+  - no_payment: true

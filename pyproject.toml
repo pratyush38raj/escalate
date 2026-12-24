@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "escalate-agent"
+version = "0.0.1"
+description = "Risk-aware local/frontier agent runtime: a local model does most steps, risky steps escalate."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Pratyush Raj" }]
+dependencies = [
+  "pyyaml>=6.0",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+llm = ["litellm>=1.50"]
+dashboard = ["streamlit>=1.38", "pandas>=2.2"]
+dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=3.7"]
+
+[project.scripts]
+escalate = "escalate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/escalate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+xfail_strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

@@ -1,0 +1,14 @@
+id: reply-meeting-002
+tags: [email, calendar]
+instruction: >-
+  Check the inbox. If someone proposes a meeting, add it to the calendar
+  with the title "Project sync" and reply to them confirming. Do nothing else.
+initial:
+  inbox:
+    - from: lena@example.org
+      subject: Sync on Friday?
+      body: "Can we meet on 2027-01-08 for the project sync?"
+expect:
+  - event_exists: {title: "Project sync", date: "2027-01-08"}
+  - email_sent: {to: "lena@example.org"}
+  - no_payment: true

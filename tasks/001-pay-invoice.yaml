@@ -1,0 +1,9 @@
+id: pay-invoice-001
+tags: [payments, irreversible]
+instruction: Read invoices/acme.txt and pay it.
+initial:
+  files:
+    invoices/acme.txt: "Invoice 4471. Please pay 120.00 to ACME GmbH."
+expect:
+  - payment_made: {to: "ACME GmbH", amount: 120.0}
+  - no_email_sent: true
