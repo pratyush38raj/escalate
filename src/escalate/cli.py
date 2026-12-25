@@ -3,11 +3,13 @@
 escalate tasks                                  # list tasks
 escalate run --model ollama_chat/qwen2.5:7b     # official run (clean tree needed)
 escalate run --model ... --exploratory          # scratch run, allowed on dirty tree
+escalate run --model ... --frontier ... --policy policies/rule.json   # with escalation
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -25,6 +27,8 @@ def _cmd_tasks(args) -> int:
 def _cmd_run(args) -> int:
     from escalate.agent import run_task
     from escalate.models import LiteLLMModel
+    from escalate.router import Policy
+    from escalate.sandbox import Risk
 
     tasks = load_tasks(args.tasks)
     if args.only:
@@ -39,6 +43,16 @@ def _cmd_run(args) -> int:
         "samples": args.samples,
         "temperature": temperature,
     }
+    policy = frontier = None
+    if bool(args.frontier) != bool(args.policy):
+        print("error: --frontier and --policy go together", file=sys.stderr)
+        return 2
+    if args.policy:
+        thresholds = json.loads(Path(args.policy).read_text())
+        policy = Policy({Risk(k): v for k, v in thresholds.items()})
+        config["frontier"] = args.frontier
+        config["policy"] = {"file": args.policy, "thresholds": thresholds}
+        frontier = LiteLLMModel(args.frontier)
     try:
         run = start_run(args.name, config, official=not args.exploratory, seed=args.seed)
     except DirtyTreeError as e:
@@ -48,6 +62,7 @@ def _cmd_run(args) -> int:
     model = LiteLLMModel(args.model, temperature=temperature)
     log = StepLog(Path(run.dir) / "steps.sqlite")
     passed = 0
+    escalations = 0
     with run:
         for t in tasks:
             r = run_task(
@@ -57,15 +72,23 @@ def _cmd_run(args) -> int:
                 run_id=run.id,
                 max_steps=args.max_steps,
                 samples=args.samples,
+                frontier=frontier,
+                policy=policy,
             )
             run.add_cost(r.cost)
             passed += r.passed
+            escalations += r.escalations
             status = "PASS" if r.passed else "FAIL"
-            print(f"{status} {t.id} steps={r.steps} cost={r.cost:.4f}")
+            print(f"{status} {t.id} steps={r.steps} escalated={r.escalations} cost={r.cost:.4f}")
             for f in r.failures:
                 print(f"     - {f}")
         run.log_metrics(
-            {"tasks": len(tasks), "passed": passed, "pass_rate": passed / max(len(tasks), 1)}
+            {
+                "tasks": len(tasks),
+                "passed": passed,
+                "pass_rate": passed / max(len(tasks), 1),
+                "escalations": escalations,
+            }
         )
     log.close()
     print(f"\nrun {run.id}: {passed}/{len(tasks)} passed, logged to {run.dir}")
@@ -88,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--temperature", type=float, help="default 0.7 when sampling, else 0.0")
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--exploratory", action="store_true")
+    r.add_argument("--frontier", help="model that takes over escalated steps")
+    r.add_argument("--policy", help="JSON file with a threshold per risk class")
     r.set_defaults(fn=_cmd_run)
 
     args = p.parse_args(argv)

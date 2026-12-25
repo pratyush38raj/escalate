@@ -2,6 +2,8 @@ import json
 
 from escalate.agent import run_task
 from escalate.models import Action, ScriptedModel
+from escalate.router import Policy
+from escalate.sandbox import Risk
 from escalate.steplog import StepLog
 from escalate.tasks import load_tasks
 
@@ -90,3 +92,64 @@ def test_flags_targets_the_request_does_not_name(tasks_dir):
     run_task(task, model, steplog=log, run_id="s3", max_steps=2)
     flags = [json.loads(r["features_json"])["target_in_request"] for r in log.rows("s3")]
     assert flags == [True, False]
+
+
+RULE = Policy({Risk.READ: 0.0, Risk.WRITE: 0.0, Risk.IRREVERSIBLE: None})
+
+
+def test_irreversible_step_goes_to_the_frontier_model(tasks_dir):
+    task = _task(tasks_dir, "pay-invoice-001")
+    local = ScriptedModel(
+        [
+            Action("read_file", {"path": "invoices/acme.txt"}),
+            Action("make_payment", {"to": "ACME", "amount": 12.0}),
+            Action(final="Paid."),
+        ],
+        name="local",
+    )
+    frontier = ScriptedModel(
+        [Action("make_payment", {"to": "ACME GmbH", "amount": 120.0})],
+        name="frontier",
+        cost_per_call=0.01,
+    )
+    log = StepLog()
+    result = run_task(task, local, steplog=log, run_id="e1", frontier=frontier, policy=RULE)
+    assert result.passed
+    assert result.escalations == 1
+    assert abs(result.cost - 0.01) < 1e-9
+    rows = log.rows("e1")
+    assert [r["escalated"] for r in rows] == [0, 1, 0]
+    assert [r["model"] for r in rows] == ["local", "frontier", "local"]
+    features = json.loads(rows[1]["features_json"])
+    assert features["local_wrong"] is True
+    assert features["wrong"] is False
+
+
+def test_low_score_write_escalates_and_high_score_stays_local(tasks_dir):
+    task = _task(tasks_dir, "summarise-note-004")
+    a = Action("write_note", {"key": "k", "text": "a"})
+    b = Action("write_note", {"key": "other", "text": "b"})
+    policy = Policy({Risk.READ: 0.0, Risk.WRITE: 1.0, Risk.IRREVERSIBLE: None})
+    frontier = ScriptedModel([Action(final="done")], name="frontier")
+    log = StepLog()
+    run_task(
+        task,
+        ScriptedModel([a, a, a, a, b, a]),
+        steplog=log,
+        run_id="e2",
+        max_steps=2,
+        samples=3,
+        frontier=frontier,
+        policy=policy,
+    )
+    assert [r["escalated"] for r in log.rows("e2")] == [0, 1]
+
+
+def test_no_policy_means_no_escalation(tasks_dir):
+    task = _task(tasks_dir, "pay-invoice-001")
+    local = ScriptedModel([Action("make_payment", {"to": "ACME GmbH", "amount": 120.0})])
+    frontier = ScriptedModel([], name="frontier")
+    result = run_task(task, local, max_steps=2, frontier=frontier)
+    assert result.passed
+    assert result.escalations == 0
+    assert frontier.calls == 0

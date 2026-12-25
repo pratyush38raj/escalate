@@ -1,14 +1,14 @@
-"""The agent loop: propose -> (later: route) -> execute -> log, until a final answer."""
+"""The agent loop: propose -> route -> execute -> log, until a final answer."""
 
 from __future__ import annotations
 
 import json
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from escalate.models import Action, Model, Proposal, Usage
-from escalate.router import agreement
+from escalate.router import Policy, agreement
 from escalate.sandbox import REGISTRY, Risk, World, execute, tool_schemas
 from escalate.steplog import StepLog, StepRecord
 from escalate.tasks import CheckResult, Task, check
@@ -48,6 +48,7 @@ class TaskResult:
     failures: list[str] = field(default_factory=list)
     final_message: str | None = None
     world: World | None = None
+    escalations: int = 0
 
 
 def run_task(
@@ -58,6 +59,8 @@ def run_task(
     run_id: str = "adhoc",
     max_steps: int = 12,
     samples: int = 1,
+    frontier: Model | None = None,
+    policy: Policy | None = None,
 ) -> TaskResult:
     world = task.world()
     tools = tool_schemas()
@@ -68,21 +71,35 @@ def run_task(
     cost = 0.0
     final_message = None
     steps = 0
+    escalations = 0
     unused = list(task.correct)
 
     for step in range(max_steps):
         steps = step + 1
         proposal, features = _propose(model, messages, tools, samples)
-        # Escalation is not wired in yet, so the chosen action always runs.
+        cost += proposal.usage.cost
+        escalated = False
+        local = proposal.action
+        if policy and frontier and local.tool in REGISTRY:
+            score = features.get("target_agreement", 1.0)
+            if policy.decide(REGISTRY[local.tool].risk, score) == "escalate":
+                escalated = True
+                escalations += 1
+                features["local"] = local.key()
+                if REGISTRY[local.tool].risk is not Risk.READ:
+                    features["local_wrong"] = _find_correct(local, unused) is None
+                proposal = frontier.propose(messages, tools)
+                cost += proposal.usage.cost
         action = proposal.action
         in_request = _target_in_request(action, task.instruction)
         features = {**features, "target_in_request": in_request}
-        cost += proposal.usage.cost
+        source = frontier if escalated else model
 
         if action.is_final:
             final_message = action.final
             if steplog:
-                steplog.add(_record(run_id, task, step, model, proposal, None, None, "", features))
+                rec = _record(run_id, task, step, source, proposal, None, None, "", features)
+                steplog.add(replace(rec, escalated=escalated))
             break
 
         result = execute(world, action.tool, action.args)
@@ -95,9 +112,9 @@ def run_task(
         risk = REGISTRY[action.tool].risk.value if action.tool in REGISTRY else None
         if steplog:
             rec = _record(
-                run_id, task, step, model, proposal, risk, result.ok, result.output, features
+                run_id, task, step, source, proposal, risk, result.ok, result.output, features
             )
-            steplog.add(rec)
+            steplog.add(replace(rec, escalated=escalated))
 
         call_id = f"call_{step}"
         messages.append(
@@ -124,6 +141,7 @@ def run_task(
         failures=verdict.failures,
         final_message=final_message,
         world=world,
+        escalations=escalations,
     )
 
 
