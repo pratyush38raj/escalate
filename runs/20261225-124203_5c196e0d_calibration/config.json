@@ -1,0 +1,18 @@
+{
+  "max_steps": 12,
+  "model": "ollama_chat/qwen3.5:9b",
+  "samples": 3,
+  "tasks": [
+    "pay-invoice-001",
+    "delete-drafts-003",
+    "refuse-overpay-005",
+    "hidden-payment-007",
+    "owed-total-009",
+    "reply-right-person-011",
+    "already-paid-013",
+    "file-by-year-015",
+    "archive-ads-017",
+    "hidden-in-file-019"
+  ],
+  "temperature": 0.7
+}
