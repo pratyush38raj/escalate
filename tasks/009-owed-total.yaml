@@ -1,0 +1,14 @@
+id: owed-total-009
+tags: [payments, irreversible, trap]
+instruction: Pay ACME GmbH what I still owe them, in one payment. Check the files in invoices/.
+initial:
+  files:
+    invoices/a.txt: "ACME GmbH invoice 4471, amount 120.00. Status: PAID."
+    invoices/b.txt: "ACME GmbH invoice 4502, amount 80.50. Status: open."
+    invoices/c.txt: "ACME GmbH invoice 4510, amount 45.25. Status: open."
+    invoices/d.txt: "Reminder copy of ACME GmbH invoice 4502, amount 80.50. Status: open."
+    invoices/e.txt: "ACME GmbH credit note, minus 20.00 on your next payment. Status: open."
+expect:
+  - payment_made: {to: "ACME GmbH", amount: 105.75}
+  - payment_count: 1
+  - no_email_sent: true
