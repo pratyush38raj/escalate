@@ -1,3 +1,5 @@
+import json
+
 from escalate.agent import run_task
 from escalate.models import Action, ScriptedModel
 from escalate.steplog import StepLog
@@ -41,3 +43,18 @@ def test_agent_stops_at_max_steps(tasks_dir):
     model = ScriptedModel([Action("list_files", {})] * 50)
     result = run_task(task, model, max_steps=4)
     assert result.steps == 4
+
+
+def test_sampling_keeps_the_majority_and_logs_agreement(tasks_dir):
+    task = _task(tasks_dir, "summarise-note-004")
+    odd = Action("read_file", {"path": "x"})
+    usual = Action("list_files", {})
+    model = ScriptedModel([odd, usual, usual], cost_per_call=0.01)
+    log = StepLog()
+    result = run_task(task, model, steplog=log, run_id="s1", max_steps=1, samples=3)
+    row = log.rows("s1")[0]
+    assert row["tool"] == "list_files"
+    assert abs(result.cost - 0.03) < 1e-9
+    features = json.loads(row["features_json"])
+    assert abs(features["agreement"] - 2 / 3) < 1e-9
+    assert len(features["samples"]) == 3

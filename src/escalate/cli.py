@@ -29,19 +29,35 @@ def _cmd_run(args) -> int:
     tasks = load_tasks(args.tasks)
     if args.only:
         tasks = [t for t in tasks if t.id in set(args.only)]
-    config = {"model": args.model, "tasks": [t.id for t in tasks], "max_steps": args.max_steps}
+    temperature = args.temperature
+    if temperature is None:
+        temperature = 0.7 if args.samples > 1 else 0.0
+    config = {
+        "model": args.model,
+        "tasks": [t.id for t in tasks],
+        "max_steps": args.max_steps,
+        "samples": args.samples,
+        "temperature": temperature,
+    }
     try:
         run = start_run(args.name, config, official=not args.exploratory, seed=args.seed)
     except DirtyTreeError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 
-    model = LiteLLMModel(args.model)
+    model = LiteLLMModel(args.model, temperature=temperature)
     log = StepLog(Path(run.dir) / "steps.sqlite")
     passed = 0
     with run:
         for t in tasks:
-            r = run_task(t, model, steplog=log, run_id=run.id, max_steps=args.max_steps)
+            r = run_task(
+                t,
+                model,
+                steplog=log,
+                run_id=run.id,
+                max_steps=args.max_steps,
+                samples=args.samples,
+            )
             run.add_cost(r.cost)
             passed += r.passed
             status = "PASS" if r.passed else "FAIL"
@@ -68,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--name", default="baseline")
     r.add_argument("--only", nargs="*")
     r.add_argument("--max-steps", type=int, default=12)
+    r.add_argument("--samples", type=int, default=1, help="proposals per step")
+    r.add_argument("--temperature", type=float, help="default 0.7 when sampling, else 0.0")
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--exploratory", action="store_true")
     r.set_defaults(fn=_cmd_run)
