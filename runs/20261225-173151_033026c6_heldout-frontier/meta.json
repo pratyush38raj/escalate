@@ -1,0 +1,24 @@
+{
+  "cost": 0.828876,
+  "duration_s": 262.074,
+  "finished_at": "2026-12-25T17:36:13.917430+00:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "sha": "033026c6c32ee6870c0c300ef024a71c0d53a38b",
+    "short": "033026c6"
+  },
+  "name": "heldout-frontier",
+  "official": true,
+  "packages": {
+    "escalate-agent": "0.0.1",
+    "litellm": "1.115.0",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "seed": 0,
+  "started_at": "2026-12-25T17:31:51.828187+00:00",
+  "status": "ok"
+}
