@@ -1,0 +1,24 @@
+{
+  "cost": 0.0,
+  "duration_s": 380.895,
+  "finished_at": "2026-12-25T02:47:42.201355+00:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "sha": "a55f997f87d28a96554201f226e603899569b087",
+    "short": "a55f997f"
+  },
+  "name": "local-baseline",
+  "official": true,
+  "packages": {
+    "escalate-agent": "0.0.1",
+    "litellm": "1.115.0",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "seed": 0,
+  "started_at": "2026-12-25T02:41:21.287610+00:00",
+  "status": "ok"
+}
