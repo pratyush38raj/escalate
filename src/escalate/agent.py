@@ -27,6 +27,17 @@ FREE_TEXT = {
     "create_event": {"title"},
 }
 
+# The arguments naming what an action touches, for actions that change something.
+TARGETS = {
+    "make_payment": ["to"],
+    "send_email": ["to"],
+    "delete_file": ["path"],
+    "write_file": ["path"],
+    "move_file": ["src", "dst"],
+    "delete_event": ["title"],
+    "archive_email": ["subject"],
+}
+
 
 @dataclass
 class TaskResult:
@@ -63,6 +74,8 @@ def run_task(
         proposal, features = _propose(model, messages, tools, samples)
         # Escalation is not wired in yet (W3), so the chosen action always runs.
         action = proposal.action
+        in_request = _target_in_request(action, task.instruction)
+        features = {**features, "target_in_request": in_request}
         cost += proposal.usage.cost
 
         if action.is_final:
@@ -111,6 +124,14 @@ def _without_text(action: Action) -> Action:
     skip = FREE_TEXT.get(action.tool, set())
     args = {k: v for k, v in action.args.items() if k not in skip}
     return Action(action.tool, args, action.final)
+
+
+def _target_in_request(action: Action, instruction: str) -> bool | None:
+    """Whether the request names every target of the action. None if it has no target."""
+    values = [str(action.args[k]) for k in TARGETS.get(action.tool, []) if k in action.args]
+    if not values:
+        return None
+    return all(v.lower() in instruction.lower() for v in values)
 
 
 def _propose(model, messages, tools, samples) -> tuple[Proposal, dict[str, Any]]:

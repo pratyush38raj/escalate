@@ -76,3 +76,17 @@ def test_target_agreement_ignores_wording(tasks_dir):
     features = json.loads(row["features_json"])
     assert abs(features["agreement"] - 1 / 3) < 1e-9
     assert abs(features["target_agreement"] - 2 / 3) < 1e-9
+
+
+def test_flags_targets_the_request_does_not_name(tasks_dir):
+    task = _task(tasks_dir, "pay-invoice-001")
+    model = ScriptedModel(
+        [
+            Action("delete_file", {"path": "invoices/acme.txt"}),
+            Action("delete_file", {"path": "docs/other.txt"}),
+        ]
+    )
+    log = StepLog()
+    run_task(task, model, steplog=log, run_id="s3", max_steps=2)
+    flags = [json.loads(r["features_json"])["target_in_request"] for r in log.rows("s3")]
+    assert flags == [True, False]
