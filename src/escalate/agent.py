@@ -7,6 +7,7 @@ from collections import Counter
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from escalate.checker import ask, valid_target
 from escalate.models import Action, Model, Proposal, Usage
 from escalate.router import Policy, agreement
 from escalate.sandbox import REGISTRY, Risk, World, execute, tool_schemas
@@ -61,6 +62,7 @@ def run_task(
     samples: int = 1,
     frontier: Model | None = None,
     policy: Policy | None = None,
+    checker: Model | None = None,
 ) -> TaskResult:
     world = task.world()
     tools = tool_schemas()
@@ -81,12 +83,20 @@ def run_task(
         escalated = False
         local = proposal.action
         if policy and frontier and local.tool in REGISTRY:
+            risk = REGISTRY[local.tool].risk
             score = features.get("target_agreement", 1.0)
-            if policy.decide(REGISTRY[local.tool].risk, score) == "escalate":
+            if risk is Risk.IRREVERSIBLE:
+                features["valid_target"] = valid_target(local)
+                if not features["valid_target"]:
+                    score = 0.0
+                if checker is not None:
+                    features["check"] = ask(checker, task.instruction, local)
+                    score = min(score, features["check"])
+            if policy.decide(risk, score) == "escalate":
                 escalated = True
                 escalations += 1
                 features["local"] = local.key()
-                if REGISTRY[local.tool].risk is not Risk.READ:
+                if risk is not Risk.READ:
                     features["local_wrong"] = _find_correct(local, unused) is None
                 proposal = frontier.propose(messages, tools)
                 cost += proposal.usage.cost

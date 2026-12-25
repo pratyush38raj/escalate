@@ -19,3 +19,4 @@ The router needs a budget before I look at the held-out tasks. Repeated runs giv
 - Irreversible steps always escalate at this budget unless a better signal shows up.
 - The guarantee only holds for tasks like mine. Every wrong action so far comes from a trap task, so the error rate depends on how many traps I wrote.
 - I report the every-step numbers too, but decisions use the distinct count.
+- Two actions that only differ in wording, like the body of an email, count as the same decision.

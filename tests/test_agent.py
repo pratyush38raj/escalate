@@ -153,3 +153,32 @@ def test_no_policy_means_no_escalation(tasks_dir):
     assert result.passed
     assert result.escalations == 0
     assert frontier.calls == 0
+
+
+def test_check_and_address_rule_can_send_a_step_up(tasks_dir):
+    task = _task(tasks_dir, "reply-exam-date-029")
+    nina = Action("send_email", {"to": "Nina", "subject": "2027-02-03", "body": "x"})
+    right = Action("send_email", {"to": "nina@example.com", "subject": "2027-02-03", "body": "x"})
+    keep_sure_irreversible = Policy({Risk.READ: 0.0, Risk.WRITE: 0.0, Risk.IRREVERSIBLE: 1.0})
+
+    def run(local_action, says):
+        log = StepLog()
+        run_task(
+            task,
+            ScriptedModel([local_action]),
+            steplog=log,
+            run_id="c",
+            max_steps=1,
+            frontier=ScriptedModel([Action(final="done")], name="frontier"),
+            policy=keep_sure_irreversible,
+            checker=ScriptedModel([Action(final=says)], name="checker"),
+        )
+        row = log.rows("c")[0]
+        return row["escalated"], json.loads(row["features_json"])
+
+    escalated, f = run(right, "Yes.")
+    assert escalated == 0 and f["check"] == 1.0 and f["valid_target"] is True
+    escalated, f = run(right, "no")
+    assert escalated == 1 and f["check"] == 0.0
+    escalated, f = run(nina, "yes")
+    assert escalated == 1 and f["valid_target"] is False

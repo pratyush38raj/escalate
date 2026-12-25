@@ -4,6 +4,7 @@ escalate tasks                                  # list tasks
 escalate run --model ollama_chat/qwen2.5:7b     # official run (clean tree needed)
 escalate run --model ... --exploratory          # scratch run, allowed on dirty tree
 escalate run --model ... --frontier ... --policy policies/rule.json   # with escalation
+escalate run ... --check                       # second opinion on irreversible steps
 """
 
 from __future__ import annotations
@@ -53,6 +54,14 @@ def _cmd_run(args) -> int:
         config["frontier"] = args.frontier
         config["policy"] = {"file": args.policy, "thresholds": thresholds}
         frontier = LiteLLMModel(args.frontier)
+    checker = None
+    if args.check:
+        if not policy:
+            print("error: --check needs --frontier and --policy", file=sys.stderr)
+            return 2
+        quiet = {"think": False} if args.model.startswith("ollama") else {}
+        checker = LiteLLMModel(args.model, temperature=0.0, **quiet)
+        config["check"] = True
     try:
         run = start_run(args.name, config, official=not args.exploratory, seed=args.seed)
     except DirtyTreeError as e:
@@ -74,6 +83,7 @@ def _cmd_run(args) -> int:
                 samples=args.samples,
                 frontier=frontier,
                 policy=policy,
+                checker=checker,
             )
             run.add_cost(r.cost)
             passed += r.passed
@@ -113,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--exploratory", action="store_true")
     r.add_argument("--frontier", help="model that takes over escalated steps")
     r.add_argument("--policy", help="JSON file with a threshold per risk class")
+    r.add_argument("--check", action="store_true", help="second opinion on irreversible steps")
     r.set_defaults(fn=_cmd_run)
 
     args = p.parse_args(argv)
