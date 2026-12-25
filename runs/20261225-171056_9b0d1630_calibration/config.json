@@ -1,0 +1,18 @@
+{
+  "max_steps": 12,
+  "model": "ollama_chat/qwen3.5:9b",
+  "samples": 3,
+  "tasks": [
+    "pay-club-fees-061",
+    "delete-old-logs-063",
+    "cancelled-meetings-065",
+    "rent-reminders-067",
+    "repair-bill-069",
+    "clear-cache-071",
+    "dinner-debts-073",
+    "book-club-off-075",
+    "share-exam-dates-077",
+    "copyshop-invoice-079"
+  ],
+  "temperature": 0.7
+}

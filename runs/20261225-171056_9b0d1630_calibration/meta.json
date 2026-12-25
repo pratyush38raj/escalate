@@ -1,0 +1,24 @@
+{
+  "cost": 0.0,
+  "duration_s": 609.005,
+  "finished_at": "2026-12-25T17:21:05.012487+00:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "sha": "9b0d1630b8bc30b094592f705f6e91a95d714e5c",
+    "short": "9b0d1630"
+  },
+  "name": "calibration",
+  "official": true,
+  "packages": {
+    "escalate-agent": "0.0.1",
+    "litellm": "1.115.0",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "seed": 0,
+  "started_at": "2026-12-25T17:10:56.003576+00:00",
+  "status": "ok"
+}
