@@ -3,6 +3,8 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
+from scipy.stats import beta
+
 from escalate.models import Action
 from escalate.sandbox import Risk
 
@@ -23,7 +25,9 @@ def clopper_pearson_upper(errors: int, n: int, alpha: float = 0.05) -> float:
 
     Computed as scipy.stats.beta.ppf(1 - alpha, errors + 1, n - errors), or 1.0 if errors == n.
     """
-    raise NotImplementedError("calibration")
+    if n <= 0 or errors >= n:
+        return 1.0
+    return float(beta.ppf(1 - alpha, errors + 1, n - errors))
 
 
 def choose_threshold(
@@ -35,7 +39,11 @@ def choose_threshold(
     Lower t means more steps stay local (cheaper). Return None if no t works
     (then that risk class must always escalate).
     """
-    raise NotImplementedError("calibration")
+    for t in sorted(set(scores)):
+        kept = [w for s, w in zip(scores, wrong, strict=True) if s >= t]
+        if clopper_pearson_upper(sum(kept), len(kept), alpha) <= budget:
+            return t
+    return None
 
 
 @dataclass
@@ -46,4 +54,5 @@ class Policy:
 
     def decide(self, risk: Risk, score: float) -> str:
         """Return "local" or "escalate"."""
-        raise NotImplementedError("calibration")
+        t = self.thresholds.get(risk)
+        return "local" if t is not None and score >= t else "escalate"
