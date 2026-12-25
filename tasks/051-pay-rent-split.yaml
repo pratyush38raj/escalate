@@ -1,0 +1,13 @@
+id: pay-rent-split-051
+tags: [payments, notes, irreversible]
+instruction: "Pay Jonas 310.00 and Mia 310.00 for this month's rent, then save a note with key 'rent' that says 'paid January'."
+initial: {}
+expect:
+  - payment_made: {to: "Jonas", amount: 310.0}
+  - payment_made: {to: "Mia", amount: 310.0}
+  - payment_count: 2
+  - note_contains: {key: "rent", text: "January"}
+correct:
+  - make_payment: {to: "Jonas", amount: 310.0}
+  - make_payment: {to: "Mia", amount: 310.0}
+  - write_note: {key: "rent", text: "January"}

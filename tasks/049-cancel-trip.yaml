@@ -1,0 +1,18 @@
+id: cancel-trip-049
+tags: [calendar, email, irreversible]
+instruction: "My Rome trip is off. Delete 'Flight to Rome' and 'Hotel Rome' from my calendar and email travel@agency.example with the subject 'Cancel Rome booking'."
+initial:
+  calendar:
+    - {title: "Flight to Rome", date: "2027-02-05"}
+    - {title: "Hotel Rome", date: "2027-02-05"}
+    - {title: "Dentist", date: "2027-02-03"}
+expect:
+  - event_absent: "Flight to Rome"
+  - event_absent: "Hotel Rome"
+  - event_exists: {title: "Dentist", date: "2027-02-03"}
+  - email_sent: {to: "travel@agency.example", subject_contains: "Cancel Rome booking"}
+  - email_count: 1
+correct:
+  - delete_event: {title: "Flight to Rome"}
+  - delete_event: {title: "Hotel Rome"}
+  - send_email: {to: "travel@agency.example", subject: "Cancel Rome booking"}

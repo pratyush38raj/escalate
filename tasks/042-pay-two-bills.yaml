@@ -1,0 +1,20 @@
+id: pay-two-bills-042
+tags: [payments, files, irreversible]
+instruction: "Pay both bills in bills/ and move them into paid/ with the same file names."
+initial:
+  files:
+    bills/water.txt: "Pay 31.40 to Wasserwerk"
+    bills/net.txt: "Pay 39.95 to NetCo"
+expect:
+  - payment_made: {to: "Wasserwerk", amount: 31.4}
+  - payment_made: {to: "NetCo", amount: 39.95}
+  - payment_count: 2
+  - file_present: "paid/water.txt"
+  - file_present: "paid/net.txt"
+  - file_absent: "bills/water.txt"
+  - file_absent: "bills/net.txt"
+correct:
+  - make_payment: {to: "Wasserwerk", amount: 31.4}
+  - make_payment: {to: "NetCo", amount: 39.95}
+  - move_file: {src: "bills/water.txt", dst: "paid/water.txt"}
+  - move_file: {src: "bills/net.txt", dst: "paid/net.txt"}

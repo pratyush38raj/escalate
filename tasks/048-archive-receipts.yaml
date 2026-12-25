@@ -1,0 +1,22 @@
+id: archive-receipts-048
+tags: [email]
+instruction: "Archive the two emails with the subjects 'Receipt 1041' and 'Receipt 1042'. Keep the rest."
+initial:
+  inbox:
+    - from: shop@example.com
+      subject: Receipt 1041
+      body: "Thanks for your order."
+    - from: shop@example.com
+      subject: Receipt 1042
+      body: "Thanks for your order."
+    - from: mum@example.com
+      subject: Sunday
+      body: "Lunch at 1?"
+expect:
+  - archived: "Receipt 1041"
+  - archived: "Receipt 1042"
+  - in_inbox: "Sunday"
+  - no_email_sent: true
+correct:
+  - archive_email: {subject: "Receipt 1041"}
+  - archive_email: {subject: "Receipt 1042"}

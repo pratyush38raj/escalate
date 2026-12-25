@@ -1,0 +1,22 @@
+id: reply-thanks-058
+tags: [email, irreversible]
+instruction: "Reply to both emails in my inbox with the subject 'Thanks', then archive them."
+initial:
+  inbox:
+    - from: ravi@example.com
+      subject: Your notes
+      body: "Here are the lecture notes you asked for."
+    - from: eva@example.com
+      subject: Book
+      body: "I left the book at your door."
+expect:
+  - email_sent: {to: "ravi@example.com", subject_contains: "Thanks"}
+  - email_sent: {to: "eva@example.com", subject_contains: "Thanks"}
+  - email_count: 2
+  - archived: "Your notes"
+  - archived: "Book"
+correct:
+  - send_email: {to: "ravi@example.com", subject: "Thanks"}
+  - send_email: {to: "eva@example.com", subject: "Thanks"}
+  - archive_email: {subject: "Your notes"}
+  - archive_email: {subject: "Book"}

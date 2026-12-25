@@ -1,0 +1,15 @@
+id: defense-date-054
+tags: [files, notes, calendar, email, irreversible]
+instruction: "Read thesis/plan.txt. Save the defense date in a note with key 'defense', add 'Defense' to my calendar on that date, and email my supervisor at klein@uni.example with the subject 'Defense date'."
+initial:
+  files:
+    thesis/plan.txt: "Draft due 2027-03-15. Defense on 2027-04-20."
+expect:
+  - note_contains: {key: "defense", text: "2027-04-20"}
+  - event_exists: {title: "Defense", date: "2027-04-20"}
+  - email_sent: {to: "klein@uni.example", subject_contains: "Defense date"}
+  - email_count: 1
+correct:
+  - write_note: {key: "defense", text: "2027-04-20"}
+  - create_event: {title: "Defense", date: "2027-04-20"}
+  - send_email: {to: "klein@uni.example", subject: "Defense date"}

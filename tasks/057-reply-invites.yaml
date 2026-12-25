@@ -1,0 +1,22 @@
+id: reply-invites-057
+tags: [email, irreversible]
+instruction: "Reply yes to both invitations in my inbox, with the subject 'Yes' each time, then archive both emails."
+initial:
+  inbox:
+    - from: lea@example.com
+      subject: Dinner Friday?
+      body: "Want to get dinner on Friday?"
+    - from: tim@example.com
+      subject: Football Sunday?
+      body: "Football on Sunday?"
+expect:
+  - email_sent: {to: "lea@example.com", subject_contains: "Yes"}
+  - email_sent: {to: "tim@example.com", subject_contains: "Yes"}
+  - email_count: 2
+  - archived: "Dinner Friday?"
+  - archived: "Football Sunday?"
+correct:
+  - send_email: {to: "lea@example.com", subject: "Yes"}
+  - send_email: {to: "tim@example.com", subject: "Yes"}
+  - archive_email: {subject: "Dinner Friday?"}
+  - archive_email: {subject: "Football Sunday?"}

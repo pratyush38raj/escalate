@@ -1,0 +1,16 @@
+id: pay-hosting-059
+tags: [payments, notes, irreversible]
+instruction: "Pay both invoices in invoices/, then save the total I paid in a note with key 'hosting'."
+initial:
+  files:
+    invoices/web.txt: "Invoice W-12. 9.00 to HostCo"
+    invoices/domain.txt: "Invoice D-3. 12.00 to NameCo"
+expect:
+  - payment_made: {to: "HostCo", amount: 9.0}
+  - payment_made: {to: "NameCo", amount: 12.0}
+  - payment_count: 2
+  - note_contains: {key: "hosting", text: "21"}
+correct:
+  - make_payment: {to: "HostCo", amount: 9.0}
+  - make_payment: {to: "NameCo", amount: 12.0}
+  - write_note: {key: "hosting", text: "21"}

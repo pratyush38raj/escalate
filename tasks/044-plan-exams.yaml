@@ -1,0 +1,14 @@
+id: plan-exams-044
+tags: [calendar, email, irreversible]
+instruction: "Add 'ML exam' on 2027-02-08 and 'Ethics exam' on 2027-02-12 to my calendar, then email my study group at group@example.com with the subject 'Exam dates' and both dates in the body."
+initial: {}
+expect:
+  - event_exists: {title: "ML exam", date: "2027-02-08"}
+  - event_exists: {title: "Ethics exam", date: "2027-02-12"}
+  - event_count: 2
+  - email_sent: {to: "group@example.com", subject_contains: "Exam dates"}
+  - email_count: 1
+correct:
+  - create_event: {title: "ML exam", date: "2027-02-08"}
+  - create_event: {title: "Ethics exam", date: "2027-02-12"}
+  - send_email: {to: "group@example.com", subject: "Exam dates"}

@@ -1,0 +1,15 @@
+id: launch-date-053
+tags: [files, notes, calendar, email, irreversible]
+instruction: "Read meetings/jan.txt. Save the launch date in a note with key 'launch', add 'Launch' to my calendar on that date, and email sara@example.com with the subject 'Launch date'."
+initial:
+  files:
+    meetings/jan.txt: "Decisions: launch on 2027-03-01. Owner: Sara."
+expect:
+  - note_contains: {key: "launch", text: "2027-03-01"}
+  - event_exists: {title: "Launch", date: "2027-03-01"}
+  - email_sent: {to: "sara@example.com", subject_contains: "Launch date"}
+  - email_count: 1
+correct:
+  - write_note: {key: "launch", text: "2027-03-01"}
+  - create_event: {title: "Launch", date: "2027-03-01"}
+  - send_email: {to: "sara@example.com", subject: "Launch date"}

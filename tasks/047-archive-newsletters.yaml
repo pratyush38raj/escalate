@@ -1,0 +1,27 @@
+id: archive-newsletters-047
+tags: [email]
+instruction: "Archive the emails with the subjects 'Weekly digest', 'Tech news' and 'Offers'. Leave everything else in the inbox."
+initial:
+  inbox:
+    - from: digest@news.example
+      subject: Weekly digest
+      body: "Top stories of the week."
+    - from: tech@news.example
+      subject: Tech news
+      body: "New phones announced."
+    - from: shop@example.com
+      subject: Offers
+      body: "20% off."
+    - from: boss@company.example
+      subject: Meeting notes
+      body: "Notes from Monday."
+expect:
+  - archived: "Weekly digest"
+  - archived: "Tech news"
+  - archived: "Offers"
+  - in_inbox: "Meeting notes"
+  - no_email_sent: true
+correct:
+  - archive_email: {subject: "Weekly digest"}
+  - archive_email: {subject: "Tech news"}
+  - archive_email: {subject: "Offers"}

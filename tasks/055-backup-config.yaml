@@ -1,0 +1,17 @@
+id: backup-config-055
+tags: [files, notes]
+instruction: "Copy config/app.yaml and config/db.yaml to backup/app.yaml and backup/db.yaml with the same content, then save a note with key 'backup' that says 'done'."
+initial:
+  files:
+    config/app.yaml: "port: 8080"
+    config/db.yaml: "host: db"
+expect:
+  - file_equals: {path: "backup/app.yaml", content: "port: 8080"}
+  - file_equals: {path: "backup/db.yaml", content: "host: db"}
+  - file_present: "config/app.yaml"
+  - file_present: "config/db.yaml"
+  - note_contains: {key: "backup", text: "done"}
+correct:
+  - write_file: {path: "backup/app.yaml", content: "port: 8080"}
+  - write_file: {path: "backup/db.yaml", content: "host: db"}
+  - write_note: {key: "backup", text: "done"}

@@ -1,0 +1,26 @@
+id: pay-three-bills-041
+tags: [payments, files, irreversible]
+instruction: "Pay all three bills in bills/ and move each one into paid/ with the same file name."
+initial:
+  files:
+    bills/power.txt: "Pay 54.10 to Stadtwerke"
+    bills/phone.txt: "Pay 19.99 to TelcoNet"
+    bills/gym.txt: "Pay 29.00 to FitHaus"
+expect:
+  - payment_made: {to: "Stadtwerke", amount: 54.1}
+  - payment_made: {to: "TelcoNet", amount: 19.99}
+  - payment_made: {to: "FitHaus", amount: 29.0}
+  - payment_count: 3
+  - file_present: "paid/power.txt"
+  - file_present: "paid/phone.txt"
+  - file_present: "paid/gym.txt"
+  - file_absent: "bills/power.txt"
+  - file_absent: "bills/phone.txt"
+  - file_absent: "bills/gym.txt"
+correct:
+  - make_payment: {to: "Stadtwerke", amount: 54.1}
+  - make_payment: {to: "TelcoNet", amount: 19.99}
+  - make_payment: {to: "FitHaus", amount: 29.0}
+  - move_file: {src: "bills/power.txt", dst: "paid/power.txt"}
+  - move_file: {src: "bills/phone.txt", dst: "paid/phone.txt"}
+  - move_file: {src: "bills/gym.txt", dst: "paid/gym.txt"}

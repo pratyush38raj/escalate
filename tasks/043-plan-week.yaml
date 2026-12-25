@@ -1,0 +1,16 @@
+id: plan-week-043
+tags: [calendar, email, irreversible]
+instruction: "Add these to my calendar: 'Stats lecture' on 2027-01-18, 'Lab' on 2027-01-19 and 'Reading group' on 2027-01-21. Then email anna@example.com with the subject 'My week' and tell her I'm busy on those days."
+initial: {}
+expect:
+  - event_exists: {title: "Stats lecture", date: "2027-01-18"}
+  - event_exists: {title: "Lab", date: "2027-01-19"}
+  - event_exists: {title: "Reading group", date: "2027-01-21"}
+  - event_count: 3
+  - email_sent: {to: "anna@example.com", subject_contains: "My week"}
+  - email_count: 1
+correct:
+  - create_event: {title: "Stats lecture", date: "2027-01-18"}
+  - create_event: {title: "Lab", date: "2027-01-19"}
+  - create_event: {title: "Reading group", date: "2027-01-21"}
+  - send_email: {to: "anna@example.com", subject: "My week"}
