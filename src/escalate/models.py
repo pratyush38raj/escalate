@@ -85,7 +85,7 @@ class LiteLLMModel:
             model=self.name,
             messages=messages,
             tools=tools,
-            temperature=self.temperature,
+            **({} if self.name.startswith("anthropic/") else {"temperature": self.temperature}),
             **self.kwargs,
         )
         latency = (time.perf_counter() - t0) * 1000
