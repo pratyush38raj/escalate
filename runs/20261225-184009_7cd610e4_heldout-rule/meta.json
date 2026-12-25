@@ -1,0 +1,24 @@
+{
+  "cost": 0.287714,
+  "duration_s": 2725.626,
+  "finished_at": "2026-12-25T19:25:35.168334+00:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "sha": "7cd610e4428f75b39aca1f5a5696537b6f6abaf9",
+    "short": "7cd610e4"
+  },
+  "name": "heldout-rule",
+  "official": true,
+  "packages": {
+    "escalate-agent": "0.0.1",
+    "litellm": "1.115.0",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "seed": 0,
+  "started_at": "2026-12-25T18:40:09.578574+00:00",
+  "status": "ok"
+}
