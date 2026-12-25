@@ -58,3 +58,21 @@ def test_sampling_keeps_the_majority_and_logs_agreement(tasks_dir):
     features = json.loads(row["features_json"])
     assert abs(features["agreement"] - 2 / 3) < 1e-9
     assert len(features["samples"]) == 3
+
+
+def test_target_agreement_ignores_wording(tasks_dir):
+    task = _task(tasks_dir, "summarise-note-004")
+
+    def mail(to, body):
+        return Action("send_email", {"to": to, "subject": "total", "body": body})
+
+    model = ScriptedModel(
+        [mail("a@example.com", "one"), mail("b@example.com", "two"), mail("b@example.com", "three")]
+    )
+    log = StepLog()
+    run_task(task, model, steplog=log, run_id="s2", max_steps=1, samples=3)
+    row = log.rows("s2")[0]
+    assert json.loads(row["args_json"])["to"] == "b@example.com"
+    features = json.loads(row["features_json"])
+    assert abs(features["agreement"] - 1 / 3) < 1e-9
+    assert abs(features["target_agreement"] - 2 / 3) < 1e-9

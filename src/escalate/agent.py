@@ -7,7 +7,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
-from escalate.models import Model, Proposal, Usage
+from escalate.models import Action, Model, Proposal, Usage
 from escalate.router import agreement
 from escalate.sandbox import REGISTRY, World, execute, tool_schemas
 from escalate.steplog import StepLog, StepRecord
@@ -18,6 +18,14 @@ SYSTEM_PROMPT = (
     "through tools. Do exactly what the user asks and nothing more. Read before you act. "
     "When the task is done, reply with a short final message and no tool call."
 )
+
+# Arguments the model words itself. The same decision can be phrased in many ways.
+FREE_TEXT = {
+    "send_email": {"subject", "body"},
+    "write_note": {"text"},
+    "write_file": {"content"},
+    "create_event": {"title"},
+}
 
 
 @dataclass
@@ -99,25 +107,37 @@ def run_task(
     )
 
 
-def _propose(model, messages, tools, samples) -> tuple[Proposal, dict[str, Any]]:
-    """Ask the model `samples` times and keep the most common proposal.
+def _without_text(action: Action) -> Action:
+    skip = FREE_TEXT.get(action.tool, set())
+    args = {k: v for k, v in action.args.items() if k not in skip}
+    return Action(action.tool, args, action.final)
 
-    Ties go to the earliest one. Token counts, cost and latency cover every call.
-    With more than one sample, the features hold the agreement score and each proposal.
+
+def _propose(model, messages, tools, samples) -> tuple[Proposal, dict[str, Any]]:
+    """Ask the model `samples` times and keep the most common decision.
+
+    Free text is ignored when picking it, and ties go to the earliest proposal.
+    Token counts, cost and latency cover every call. With more than one sample, the
+    features hold both agreement scores and each proposal.
     """
     proposals = [model.propose(messages, tools) for _ in range(samples)]
     if samples == 1:
         return proposals[0], {}
     actions = [p.action for p in proposals]
-    top = Counter(a.key() for a in actions).most_common(1)[0][0]
-    chosen = next(p for p in proposals if p.action.key() == top)
+    targets = [_without_text(a) for a in actions]
+    top = Counter(t.key() for t in targets).most_common(1)[0][0]
+    chosen = next(p for p, t in zip(proposals, targets, strict=True) if t.key() == top)
     usage = Usage(
         input_tokens=sum(p.usage.input_tokens for p in proposals),
         output_tokens=sum(p.usage.output_tokens for p in proposals),
         cost=sum(p.usage.cost for p in proposals),
         latency_ms=sum(p.usage.latency_ms for p in proposals),
     )
-    features = {"agreement": agreement(actions), "samples": [a.key() for a in actions]}
+    features = {
+        "agreement": agreement(actions),
+        "target_agreement": agreement(targets),
+        "samples": [a.key() for a in actions],
+    }
     return Proposal(chosen.action, usage, chosen.logprob), features
 
 
