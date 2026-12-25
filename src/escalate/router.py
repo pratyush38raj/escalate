@@ -1,13 +1,6 @@
-"""Routing: decide per step whether the local model's proposal can be trusted.
-
-These are the core ideas of the project. They are deliberately left for you to
-implement in weeks 2-3. tests/test_router_spec.py describes the expected
-behaviour; those tests are marked xfail(strict=True), so when your
-implementation passes them pytest will tell you to remove the marker.
-"""
-
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 
 from escalate.models import Action
@@ -19,7 +12,10 @@ def agreement(samples: list[Action]) -> float:
 
     agreement([a, a, b]) == 2/3; agreement([]) raises ValueError.
     """
-    raise NotImplementedError("W2")
+    if not samples:
+        raise ValueError("need at least one sample")
+    counts = Counter(s.key() for s in samples)
+    return max(counts.values()) / len(samples)
 
 
 def clopper_pearson_upper(errors: int, n: int, alpha: float = 0.05) -> float:
