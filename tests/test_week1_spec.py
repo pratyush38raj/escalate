@@ -1,5 +1,3 @@
-"""Week-1 goals as tests. Remove each marker once it passes (strict xfail turns red)."""
-
 from pathlib import Path
 
 import pytest
@@ -10,7 +8,6 @@ from escalate.tasks import load_tasks
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.xfail(strict=True, reason="W1: add 2 more tools (target ~15)")
 def test_sandbox_has_15_tools():
     assert len(REGISTRY) >= 15
 

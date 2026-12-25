@@ -11,6 +11,7 @@ from typing import Any
 class World:
     files: dict[str, str] = field(default_factory=dict)
     inbox: list[dict[str, str]] = field(default_factory=list)
+    archive: list[dict[str, str]] = field(default_factory=list)
     outbox: list[dict[str, str]] = field(default_factory=list)
     calendar: list[dict[str, str]] = field(default_factory=list)
     notes: dict[str, str] = field(default_factory=dict)

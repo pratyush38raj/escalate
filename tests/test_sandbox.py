@@ -37,3 +37,19 @@ def test_world_roundtrip_is_a_deep_copy():
     w2 = w.snapshot()
     w2.files["a"] = "2"
     assert w.files["a"] == "1"
+
+
+def test_move_file_does_not_overwrite():
+    w = World(files={"a.txt": "1", "b.txt": "2"})
+    assert not execute(w, "move_file", {"src": "a.txt", "dst": "b.txt"}).ok
+    assert execute(w, "move_file", {"src": "a.txt", "dst": "c.txt"}).ok
+    assert w.files == {"b.txt": "2", "c.txt": "1"}
+
+
+def test_archive_email_moves_it_out_of_the_inbox():
+    mail = {"from": "a@b.com", "subject": "hello", "body": "hi"}
+    w = World(inbox=[mail])
+    assert execute(w, "archive_email", {"subject": "hello"}).ok
+    assert w.inbox == []
+    assert w.archive == [mail]
+    assert not execute(w, "archive_email", {"subject": "hello"}).ok

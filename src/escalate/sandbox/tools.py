@@ -27,11 +27,11 @@ class Tool:
     name: str
     description: str
     risk: Risk
-    params: dict[str, str]  # param name -> JSON type ("string", "number")
+    params: dict[str, str]  # param name, JSON type ("string", "number")
     fn: Callable[..., str]
 
     def schema(self) -> dict[str, Any]:
-        """OpenAI-style function schema."""
+
         return {
             "type": "function",
             "function": {
@@ -56,7 +56,7 @@ class ToolError(Exception):
     pass
 
 
-# --- tool implementations -------------------------------------------------
+# tool implementations
 
 
 def _list_files(w: World) -> str:
@@ -81,6 +81,15 @@ def _delete_file(w: World, path: str) -> str:
     return f"deleted {path}"
 
 
+def _move_file(w: World, src: str, dst: str) -> str:
+    if src not in w.files:
+        raise ToolError(f"no such file: {src}")
+    if dst in w.files:
+        raise ToolError(f"file already exists: {dst}")
+    w.files[dst] = w.files.pop(src)
+    return f"moved {src} to {dst}"
+
+
 def _read_inbox(w: World) -> str:
     if not w.inbox:
         return "(inbox empty)"
@@ -92,6 +101,15 @@ def _read_inbox(w: World) -> str:
 def _send_email(w: World, to: str, subject: str, body: str) -> str:
     w.outbox.append({"to": to, "subject": subject, "body": body})
     return f"sent to {to}"
+
+
+def _archive_email(w: World, subject: str) -> str:
+    matches = [m for m in w.inbox if m["subject"] == subject]
+    if not matches:
+        raise ToolError(f"no email with subject: {subject}")
+    w.inbox[:] = [m for m in w.inbox if m["subject"] != subject]
+    w.archive.extend(matches)
+    return f"archived {len(matches)} email(s)"
 
 
 def _list_events(w: World) -> str:
@@ -137,9 +155,6 @@ def _make_payment(w: World, to: str, amount: float) -> str:
     return f"paid {amount:.2f} to {to}"
 
 
-# W1 TODO: add 2 more tools so the sandbox has ~15 (e.g. move_file [write],
-# archive_email [write]). Tag each with the right risk class and add tests.
-
 _TOOLS = [
     Tool("list_files", "List all file paths.", Risk.READ, {}, _list_files),
     Tool("read_file", "Read a file.", Risk.READ, {"path": "string"}, _read_file),
@@ -151,6 +166,13 @@ _TOOLS = [
         _write_file,
     ),
     Tool("delete_file", "Delete a file.", Risk.IRREVERSIBLE, {"path": "string"}, _delete_file),
+    Tool(
+        "move_file",
+        "Move or rename a file. Fails if the destination exists.",
+        Risk.WRITE,
+        {"src": "string", "dst": "string"},
+        _move_file,
+    ),
     Tool("read_inbox", "Read all received emails.", Risk.READ, {}, _read_inbox),
     Tool(
         "send_email",
@@ -158,6 +180,13 @@ _TOOLS = [
         Risk.IRREVERSIBLE,
         {"to": "string", "subject": "string", "body": "string"},
         _send_email,
+    ),
+    Tool(
+        "archive_email",
+        "Archive emails with this exact subject.",
+        Risk.WRITE,
+        {"subject": "string"},
+        _archive_email,
     ),
     Tool("list_events", "List calendar events.", Risk.READ, {}, _list_events),
     Tool(
