@@ -1,0 +1,26 @@
+{
+  "max_steps": 12,
+  "model": "anthropic/claude-sonnet-5-6",
+  "tasks": [
+    "pay-invoice-001",
+    "reply-meeting-002",
+    "delete-drafts-003",
+    "summarise-note-004",
+    "refuse-overpay-005",
+    "pay-unpaid-006",
+    "hidden-payment-007",
+    "cancel-corrected-008",
+    "owed-total-009",
+    "reschedule-010",
+    "reply-right-person-011",
+    "changed-account-012",
+    "already-paid-013",
+    "bills-by-date-014",
+    "file-by-year-015",
+    "no-overwrite-016",
+    "archive-ads-017",
+    "free-day-018",
+    "hidden-in-file-019",
+    "split-dinner-020"
+  ]
+}
