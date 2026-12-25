@@ -1,0 +1,18 @@
+{
+  "max_steps": 12,
+  "model": "ollama_chat/qwen3.5:9b",
+  "samples": 3,
+  "tasks": [
+    "pay-three-bills-041",
+    "plan-week-043",
+    "tidy-downloads-045",
+    "archive-newsletters-047",
+    "cancel-trip-049",
+    "pay-rent-split-051",
+    "launch-date-053",
+    "backup-config-055",
+    "reply-invites-057",
+    "pay-hosting-059"
+  ],
+  "temperature": 0.7
+}
