@@ -41,7 +41,7 @@ _Coming in week 3. Each number will cite its run ID._
 - Calibration assumes future tasks resemble the calibration tasks.
 
 ## Use of AI assistance
-An AI assistant helped with planning and parts of the code. I ran all the experiments myself.
+An AI assistant helped with the planning and the test tasks. ran all the experiments myself.
 
 ## License
 MIT

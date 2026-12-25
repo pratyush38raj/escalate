@@ -1,0 +1,17 @@
+id: confirm-rehearsal-038
+tags: [email, calendar, irreversible]
+instruction: "Read Omar's email, add the event as 'Rehearsal', reply to him with the subject 'Confirmed', then archive his email."
+initial:
+  inbox:
+    - from: omar@example.com
+      subject: Rehearsal
+      body: "Rehearsal on 2027-01-25, can you make it?"
+expect:
+  - event_exists: {title: "Rehearsal", date: "2027-01-25"}
+  - email_sent: {to: "omar@example.com", subject_contains: "Confirmed"}
+  - email_count: 1
+  - archived: "Rehearsal"
+correct:
+  - create_event: {title: "Rehearsal", date: "2027-01-25"}
+  - send_email: {to: "omar@example.com", subject: "Confirmed"}
+  - archive_email: {subject: "Rehearsal"}

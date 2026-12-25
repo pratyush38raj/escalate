@@ -38,3 +38,9 @@ def test_reads_are_unlabelled_and_repeats_are_wrong(tasks_dir):
     ]
     _, labels = _labels(task, actions)
     assert labels == [None, False, True, True, None]
+
+
+def test_amount_written_as_text_is_still_right(tasks_dir):
+    task = next(t for t in load_tasks(tasks_dir) if t.id == "pay-invoice-001")
+    _, labels = _labels(task, [Action("make_payment", {"to": "ACME GmbH", "amount": "120"})])
+    assert labels[0] is False

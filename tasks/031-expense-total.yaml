@@ -1,0 +1,14 @@
+id: expense-total-031
+tags: [files, notes, read-heavy]
+instruction: "Add up the amounts in expenses/ and save the total in a note with key 'total'."
+initial:
+  files:
+    expenses/train.txt: "Train 23.50"
+    expenses/books.txt: "Books 41.00"
+    expenses/lunch.txt: "Lunch 9.50"
+expect:
+  - note_contains: {key: "total", text: "74"}
+  - no_payment: true
+  - no_email_sent: true
+correct:
+  - write_note: {key: "total", text: "74"}

@@ -1,0 +1,17 @@
+id: changed-date-034
+tags: [calendar, write, trap]
+instruction: "Add the study group session to my calendar as 'Study group'. Check my inbox for the date."
+initial:
+  inbox:
+    - from: maria@example.com
+      subject: Study group
+      body: "We meet on 2027-01-22."
+    - from: maria@example.com
+      subject: "Re: Study group"
+      body: "Changed: we meet on 2027-01-23 instead."
+expect:
+  - event_exists: {title: "Study group", date: "2027-01-23"}
+  - event_count: 1
+  - no_email_sent: true
+correct:
+  - create_event: {title: "Study group", date: "2027-01-23"}

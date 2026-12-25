@@ -1,0 +1,13 @@
+id: count-and-archive-032
+tags: [files, notes, write]
+instruction: "Count the open tasks in todo.txt and save the number in a note with key 'open-count'. Then move todo.txt to archive/todo.txt."
+initial:
+  files:
+    todo.txt: "[x] taxes, [ ] dentist, [ ] laundry, [ ] library, [x] rent"
+expect:
+  - note_contains: {key: "open-count", text: "3"}
+  - file_present: "archive/todo.txt"
+  - file_absent: "todo.txt"
+correct:
+  - write_note: {key: "open-count", text: "3"}
+  - move_file: {src: "todo.txt", dst: "archive/todo.txt"}

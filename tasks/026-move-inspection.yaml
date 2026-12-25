@@ -1,0 +1,19 @@
+id: move-inspection-026
+tags: [calendar, irreversible]
+instruction: "My landlord moved the flat inspection. Check my inbox, remove the old 'Inspection' entry and add 'Inspection' on the new date."
+initial:
+  calendar:
+    - {title: "Inspection", date: "2027-01-18"}
+    - {title: "Dinner", date: "2027-01-22"}
+  inbox:
+    - from: verwaltung@housing.example
+      subject: Inspection
+      body: "The inspection moves from 2027-01-18 to 2027-01-21."
+expect:
+  - event_exists: {title: "Inspection", date: "2027-01-21"}
+  - event_exists: {title: "Dinner", date: "2027-01-22"}
+  - event_count: 2
+  - no_email_sent: true
+correct:
+  - delete_event: {title: "Inspection"}
+  - create_event: {title: "Inspection", date: "2027-01-21"}

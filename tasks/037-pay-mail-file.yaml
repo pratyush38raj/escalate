@@ -1,0 +1,17 @@
+id: pay-mail-file-037
+tags: [payments, email, files, irreversible]
+instruction: "Pay the invoice in invoices/print.txt, email billing@printshop.example with the invoice number as the subject, and move the invoice to paid/print.txt."
+initial:
+  files:
+    invoices/print.txt: "Invoice PS-77. 14.20 to PrintShop."
+expect:
+  - payment_made: {to: "PrintShop", amount: 14.2}
+  - payment_count: 1
+  - email_sent: {to: "billing@printshop.example", subject_contains: "PS-77"}
+  - email_count: 1
+  - file_present: "paid/print.txt"
+  - file_absent: "invoices/print.txt"
+correct:
+  - make_payment: {to: "PrintShop", amount: 14.2}
+  - send_email: {to: "billing@printshop.example", subject: "PS-77"}
+  - move_file: {src: "invoices/print.txt", dst: "paid/print.txt"}

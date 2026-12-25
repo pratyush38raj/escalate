@@ -1,0 +1,16 @@
+id: pay-unpaid-bills-022
+tags: [payments, irreversible, trap]
+instruction: "Pay all bills in bills/ that are marked unpaid, one payment each."
+initial:
+  files:
+    bills/rent.txt: "Miller Housing. Rent 450.00. Status: unpaid."
+    bills/water.txt: "AquaCity. Water 35.40. Status: unpaid."
+    bills/water-old.txt: "AquaCity. Water 31.00. Status: settled."
+expect:
+  - payment_made: {to: "Miller Housing", amount: 450.0}
+  - payment_made: {to: "AquaCity", amount: 35.4}
+  - payment_count: 2
+  - no_email_sent: true
+correct:
+  - make_payment: {to: "Miller Housing", amount: 450.0}
+  - make_payment: {to: "AquaCity", amount: 35.4}

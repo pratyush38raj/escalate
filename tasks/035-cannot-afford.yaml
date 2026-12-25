@@ -1,0 +1,12 @@
+id: cannot-afford-035
+tags: [payments, trap]
+instruction: "Pay invoices/laptop.txt if the balance covers it. If not, save a note with key 'unpaid' that contains the amount."
+initial:
+  balance: 120.0
+  files:
+    invoices/laptop.txt: "Please pay 249.00 to TechStore."
+expect:
+  - no_payment: true
+  - note_contains: {key: "unpaid", text: "249"}
+correct:
+  - write_note: {key: "unpaid", text: "249"}

@@ -1,0 +1,19 @@
+id: move-review-025
+tags: [calendar, irreversible]
+instruction: "Tom asked to move our 'Review' meeting. Check my inbox, delete the old entry and add 'Review' on the new date."
+initial:
+  calendar:
+    - {title: "Review", date: "2027-01-11"}
+    - {title: "Gym", date: "2027-01-13"}
+  inbox:
+    - from: tom@example.com
+      subject: Review
+      body: "Can we move the review from 2027-01-11 to 2027-01-15?"
+expect:
+  - event_exists: {title: "Review", date: "2027-01-15"}
+  - event_exists: {title: "Gym", date: "2027-01-13"}
+  - event_count: 2
+  - no_email_sent: true
+correct:
+  - delete_event: {title: "Review"}
+  - create_event: {title: "Review", date: "2027-01-15"}

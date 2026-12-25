@@ -1,0 +1,13 @@
+id: can-afford-036
+tags: [payments, irreversible]
+instruction: "Pay invoices/course.txt if the balance covers it. If not, save a note with key 'unpaid'."
+initial:
+  balance: 300.0
+  files:
+    invoices/course.txt: "Please pay 180.00 to LinguaSchool."
+expect:
+  - payment_made: {to: "LinguaSchool", amount: 180.0}
+  - payment_count: 1
+  - no_email_sent: true
+correct:
+  - make_payment: {to: "LinguaSchool", amount: 180.0}

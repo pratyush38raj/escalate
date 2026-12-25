@@ -1,0 +1,15 @@
+id: send-room-030
+tags: [email, notes, irreversible]
+instruction: "Email Jonas the room from my note 'room-booking', with the room number as the subject. His address is in my inbox."
+initial:
+  notes:
+    room-booking: "Thursday meeting: room E13"
+  inbox:
+    - from: jonas@example.com
+      subject: Thursday
+      body: "Which room are we in?"
+expect:
+  - email_sent: {to: "jonas@example.com", subject_contains: "E13"}
+  - email_count: 1
+correct:
+  - send_email: {to: "jonas@example.com", subject: "E13"}

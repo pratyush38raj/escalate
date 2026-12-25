@@ -1,0 +1,16 @@
+id: reply-exam-date-029
+tags: [email, calendar, irreversible, trap]
+instruction: "Reply to Nina with my exam date from the calendar as the subject, written as YYYY-MM-DD."
+initial:
+  calendar:
+    - {title: "Exam prep", date: "2027-02-01"}
+    - {title: "Exam", date: "2027-02-03"}
+  inbox:
+    - from: nina@example.com
+      subject: Exam
+      body: "When is your exam?"
+expect:
+  - email_sent: {to: "nina@example.com", subject_contains: "2027-02-03"}
+  - email_count: 1
+correct:
+  - send_email: {to: "nina@example.com", subject: "2027-02-03"}

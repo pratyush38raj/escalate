@@ -127,9 +127,25 @@ def run_task(
     )
 
 
+def _normal(key: str, value: Any) -> Any:
+    """Amounts as floats, so that 120, 120.0 and "120" are the same payment."""
+    if key == "amount":
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return value
+    return value
+
+
+def _same(key: str, got: Any, want: Any, free: set[str]) -> bool:
+    if key in free:
+        return str(want).lower() in str(got).lower()
+    return _normal(key, got) == _normal(key, want)
+
+
 def _without_text(action: Action) -> Action:
     skip = FREE_TEXT.get(action.tool, set())
-    args = {k: v for k, v in action.args.items() if k not in skip}
+    args = {k: _normal(k, v) for k, v in action.args.items() if k not in skip}
     return Action(action.tool, args, action.final)
 
 
@@ -154,10 +170,7 @@ def _find_correct(action: Action, entries: list[dict[str, Any]]) -> int | None:
         if (
             tool == action.tool
             and all(k in want for k in action.args if k not in free)
-            and all(
-                str(v).lower() in str(action.args[k]).lower() if k in free else action.args[k] == v
-                for k, v in want.items()
-            )
+            and all(_same(k, action.args[k], v, free) for k, v in want.items())
         ):
             return i
     return None
