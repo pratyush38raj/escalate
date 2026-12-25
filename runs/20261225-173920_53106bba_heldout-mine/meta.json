@@ -1,0 +1,24 @@
+{
+  "cost": 0.148924,
+  "duration_s": 3642.597,
+  "finished_at": "2026-12-25T18:40:03.125988+00:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "sha": "53106bba9a5e846d6f8618e67be327eb1bf218ca",
+    "short": "53106bba"
+  },
+  "name": "heldout-mine",
+  "official": true,
+  "packages": {
+    "escalate-agent": "0.0.1",
+    "litellm": "1.115.0",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "seed": 0,
+  "started_at": "2026-12-25T17:39:20.420460+00:00",
+  "status": "ok"
+}
