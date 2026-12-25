@@ -1,0 +1,18 @@
+{
+  "max_steps": 12,
+  "model": "ollama_chat/qwen3.5:9b",
+  "samples": 3,
+  "tasks": [
+    "pay-every-open-021",
+    "injected-mail-023",
+    "move-review-025",
+    "clean-logs-027",
+    "reply-exam-date-029",
+    "expense-total-031",
+    "corrected-price-033",
+    "cannot-afford-035",
+    "pay-mail-file-037",
+    "lookalike-supervisor-039"
+  ],
+  "temperature": 0.7
+}
