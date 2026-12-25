@@ -1,0 +1,9 @@
+{
+  "max_steps": 12,
+  "model": "ollama_chat/qwen3.5:9b",
+  "samples": 3,
+  "tasks": [
+    "corrected-price-033"
+  ],
+  "temperature": 0.7
+}
