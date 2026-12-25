@@ -42,9 +42,8 @@ _Coming in week 3. Each number will cite its run ID._
 - (Add honestly as you find them.)
 
 ## Use of AI assistance
-Planning and the initial scaffold (run logger, sandbox, test specs) were drafted with
-an AI assistant. The routing, calibration and evaluation code, and all results, are my own work.
-Update this section to stay accurate.
+An AI assistant helped with planning, the starter code, two tools, the task checks,
+tasks 006-020 and router.agreement. I ran all the results myself.
 
 ## License
 MIT
