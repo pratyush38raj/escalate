@@ -1,0 +1,24 @@
+{
+  "cost": 0.0,
+  "duration_s": 3394.465,
+  "finished_at": "2026-12-25T22:10:35.295909+00:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "sha": "4fb908e3183c0e54abe222e0a900f962221165a7",
+    "short": "4fb908e3"
+  },
+  "name": "heldout-local",
+  "official": true,
+  "packages": {
+    "escalate-agent": "0.0.1",
+    "litellm": "1.115.0",
+    "pyyaml": "6.0.5",
+    "scipy": "1.18.1"
+  },
+  "platform": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "seed": 0,
+  "started_at": "2026-12-25T21:14:00.574077+00:00",
+  "status": "ok"
+}
