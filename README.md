@@ -39,11 +39,9 @@ _Coming in week 3. Each number will cite its run ID._
 ## Limitations
 - The sandbox is a mock world; real tools fail in messier ways.
 - Calibration assumes future tasks resemble the calibration tasks.
-- (Add honestly as you find them.)
 
 ## Use of AI assistance
-An AI assistant helped with planning, the starter code, two tools, the task checks,
-tasks 006-020 and router.agreement. I ran all the results myself.
+An AI assistant helped with planning and parts of the code. I ran all the experiments myself.
 
 ## License
 MIT

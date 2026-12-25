@@ -119,7 +119,7 @@ def start_run(
     git = git_info(repo)
     if official and git["dirty"]:
         raise DirtyTreeError(
-            "Official runs need a clean working tree. Commit your changes first, "
+            "Official runs need a clean working tree. Commit the changes first, "
             "or pass official=False for an exploratory run."
         )
     stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")

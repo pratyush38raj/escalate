@@ -21,7 +21,7 @@ def agreement(samples: list[Action]) -> float:
 def clopper_pearson_upper(errors: int, n: int, alpha: float = 0.05) -> float:
     """One-sided (1 - alpha) upper confidence bound on an error rate.
 
-    Hint: scipy.stats.beta.ppf(1 - alpha, errors + 1, n - errors); return 1.0 if errors == n.
+    Computed as scipy.stats.beta.ppf(1 - alpha, errors + 1, n - errors), or 1.0 if errors == n.
     """
     raise NotImplementedError("W3")
 

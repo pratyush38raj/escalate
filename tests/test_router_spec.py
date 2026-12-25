@@ -1,7 +1,7 @@
-"""Specs for weeks 2-3. These fail until you implement src/escalate/router.py.
+"""Specs for src/escalate/router.py.
 
-They are xfail(strict=True): CI stays green while they fail, and turns red when
-one starts passing, which is your cue to delete its marker and commit.
+Tests for unwritten parts are marked xfail(strict=True): CI stays green while they
+fail and turns red once one passes, so its marker is removed in the same commit.
 """
 
 import pytest
@@ -10,11 +10,9 @@ from escalate.models import Action
 from escalate.router import Policy, agreement, choose_threshold, clopper_pearson_upper
 from escalate.sandbox import Risk
 
-W2 = pytest.mark.xfail(raises=NotImplementedError, reason="W2: implement router.agreement")
 W3 = pytest.mark.xfail(raises=NotImplementedError, reason="W3: implement calibration")
 
 
-@W2
 def test_agreement_counts_majority():
     a = Action("read_file", {"path": "x"})
     b = Action("read_file", {"path": "y"})
@@ -22,7 +20,6 @@ def test_agreement_counts_majority():
     assert agreement([a]) == 1.0
 
 
-@W2
 def test_agreement_ignores_arg_order():
     a1 = Action("send_email", {"to": "x", "subject": "s", "body": "b"})
     a2 = Action("send_email", {"body": "b", "subject": "s", "to": "x"})
