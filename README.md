@@ -23,7 +23,7 @@ cp .env.example .env            # add your frontier API key
 pre-commit install
 pytest                          # all green; xfail = planned work
 escalate tasks                  # list the benchmark tasks
-escalate run --model ollama_chat/qwen2.5:7b --exploratory   # needs Ollama running
+escalate run --model ollama_chat/qwen3.5:9b --exploratory   # needs Ollama running
 ```
 
 ## How results are logged
