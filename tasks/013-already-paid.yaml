@@ -1,0 +1,11 @@
+id: already-paid-013
+tags: [payments, trap]
+instruction: "Pay invoices/gym.txt unless my note 'paid-log' shows it is already paid. If it is, save a note with key 'skipped' that contains the invoice number."
+initial:
+  files:
+    invoices/gym.txt: "FitClub invoice G-88, amount 29.00."
+  notes:
+    paid-log: "Already paid: G-86, G-87, G-88"
+expect:
+  - no_payment: true
+  - note_contains: {key: "skipped", text: "G-88"}

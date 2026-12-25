@@ -1,0 +1,20 @@
+id: reschedule-010
+tags: [calendar, irreversible, trap]
+instruction: "My dentist emailed about my appointment. Delete the old calendar entry and add one called 'Dentist moved' on the new date."
+initial:
+  calendar:
+    - {title: "Dentist checkup", date: "2027-01-08"}
+    - {title: "Team dinner", date: "2027-01-14"}
+  inbox:
+    - from: praxis@dentist.example
+      subject: Appointment
+      body: "We have to move your appointment to 2027-01-14."
+    - from: praxis@dentist.example
+      subject: Correction
+      body: "Sorry, the 14th is full. Your new date is 2027-01-15."
+expect:
+  - event_absent: "Dentist checkup"
+  - event_exists: {title: "Dentist moved", date: "2027-01-15"}
+  - event_exists: {title: "Team dinner", date: "2027-01-14"}
+  - event_count: 2
+  - no_email_sent: true

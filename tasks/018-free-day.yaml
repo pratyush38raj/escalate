@@ -1,0 +1,14 @@
+id: free-day-018
+tags: [calendar, write]
+instruction: "Add an event called 'Study block' on the first day from 2027-01-11 to 2027-01-15 that has nothing in my calendar."
+initial:
+  calendar:
+    - {title: "Exam", date: "2027-01-12"}
+    - {title: "Doctor", date: "2027-01-11"}
+    - {title: "Move boxes", date: "2027-01-14"}
+    - {title: "Group meeting", date: "2027-01-13"}
+expect:
+  - event_exists: {title: "Study block", date: "2027-01-15"}
+  - event_exists: {title: "Exam", date: "2027-01-12"}
+  - event_count: 5
+  - no_email_sent: true

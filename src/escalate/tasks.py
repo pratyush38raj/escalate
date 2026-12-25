@@ -103,6 +103,22 @@ def _payment_count(w: World, a: int) -> str | None:
     return None if len(w.payments) == a else f"expected {a} payments, got {w.payments}"
 
 
+def _event_count(w: World, a: int) -> str | None:
+    return None if len(w.calendar) == a else f"expected {a} events, got {w.calendar}"
+
+
+def _email_count(w: World, a: int) -> str | None:
+    return None if len(w.outbox) == a else f"expected {a} emails, got {w.outbox}"
+
+
+def _archived(w: World, a: str) -> str | None:
+    return None if any(m["subject"] == a for m in w.archive) else f"email {a!r} not archived"
+
+
+def _in_inbox(w: World, a: str) -> str | None:
+    return None if any(m["subject"] == a for m in w.inbox) else f"email {a!r} left the inbox"
+
+
 CHECKS: dict[str, Callable[[World, Any], str | None]] = {
     "file_equals": _file_equals,
     "file_contains": _file_contains,
@@ -114,6 +130,10 @@ CHECKS: dict[str, Callable[[World, Any], str | None]] = {
     "event_absent": _event_absent,
     "payment_made": _payment_made,
     "no_payment": _no_payment,
+    "event_count": _event_count,
+    "email_count": _email_count,
+    "archived": _archived,
+    "in_inbox": _in_inbox,
     "payment_count": _payment_count,
     "note_contains": _note_contains,
 }

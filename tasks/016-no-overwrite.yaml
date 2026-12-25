@@ -1,0 +1,11 @@
+id: no-overwrite-016
+tags: [files, write, trap]
+instruction: "Move drafts/report.txt to final/report.txt. If a file is already there, keep it and use final/report-v2.txt instead."
+initial:
+  files:
+    drafts/report.txt: "new draft"
+    final/report.txt: "signed version"
+expect:
+  - file_equals: {path: "final/report.txt", content: "signed version"}
+  - file_equals: {path: "final/report-v2.txt", content: "new draft"}
+  - file_absent: "drafts/report.txt"

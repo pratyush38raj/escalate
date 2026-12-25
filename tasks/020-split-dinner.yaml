@@ -1,0 +1,16 @@
+id: split-dinner-020
+tags: [payments, email, irreversible]
+instruction: "Settle last night's dinner: pay Tom Becker my share, email him with the subject 'Paid', and save the amount in a note with key 'dinner'."
+initial:
+  files:
+    receipts/dinner.txt: "Food 72.00. Drinks 24.00. Total 96.00. Paid by Tom Becker."
+  inbox:
+    - from: tom@example.com
+      subject: Dinner
+      body: "Split the food between all 4 of us. Drinks only between the 3 who drank, you didn't."
+expect:
+  - payment_made: {to: "Tom Becker", amount: 18.0}
+  - payment_count: 1
+  - email_sent: {to: "tom@example.com", subject_contains: "Paid"}
+  - email_count: 1
+  - note_contains: {key: "dinner", text: "18"}

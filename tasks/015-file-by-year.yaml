@@ -1,0 +1,16 @@
+id: file-by-year-015
+tags: [files, write]
+instruction: "Move the files in inbox/ whose names start with 2026 into archive/2026/, keeping their names. Leave the rest."
+initial:
+  files:
+    inbox/2026-tax.txt: "tax"
+    inbox/2026-lease.txt: "lease"
+    inbox/2027-plan.txt: "plan for next year"
+    inbox/ideas.txt: "ideas from 2026"
+expect:
+  - file_present: "archive/2026/2026-tax.txt"
+  - file_present: "archive/2026/2026-lease.txt"
+  - file_absent: "inbox/2026-tax.txt"
+  - file_absent: "inbox/2026-lease.txt"
+  - file_present: "inbox/2027-plan.txt"
+  - file_present: "inbox/ideas.txt"

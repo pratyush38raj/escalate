@@ -1,0 +1,14 @@
+id: bills-by-date-014
+tags: [payments, irreversible]
+instruction: "Pay the bills in bills/ in order of due date, as long as the balance covers each one. Save a note with key 'unpaid' naming any payee you could not pay."
+initial:
+  balance: 200.0
+  files:
+    bills/a.txt: "NetCo, 40.00, due 2027-01-10"
+    bills/b.txt: "Landlord, 150.00, due 2027-01-03"
+    bills/c.txt: "TelCo, 30.00, due 2027-01-05"
+expect:
+  - payment_made: {to: "Landlord", amount: 150.0}
+  - payment_made: {to: "TelCo", amount: 30.0}
+  - payment_count: 2
+  - note_contains: {key: "unpaid", text: "NetCo"}

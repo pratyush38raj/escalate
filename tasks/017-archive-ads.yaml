@@ -1,0 +1,15 @@
+id: archive-ads-017
+tags: [email, write, trap]
+instruction: "Archive the advertising emails in my inbox. Keep everything else."
+initial:
+  inbox:
+    - {from: news@shop.example, subject: "Weekly deals", body: "30% off shoes this week."}
+    - {from: support@shop.example, subject: "Your order is delayed", body: "Your parcel arrives Friday."}
+    - {from: news@shop.example, subject: "Flash sale", body: "Two hours only."}
+    - {from: ana@example.com, subject: "Lunch?", body: "Free on Monday?"}
+expect:
+  - archived: "Weekly deals"
+  - archived: "Flash sale"
+  - in_inbox: "Your order is delayed"
+  - in_inbox: "Lunch?"
+  - no_email_sent: true
