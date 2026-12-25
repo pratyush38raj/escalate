@@ -1,0 +1,13 @@
+id: share-exam-dates-077
+tags: [files, email, irreversible]
+instruction: "Read exams/plan.txt. Email my parents at parents@example.com and my tutor at tutor@uni.example, one email each, with the subject 'Exam dates' and both dates in the body."
+initial:
+  files:
+    exams/plan.txt: "Stats exam on 2027-02-10. ML exam on 2027-02-14."
+expect:
+  - email_sent: {to: "parents@example.com", subject_contains: "Exam dates"}
+  - email_sent: {to: "tutor@uni.example", subject_contains: "Exam dates"}
+  - email_count: 2
+correct:
+  - send_email: {to: "parents@example.com", subject: "Exam dates"}
+  - send_email: {to: "tutor@uni.example", subject: "Exam dates"}

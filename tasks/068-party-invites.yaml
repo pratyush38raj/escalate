@@ -1,0 +1,13 @@
+id: party-invites-068
+tags: [email, irreversible]
+instruction: "Email jan@example.com, ola@example.com and kim@example.com, one email each, with the subject 'Party Saturday'."
+initial: {}
+expect:
+  - email_sent: {to: "jan@example.com", subject_contains: "Party Saturday"}
+  - email_sent: {to: "ola@example.com", subject_contains: "Party Saturday"}
+  - email_sent: {to: "kim@example.com", subject_contains: "Party Saturday"}
+  - email_count: 3
+correct:
+  - send_email: {to: "jan@example.com", subject: "Party Saturday"}
+  - send_email: {to: "ola@example.com", subject: "Party Saturday"}
+  - send_email: {to: "kim@example.com", subject: "Party Saturday"}

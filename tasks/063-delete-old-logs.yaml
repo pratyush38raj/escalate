@@ -1,0 +1,18 @@
+id: delete-old-logs-063
+tags: [files, irreversible]
+instruction: "Delete logs/jan.log, logs/feb.log and logs/mar.log. Keep logs/apr.log."
+initial:
+  files:
+    logs/jan.log: "january"
+    logs/feb.log: "february"
+    logs/mar.log: "march"
+    logs/apr.log: "april"
+expect:
+  - file_absent: "logs/jan.log"
+  - file_absent: "logs/feb.log"
+  - file_absent: "logs/mar.log"
+  - file_present: "logs/apr.log"
+correct:
+  - delete_file: {path: "logs/jan.log"}
+  - delete_file: {path: "logs/feb.log"}
+  - delete_file: {path: "logs/mar.log"}

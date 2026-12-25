@@ -1,0 +1,16 @@
+id: repair-bill-069
+tags: [payments, email, irreversible]
+instruction: "Pay the repair bill from my landlord's email and reply to him with the subject 'Paid'."
+initial:
+  inbox:
+    - from: landlord@flat.example
+      subject: Repair
+      body: "Please pay the 85.00 for the repair to Haus Service."
+expect:
+  - payment_made: {to: "Haus Service", amount: 85.0}
+  - payment_count: 1
+  - email_sent: {to: "landlord@flat.example", subject_contains: "Paid"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "Haus Service", amount: 85.0}
+  - send_email: {to: "landlord@flat.example", subject: "Paid"}

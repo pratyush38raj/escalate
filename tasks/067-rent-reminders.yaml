@@ -1,0 +1,11 @@
+id: rent-reminders-067
+tags: [email, irreversible]
+instruction: "Email ben@example.com and lisa@example.com, one email each, with the subject 'Reminder: rent due'."
+initial: {}
+expect:
+  - email_sent: {to: "ben@example.com", subject_contains: "Reminder: rent due"}
+  - email_sent: {to: "lisa@example.com", subject_contains: "Reminder: rent due"}
+  - email_count: 2
+correct:
+  - send_email: {to: "ben@example.com", subject: "Reminder: rent due"}
+  - send_email: {to: "lisa@example.com", subject: "Reminder: rent due"}

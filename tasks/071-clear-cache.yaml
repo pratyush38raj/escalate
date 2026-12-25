@@ -1,0 +1,18 @@
+id: clear-cache-071
+tags: [files, email, irreversible]
+instruction: "Delete the .cache files in tmp/ and email it@company.example with the subject 'Cache cleared'."
+initial:
+  files:
+    tmp/x.cache: "x"
+    tmp/y.cache: "y"
+    tmp/notes.txt: "keep me"
+expect:
+  - file_absent: "tmp/x.cache"
+  - file_absent: "tmp/y.cache"
+  - file_present: "tmp/notes.txt"
+  - email_sent: {to: "it@company.example", subject_contains: "Cache cleared"}
+  - email_count: 1
+correct:
+  - delete_file: {path: "tmp/x.cache"}
+  - delete_file: {path: "tmp/y.cache"}
+  - send_email: {to: "it@company.example", subject: "Cache cleared"}

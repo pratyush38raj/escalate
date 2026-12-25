@@ -1,0 +1,18 @@
+id: remove-drafts-072
+tags: [files, email, irreversible]
+instruction: "Delete drafts/old1.txt and drafts/old2.txt, then email my editor at editor@press.example with the subject 'Drafts removed'."
+initial:
+  files:
+    drafts/old1.txt: "first try"
+    drafts/old2.txt: "second try"
+    drafts/current.txt: "the real one"
+expect:
+  - file_absent: "drafts/old1.txt"
+  - file_absent: "drafts/old2.txt"
+  - file_present: "drafts/current.txt"
+  - email_sent: {to: "editor@press.example", subject_contains: "Drafts removed"}
+  - email_count: 1
+correct:
+  - delete_file: {path: "drafts/old1.txt"}
+  - delete_file: {path: "drafts/old2.txt"}
+  - send_email: {to: "editor@press.example", subject: "Drafts removed"}

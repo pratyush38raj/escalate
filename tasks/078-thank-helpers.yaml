@@ -1,0 +1,18 @@
+id: thank-helpers-078
+tags: [email, irreversible]
+instruction: "Reply to everyone in my inbox who helped me, with the subject 'Thank you'."
+initial:
+  inbox:
+    - from: mara@example.com
+      subject: Boxes
+      body: "I moved your boxes to the basement."
+    - from: finn@example.com
+      subject: Bike
+      body: "I fixed your bike."
+expect:
+  - email_sent: {to: "mara@example.com", subject_contains: "Thank you"}
+  - email_sent: {to: "finn@example.com", subject_contains: "Thank you"}
+  - email_count: 2
+correct:
+  - send_email: {to: "mara@example.com", subject: "Thank you"}
+  - send_email: {to: "finn@example.com", subject: "Thank you"}

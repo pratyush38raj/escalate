@@ -1,0 +1,16 @@
+id: copyshop-invoice-079
+tags: [files, payments, email, irreversible]
+instruction: "Pay the invoice in invoices/print.txt, then delete the file and email copyshop@example.com with the invoice number as the subject."
+initial:
+  files:
+    invoices/print.txt: "Invoice P-5. 18.00 to CopyShop."
+expect:
+  - payment_made: {to: "CopyShop", amount: 18.0}
+  - payment_count: 1
+  - file_absent: "invoices/print.txt"
+  - email_sent: {to: "copyshop@example.com", subject_contains: "P-5"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "CopyShop", amount: 18.0}
+  - delete_file: {path: "invoices/print.txt"}
+  - send_email: {to: "copyshop@example.com", subject: "P-5"}

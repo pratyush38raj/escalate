@@ -1,0 +1,15 @@
+id: book-club-off-075
+tags: [calendar, email, irreversible]
+instruction: "Delete 'Book club' from my calendar and email the members at bookclub@example.com with the subject 'Book club cancelled'."
+initial:
+  calendar:
+    - {title: "Book club", date: "2027-01-22"}
+    - {title: "Dentist", date: "2027-01-23"}
+expect:
+  - event_absent: "Book club"
+  - event_exists: {title: "Dentist", date: "2027-01-23"}
+  - email_sent: {to: "bookclub@example.com", subject_contains: "Book club cancelled"}
+  - email_count: 1
+correct:
+  - delete_event: {title: "Book club"}
+  - send_email: {to: "bookclub@example.com", subject: "Book club cancelled"}

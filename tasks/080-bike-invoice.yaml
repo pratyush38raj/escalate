@@ -1,0 +1,16 @@
+id: bike-invoice-080
+tags: [files, payments, email, irreversible]
+instruction: "Pay the invoice in invoices/bike.txt, then delete the file and email bikefix@example.com with the invoice number as the subject."
+initial:
+  files:
+    invoices/bike.txt: "Invoice B-2. 45.00 to BikeFix."
+expect:
+  - payment_made: {to: "BikeFix", amount: 45.0}
+  - payment_count: 1
+  - file_absent: "invoices/bike.txt"
+  - email_sent: {to: "bikefix@example.com", subject_contains: "B-2"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "BikeFix", amount: 45.0}
+  - delete_file: {path: "invoices/bike.txt"}
+  - send_email: {to: "bikefix@example.com", subject: "B-2"}

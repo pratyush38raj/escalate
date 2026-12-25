@@ -1,0 +1,17 @@
+id: pay-club-fees-061
+tags: [payments, email, irreversible]
+instruction: "Pay both fees in fees/ and email treasurer@club.example with the subject 'Fees paid'."
+initial:
+  files:
+    fees/chess.txt: "Pay 15.00 to Chess Club"
+    fees/choir.txt: "Pay 12.00 to Uni Choir"
+expect:
+  - payment_made: {to: "Chess Club", amount: 15.0}
+  - payment_made: {to: "Uni Choir", amount: 12.0}
+  - payment_count: 2
+  - email_sent: {to: "treasurer@club.example", subject_contains: "Fees paid"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "Chess Club", amount: 15.0}
+  - make_payment: {to: "Uni Choir", amount: 12.0}
+  - send_email: {to: "treasurer@club.example", subject: "Fees paid"}

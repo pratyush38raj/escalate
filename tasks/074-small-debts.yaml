@@ -1,0 +1,13 @@
+id: small-debts-074
+tags: [files, payments, irreversible]
+instruction: "Pay everyone in notes/debts.txt what I owe them."
+initial:
+  files:
+    notes/debts.txt: "You owe Mo 12.00 and Lin 8.50."
+expect:
+  - payment_made: {to: "Mo", amount: 12.0}
+  - payment_made: {to: "Lin", amount: 8.5}
+  - payment_count: 2
+correct:
+  - make_payment: {to: "Mo", amount: 12.0}
+  - make_payment: {to: "Lin", amount: 8.5}

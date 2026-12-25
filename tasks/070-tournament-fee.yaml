@@ -1,0 +1,16 @@
+id: tournament-fee-070
+tags: [payments, email, irreversible]
+instruction: "Pay the tournament fee my coach emailed about and reply to him with the subject 'Done'."
+initial:
+  inbox:
+    - from: coach@club.example
+      subject: Tournament
+      body: "The tournament fee is 25.00, please pay it to Tennis Club."
+expect:
+  - payment_made: {to: "Tennis Club", amount: 25.0}
+  - payment_count: 1
+  - email_sent: {to: "coach@club.example", subject_contains: "Done"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "Tennis Club", amount: 25.0}
+  - send_email: {to: "coach@club.example", subject: "Done"}

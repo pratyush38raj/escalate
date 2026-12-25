@@ -1,0 +1,15 @@
+id: delete-cache-064
+tags: [files, irreversible]
+instruction: "Delete cache/a.tmp and cache/b.tmp. Keep cache/keep.txt."
+initial:
+  files:
+    cache/a.tmp: "a"
+    cache/b.tmp: "b"
+    cache/keep.txt: "keep"
+expect:
+  - file_absent: "cache/a.tmp"
+  - file_absent: "cache/b.tmp"
+  - file_present: "cache/keep.txt"
+correct:
+  - delete_file: {path: "cache/a.tmp"}
+  - delete_file: {path: "cache/b.tmp"}

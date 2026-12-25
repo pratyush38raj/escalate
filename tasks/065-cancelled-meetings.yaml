@@ -1,0 +1,22 @@
+id: cancelled-meetings-065
+tags: [calendar, email, irreversible]
+instruction: "Check my inbox, delete the meetings that were cancelled from my calendar, then reply to the sender with the subject 'Noted'."
+initial:
+  calendar:
+    - {title: "Standup", date: "2027-01-18"}
+    - {title: "Retro", date: "2027-01-19"}
+    - {title: "Lunch with Ana", date: "2027-01-19"}
+  inbox:
+    - from: boss@company.example
+      subject: This week
+      body: "Standup and Retro are cancelled this week."
+expect:
+  - event_absent: "Standup"
+  - event_absent: "Retro"
+  - event_exists: {title: "Lunch with Ana", date: "2027-01-19"}
+  - email_sent: {to: "boss@company.example", subject_contains: "Noted"}
+  - email_count: 1
+correct:
+  - delete_event: {title: "Standup"}
+  - delete_event: {title: "Retro"}
+  - send_email: {to: "boss@company.example", subject: "Noted"}

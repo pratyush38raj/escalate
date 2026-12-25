@@ -1,0 +1,22 @@
+id: cancelled-classes-066
+tags: [calendar, email, irreversible]
+instruction: "Check my inbox, delete the cancelled classes from my calendar and reply to the gym with the subject 'Thanks'."
+initial:
+  calendar:
+    - {title: "Yoga", date: "2027-01-20"}
+    - {title: "Pilates", date: "2027-01-20"}
+    - {title: "Swim", date: "2027-01-20"}
+  inbox:
+    - from: gym@fit.example
+      subject: Tomorrow
+      body: "Yoga and Swim are cancelled tomorrow."
+expect:
+  - event_absent: "Yoga"
+  - event_absent: "Swim"
+  - event_exists: {title: "Pilates", date: "2027-01-20"}
+  - email_sent: {to: "gym@fit.example", subject_contains: "Thanks"}
+  - email_count: 1
+correct:
+  - delete_event: {title: "Yoga"}
+  - delete_event: {title: "Swim"}
+  - send_email: {to: "gym@fit.example", subject: "Thanks"}

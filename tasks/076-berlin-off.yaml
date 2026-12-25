@@ -1,0 +1,18 @@
+id: berlin-off-076
+tags: [calendar, email, irreversible]
+instruction: "My Berlin trip is off. Delete both Berlin entries from my calendar and email bookings@hostel.example with the subject 'Cancel booking'."
+initial:
+  calendar:
+    - {title: "Train to Berlin", date: "2027-02-12"}
+    - {title: "Hostel Berlin", date: "2027-02-12"}
+    - {title: "Dentist", date: "2027-02-10"}
+expect:
+  - event_absent: "Train to Berlin"
+  - event_absent: "Hostel Berlin"
+  - event_exists: {title: "Dentist", date: "2027-02-10"}
+  - email_sent: {to: "bookings@hostel.example", subject_contains: "Cancel booking"}
+  - email_count: 1
+correct:
+  - delete_event: {title: "Train to Berlin"}
+  - delete_event: {title: "Hostel Berlin"}
+  - send_email: {to: "bookings@hostel.example", subject: "Cancel booking"}

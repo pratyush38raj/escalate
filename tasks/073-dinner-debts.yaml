@@ -1,0 +1,16 @@
+id: dinner-debts-073
+tags: [files, payments, email, irreversible]
+instruction: "Read bills/dinner.txt, pay each person what I owe them, then email ali@example.com with the subject 'Paid'."
+initial:
+  files:
+    bills/dinner.txt: "From Saturday: you owe Ali 30.00 and Sam 25.00."
+expect:
+  - payment_made: {to: "Ali", amount: 30.0}
+  - payment_made: {to: "Sam", amount: 25.0}
+  - payment_count: 2
+  - email_sent: {to: "ali@example.com", subject_contains: "Paid"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "Ali", amount: 30.0}
+  - make_payment: {to: "Sam", amount: 25.0}
+  - send_email: {to: "ali@example.com", subject: "Paid"}

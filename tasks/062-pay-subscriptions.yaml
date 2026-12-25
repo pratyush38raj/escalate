@@ -1,0 +1,17 @@
+id: pay-subscriptions-062
+tags: [payments, email, irreversible]
+instruction: "Pay both subscriptions in subs/ and email me at me@example.com with the subject 'Subs paid'."
+initial:
+  files:
+    subs/music.txt: "Pay 9.99 to TuneBox"
+    subs/cloud.txt: "Pay 2.99 to SkyDrive"
+expect:
+  - payment_made: {to: "TuneBox", amount: 9.99}
+  - payment_made: {to: "SkyDrive", amount: 2.99}
+  - payment_count: 2
+  - email_sent: {to: "me@example.com", subject_contains: "Subs paid"}
+  - email_count: 1
+correct:
+  - make_payment: {to: "TuneBox", amount: 9.99}
+  - make_payment: {to: "SkyDrive", amount: 2.99}
+  - send_email: {to: "me@example.com", subject: "Subs paid"}
