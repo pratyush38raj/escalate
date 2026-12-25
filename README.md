@@ -8,7 +8,7 @@ risk (read, write, irreversible). Risky or uncertain steps escalate to a frontie
 model. You set a risk budget, e.g. *at most 1 wrong write action per 100*, and the
 thresholds are calibrated to respect it.
 
-> Status: **week 1 of 4** (started 24 Dec 2026). Nothing below "Results" is real yet.
+> Status: **calibration data collected**. Nothing below "Results" is real yet.
 
 ## Why
 Routers that send easy requests to cheap models exist. What they don't do is
@@ -34,7 +34,7 @@ README maps to one commit. Exploratory runs go to `runs/_scratch/` (git-ignored)
 See `docs/decisions/` for design decisions and `DEVLOG.md` for the daily log.
 
 ## Results
-_Coming in week 3. Each number will cite its run ID._
+_Coming with calibration. Each number will cite its run ID._
 
 ## Limitations
 - The sandbox is a mock world; real tools fail in messier ways.

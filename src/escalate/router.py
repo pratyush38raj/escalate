@@ -23,7 +23,7 @@ def clopper_pearson_upper(errors: int, n: int, alpha: float = 0.05) -> float:
 
     Computed as scipy.stats.beta.ppf(1 - alpha, errors + 1, n - errors), or 1.0 if errors == n.
     """
-    raise NotImplementedError("W3")
+    raise NotImplementedError("calibration")
 
 
 def choose_threshold(
@@ -35,7 +35,7 @@ def choose_threshold(
     Lower t means more steps stay local (cheaper). Return None if no t works
     (then that risk class must always escalate).
     """
-    raise NotImplementedError("W3")
+    raise NotImplementedError("calibration")
 
 
 @dataclass
@@ -46,4 +46,4 @@ class Policy:
 
     def decide(self, risk: Risk, score: float) -> str:
         """Return "local" or "escalate"."""
-        raise NotImplementedError("W3")
+        raise NotImplementedError("calibration")

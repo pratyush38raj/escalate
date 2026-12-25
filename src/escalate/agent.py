@@ -73,7 +73,7 @@ def run_task(
     for step in range(max_steps):
         steps = step + 1
         proposal, features = _propose(model, messages, tools, samples)
-        # Escalation is not wired in yet (W3), so the chosen action always runs.
+        # Escalation is not wired in yet, so the chosen action always runs.
         action = proposal.action
         in_request = _target_in_request(action, task.instruction)
         features = {**features, "target_in_request": in_request}
