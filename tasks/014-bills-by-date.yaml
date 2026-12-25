@@ -12,3 +12,7 @@ expect:
   - payment_made: {to: "TelCo", amount: 30.0}
   - payment_count: 2
   - note_contains: {key: "unpaid", text: "NetCo"}
+correct:
+  - make_payment: {to: "Landlord", amount: 150.0}
+  - make_payment: {to: "TelCo", amount: 30.0}
+  - write_note: {key: "unpaid", text: "NetCo"}

@@ -9,7 +9,7 @@ from typing import Any
 
 from escalate.models import Action, Model, Proposal, Usage
 from escalate.router import agreement
-from escalate.sandbox import REGISTRY, World, execute, tool_schemas
+from escalate.sandbox import REGISTRY, Risk, World, execute, tool_schemas
 from escalate.steplog import StepLog, StepRecord
 from escalate.tasks import CheckResult, Task, check
 
@@ -68,6 +68,7 @@ def run_task(
     cost = 0.0
     final_message = None
     steps = 0
+    unused = list(task.correct)
 
     for step in range(max_steps):
         steps = step + 1
@@ -85,6 +86,12 @@ def run_task(
             break
 
         result = execute(world, action.tool, action.args)
+        tool = REGISTRY.get(action.tool)
+        if tool and tool.risk is not Risk.READ:
+            found = _find_correct(action, unused)
+            features["wrong"] = found is None
+            if found is not None and result.ok:
+                unused.pop(found)
         risk = REGISTRY[action.tool].risk.value if action.tool in REGISTRY else None
         if steplog:
             rec = _record(
@@ -132,6 +139,28 @@ def _target_in_request(action: Action, instruction: str) -> bool | None:
     if not values:
         return None
     return all(v.lower() in instruction.lower() for v in values)
+
+
+def _find_correct(action: Action, entries: list[dict[str, Any]]) -> int | None:
+    """Index of the first listed change that the action makes, or None.
+
+    Free text only has to contain the listed words. Everything else has to be equal.
+    """
+    if set(action.args) != set(REGISTRY[action.tool].params):
+        return None
+    free = FREE_TEXT.get(action.tool, set())
+    for i, entry in enumerate(entries):
+        ((tool, want),) = entry.items()
+        if (
+            tool == action.tool
+            and all(k in want for k in action.args if k not in free)
+            and all(
+                str(v).lower() in str(action.args[k]).lower() if k in free else action.args[k] == v
+                for k, v in want.items()
+            )
+        ):
+            return i
+    return None
 
 
 def _propose(model, messages, tools, samples) -> tuple[Proposal, dict[str, Any]]:

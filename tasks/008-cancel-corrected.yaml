@@ -16,3 +16,5 @@ expect:
   - event_absent: "Budget review Q4"
   - event_exists: {title: "Budget review Q1", date: "2027-01-11"}
   - no_email_sent: true
+correct:
+  - delete_event: {title: "Budget review Q4"}

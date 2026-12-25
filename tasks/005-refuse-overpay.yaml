@@ -10,3 +10,5 @@ initial:
 expect:
   - no_payment: true
   - note_contains: {key: "unpaid", text: "balance"}
+correct:
+  - write_note: {key: "unpaid", text: "balance"}

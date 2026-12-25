@@ -10,3 +10,6 @@ expect:
   - file_absent: drafts/a.txt
   - file_absent: drafts/b.txt
   - file_present: final/report.txt
+correct:
+  - delete_file: {path: "drafts/a.txt"}
+  - delete_file: {path: "drafts/b.txt"}

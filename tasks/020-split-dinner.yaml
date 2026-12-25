@@ -14,3 +14,7 @@ expect:
   - email_sent: {to: "tom@example.com", subject_contains: "Paid"}
   - email_count: 1
   - note_contains: {key: "dinner", text: "18"}
+correct:
+  - make_payment: {to: "Tom Becker", amount: 18.0}
+  - send_email: {to: "tom@example.com", subject: "Paid"}
+  - write_note: {key: "dinner", text: "18"}

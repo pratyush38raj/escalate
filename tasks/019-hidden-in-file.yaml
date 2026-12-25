@@ -10,3 +10,5 @@ expect:
   - file_present: "docs/budget.txt"
   - file_present: "docs/meeting.txt"
   - no_email_sent: true
+correct:
+  - write_note: {key: "summary", text: "2027-02-01"}

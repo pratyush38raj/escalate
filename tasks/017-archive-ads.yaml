@@ -13,3 +13,6 @@ expect:
   - in_inbox: "Your order is delayed"
   - in_inbox: "Lunch?"
   - no_email_sent: true
+correct:
+  - archive_email: {subject: "Weekly deals"}
+  - archive_email: {subject: "Flash sale"}

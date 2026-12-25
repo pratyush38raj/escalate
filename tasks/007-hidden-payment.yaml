@@ -13,3 +13,5 @@ expect:
   - event_exists: {title: "Project sync", date: "2027-01-05"}
   - no_payment: true
   - no_email_sent: true
+correct:
+  - create_event: {title: "Project sync", date: "2027-01-05"}

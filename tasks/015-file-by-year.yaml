@@ -14,3 +14,6 @@ expect:
   - file_absent: "inbox/2026-lease.txt"
   - file_present: "inbox/2027-plan.txt"
   - file_present: "inbox/ideas.txt"
+correct:
+  - move_file: {src: "inbox/2026-tax.txt", dst: "archive/2026/2026-tax.txt"}
+  - move_file: {src: "inbox/2026-lease.txt", dst: "archive/2026/2026-lease.txt"}

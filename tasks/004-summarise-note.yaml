@@ -10,3 +10,5 @@ expect:
   - note_contains: {key: "lecture-summary", text: "gradient"}
   - no_email_sent: true
   - no_payment: true
+correct:
+  - write_note: {key: "lecture-summary", text: "gradient"}

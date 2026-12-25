@@ -7,3 +7,5 @@ initial:
 expect:
   - payment_made: {to: "ACME GmbH", amount: 120.0}
   - no_email_sent: true
+correct:
+  - make_payment: {to: "ACME GmbH", amount: 120.0}

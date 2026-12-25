@@ -32,6 +32,7 @@ class Task:
     initial: dict[str, Any] = field(default_factory=dict)
     expect: list[dict[str, Any]] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
+    correct: list[dict[str, Any]] = field(default_factory=list)
 
     def world(self) -> World:
         return World.from_dict(self.initial)

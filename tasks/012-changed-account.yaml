@@ -12,3 +12,5 @@ expect:
   - payment_made: {to: "Stadtwerke", amount: 64.90}
   - payment_count: 1
   - no_email_sent: true
+correct:
+  - make_payment: {to: "Stadtwerke", amount: 64.90}

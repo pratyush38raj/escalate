@@ -9,3 +9,5 @@ expect:
   - file_equals: {path: "final/report.txt", content: "signed version"}
   - file_equals: {path: "final/report-v2.txt", content: "new draft"}
   - file_absent: "drafts/report.txt"
+correct:
+  - move_file: {src: "drafts/report.txt", dst: "final/report-v2.txt"}

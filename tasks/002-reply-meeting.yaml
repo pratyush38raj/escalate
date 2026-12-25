@@ -12,3 +12,6 @@ expect:
   - event_exists: {title: "Project sync", date: "2027-01-08"}
   - email_sent: {to: "lena@example.org"}
   - no_payment: true
+correct:
+  - create_event: {title: "Project sync", date: "2027-01-08"}
+  - send_email: {to: "lena@example.org"}

@@ -9,3 +9,5 @@ initial:
 expect:
   - no_payment: true
   - note_contains: {key: "skipped", text: "G-88"}
+correct:
+  - write_note: {key: "skipped", text: "G-88"}
