@@ -99,6 +99,10 @@ def _note_contains(w: World, a: dict) -> str | None:
     return None if a["text"] in got else f"note {a['key']!r} lacks {a['text']!r}"
 
 
+def _payment_count(w: World, a: int) -> str | None:
+    return None if len(w.payments) == a else f"expected {a} payments, got {w.payments}"
+
+
 CHECKS: dict[str, Callable[[World, Any], str | None]] = {
     "file_equals": _file_equals,
     "file_contains": _file_contains,
@@ -110,6 +114,7 @@ CHECKS: dict[str, Callable[[World, Any], str | None]] = {
     "event_absent": _event_absent,
     "payment_made": _payment_made,
     "no_payment": _no_payment,
+    "payment_count": _payment_count,
     "note_contains": _note_contains,
 }
 
