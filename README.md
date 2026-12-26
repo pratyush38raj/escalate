@@ -52,7 +52,9 @@ wording changes between runs.
 | One global threshold | `20261225-195846_5a4d21d8_heldout-global` | 36/40 | 0.11 | 21 | 56 | 2 | 10.8% | 2 |
 | Local only | `20261225-211400_4fb908e3_heldout-local` | 37/40 | 0.00 | 0 | 80 | 5 | 12.7% | 5 |
 
-`python scripts/score_heldout.py` prints this table (the raw step logs stay on my machine).
+`python scripts/score_heldout.py` prints this table and writes
+`results/heldout_summary.json` and `results/heldout_steps.json` (for the dashboard). The
+raw step logs aren't in git; they're attached to the GitHub release.
 
 - Mine passed: 1 wrong out of 51 local writes and irreversible steps, half the calls to
   Claude that the simple rule needs, and about a fifth of the cost of using Claude alone.
@@ -61,6 +63,19 @@ wording changes between runs.
 - The part I found most interesting: the model agreeing with itself doesn't mean it's
   right. If it falls for a look-alike address, it falls for it every time. A second check
   that only sees my request caught most of those.
+
+### Dashboard
+```bash
+pip install -e ".[dashboard]"
+python -m streamlit run dashboard/app.py
+```
+Four views: the overview (cost vs. tasks passed, the wrong-action bound against the 10%
+budget, steps by risk class), a grid of every task under every policy, the decisions
+that mattered (wrong local actions Claude caught, and the one that got through), and a
+step-by-step replay of any task. It reads only the two files in `results/`, so it works
+on a fresh clone. Task outcomes in `results/heldout_steps.json` come from replaying the
+logged actions; the scorer refuses to write them unless the replay matches every run's
+pass count.
 
 ## Limitations
 - The sandbox is a mock world; real tools fail in messier ways.
@@ -79,7 +94,8 @@ wording changes between runs.
 ## Use of AI assistance
 I picked the idea and the plan, made the calls written down in docs/decisions, and ran
 and checked every experiment myself. Claude helped along the way with the project
-structure, getting past roadblocks, and parts of the code, the test tasks and the docs.
+structure, getting past roadblocks, and parts of the code (including the results
+dashboard), the test tasks and the docs.
 I reviewed, tested and edited everything before it went in.
 
 ## License

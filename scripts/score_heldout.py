@@ -1,6 +1,8 @@
 """Score the held-out runs against ADR 0007.
 
-Reads every official run named heldout-* and prints one row per policy. A step counts as
+Reads every official run named heldout-* and prints one row per policy. Also writes
+results/heldout_summary.json, a small committed file the dashboard reads, because the
+raw step logs (steps.sqlite) stay out of git. A step counts as
 local when the local model proposed it and it was not escalated. Each decision counts once,
 ignoring wording, and is wrong if it was ever wrong.
 """
@@ -10,12 +12,17 @@ from __future__ import annotations
 import json
 import sqlite3
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 from escalate.agent import FREE_TEXT
 from escalate.router import clopper_pearson_upper
+from escalate.sandbox import execute
+from escalate.tasks import check, load_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
+SUMMARY = ROOT / "results" / "heldout_summary.json"
+STEPS = ROOT / "results" / "heldout_steps.json"
 FROZEN = "033026c"
 BUDGET = 0.10
 RISKY = ("write", "irreversible")
@@ -71,10 +78,14 @@ def score(run: Path) -> dict:
     stopped = 0
     local: dict[tuple, bool] = {}
     irreversible: dict[tuple, bool] = {}
+    by_risk = {r: {"steps": 0, "to_claude": 0} for r in ("read", "write", "irreversible")}
     for task, model, escalated, tool, args, risk, features in rows:
         f = json.loads(features or "{}")
         on_frontier = escalated or model != local_model or "anthropic/" in local_model
         calls_to_claude += bool(on_frontier)
+        if risk in by_risk:
+            by_risk[risk]["steps"] += 1
+            by_risk[risk]["to_claude"] += bool(on_frontier)
         stopped += bool(f.get("local_wrong"))
         if risk not in RISKY:
             continue
@@ -88,6 +99,10 @@ def score(run: Path) -> dict:
     n, wrong = len(local), sum(local.values())
     return {
         "name": meta["name"],
+        "run": run.name,
+        "passed_n": metrics["passed"],
+        "tasks_n": metrics["tasks"],
+        "by_risk": by_risk,
         "code": same_code(meta["git"]["sha"]),
         "passed": f"{metrics['passed']}/{metrics['tasks']}",
         "cost": meta["cost"],
@@ -101,6 +116,61 @@ def score(run: Path) -> dict:
         "wrong_run": wrong_run,
         "stopped": stopped,
     }
+
+
+def _short(text: str, limit: int = 140) -> str:
+    return text if len(text) <= limit else text[: limit - 1] + "\u2026"
+
+
+def export_steps(run: Path, tasks: dict) -> dict:
+    """Every step of a run, slimmed down for the dashboard, plus each task's outcome.
+
+    The outcome is recomputed by replaying the logged actions on a fresh copy of the
+    task's world and running the same deterministic check the agent used.
+    """
+    config = json.loads((run / "config.json").read_text())
+    local_model = config["model"]
+    con = sqlite3.connect(f"file:{run / 'steps.sqlite'}?immutable=1", uri=True)
+    rows = con.execute(
+        "SELECT task_id, step, model, escalated, tool, args_json, risk, ok, cost, features_json "
+        "FROM steps ORDER BY id"
+    ).fetchall()
+    con.close()
+    steps, worlds = [], {}
+    for task_id, step, model, escalated, tool, args_json, risk, ok, cost, features in rows:
+        f = json.loads(features or "{}")
+        args = json.loads(args_json or "{}")
+        if tool and task_id in tasks:
+            world = worlds.setdefault(task_id, tasks[task_id].world())
+            execute(world, tool, args)
+        on_frontier = escalated or model != local_model or "anthropic/" in local_model
+        steps.append(
+            {
+                "task": task_id,
+                "step": step,
+                "by": "claude" if on_frontier else "local",
+                "tool": tool,
+                "args": {k: _short(v, 80) if isinstance(v, str) else v for k, v in args.items()},
+                "risk": risk,
+                "ok": None if ok is None else bool(ok),
+                "cost": cost,
+                "agreement": f.get("agreement"),
+                "samples": [[_short(k), n] for k, n in Counter(f.get("samples", [])).most_common()],
+                "check": f.get("check"),
+                "valid_target": f.get("valid_target"),
+                "local": _short(f["local"]) if "local" in f else None,
+                "local_wrong": f.get("local_wrong"),
+                "wrong": f.get("wrong"),
+            }
+        )
+    outcome = {}
+    for task_id in sorted({s["task"] for s in steps}):
+        task = tasks.get(task_id)
+        if task is None:
+            continue
+        verdict = check(task, worlds.get(task_id, task.world()))
+        outcome[task_id] = {"passed": verdict.passed, "failures": verdict.failures}
+    return {"steps": steps, "outcome": outcome}
 
 
 def main() -> None:
@@ -129,6 +199,7 @@ def main() -> None:
     print("irr: wrong / total among the irreversible ones")
     print("stopped: escalated steps where the local model's own action would have been wrong")
 
+    verdict = None
     mine, rule = results.get("heldout-mine"), results.get("heldout-rule")
     if mine and rule:
         within = mine["rate"] is None or mine["rate"] <= BUDGET
@@ -138,6 +209,27 @@ def main() -> None:
             f"\nADR 0007: wrong rate within {BUDGET:.0%}: {within}, "
             f"fewer calls to Claude than the rule: {fewer} -> {verdict}"
         )
+
+    # No timestamp, so rerunning on unchanged runs leaves the file unchanged in git.
+    SUMMARY.parent.mkdir(exist_ok=True)
+    summary = {"frozen": FROZEN, "budget": BUDGET, "verdict": verdict, "policies": results}
+    SUMMARY.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    tasks = {t.id: t for t in load_tasks(ROOT / "tasks")}
+    export = {"instructions": {}, "runs": {}}
+    for run in runs:
+        name = score(run)["name"]
+        data = export_steps(run, tasks)
+        replayed = sum(o["passed"] for o in data["outcome"].values())
+        if replayed != results[name]["passed_n"]:
+            raise SystemExit(
+                f"{run.name}: replay gives {replayed} passed, metrics.json says "
+                f"{results[name]['passed_n']}"
+            )
+        export["runs"][name] = data
+        for task_id in data["outcome"]:
+            export["instructions"][task_id] = tasks[task_id].instruction
+    STEPS.write_text(json.dumps(export, indent=1, sort_keys=True) + "\n")
+    print(f"\nwrote {SUMMARY.relative_to(ROOT)} and {STEPS.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

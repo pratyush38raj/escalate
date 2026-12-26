@@ -1,0 +1,167 @@
+{
+  "budget": 0.1,
+  "frozen": "033026c",
+  "policies": {
+    "heldout-frontier": {
+      "bound": null,
+      "by_risk": {
+        "irreversible": {
+          "steps": 52,
+          "to_claude": 52
+        },
+        "read": {
+          "steps": 70,
+          "to_claude": 70
+        },
+        "write": {
+          "steps": 25,
+          "to_claude": 25
+        }
+      },
+      "claude": 187,
+      "code": "yes",
+      "cost": 0.828876,
+      "irr": "0/0",
+      "local_decisions": 0,
+      "local_wrong": 0,
+      "name": "heldout-frontier",
+      "passed": "39/40",
+      "passed_n": 39,
+      "rate": null,
+      "run": "20261225-173151_033026c6_heldout-frontier",
+      "steps": 187,
+      "stopped": 0,
+      "tasks_n": 40,
+      "wrong_run": 0
+    },
+    "heldout-global": {
+      "bound": 0.1081893581470904,
+      "by_risk": {
+        "irreversible": {
+          "steps": 52,
+          "to_claude": 17
+        },
+        "read": {
+          "steps": 57,
+          "to_claude": 1
+        },
+        "write": {
+          "steps": 24,
+          "to_claude": 3
+        }
+      },
+      "claude": 21,
+      "code": "yes",
+      "cost": 0.111246,
+      "irr": "1/35",
+      "local_decisions": 56,
+      "local_wrong": 2,
+      "name": "heldout-global",
+      "passed": "36/40",
+      "passed_n": 36,
+      "rate": 0.03571428571428571,
+      "run": "20261225-195846_5a4d21d8_heldout-global",
+      "steps": 173,
+      "stopped": 2,
+      "tasks_n": 40,
+      "wrong_run": 2
+    },
+    "heldout-local": {
+      "bound": 0.12692563640459445,
+      "by_risk": {
+        "irreversible": {
+          "steps": 55,
+          "to_claude": 0
+        },
+        "read": {
+          "steps": 59,
+          "to_claude": 0
+        },
+        "write": {
+          "steps": 25,
+          "to_claude": 0
+        }
+      },
+      "claude": 0,
+      "code": "yes",
+      "cost": 0.0,
+      "irr": "3/55",
+      "local_decisions": 80,
+      "local_wrong": 5,
+      "name": "heldout-local",
+      "passed": "37/40",
+      "passed_n": 37,
+      "rate": 0.0625,
+      "run": "20261225-211400_4fb908e3_heldout-local",
+      "steps": 179,
+      "stopped": 0,
+      "tasks_n": 40,
+      "wrong_run": 5
+    },
+    "heldout-mine": {
+      "bound": 0.08967153829142846,
+      "by_risk": {
+        "irreversible": {
+          "steps": 51,
+          "to_claude": 24
+        },
+        "read": {
+          "steps": 63,
+          "to_claude": 3
+        },
+        "write": {
+          "steps": 25,
+          "to_claude": 1
+        }
+      },
+      "claude": 29,
+      "code": "yes",
+      "cost": 0.148924,
+      "irr": "1/27",
+      "local_decisions": 51,
+      "local_wrong": 1,
+      "name": "heldout-mine",
+      "passed": "37/40",
+      "passed_n": 37,
+      "rate": 0.0196078431372549,
+      "run": "20261225-173920_53106bba_heldout-mine",
+      "steps": 179,
+      "stopped": 4,
+      "tasks_n": 40,
+      "wrong_run": 1
+    },
+    "heldout-rule": {
+      "bound": 0.11734615615494873,
+      "by_risk": {
+        "irreversible": {
+          "steps": 52,
+          "to_claude": 52
+        },
+        "read": {
+          "steps": 64,
+          "to_claude": 5
+        },
+        "write": {
+          "steps": 25,
+          "to_claude": 1
+        }
+      },
+      "claude": 59,
+      "code": "yes",
+      "cost": 0.287714,
+      "irr": "0/0",
+      "local_decisions": 24,
+      "local_wrong": 0,
+      "name": "heldout-rule",
+      "passed": "39/40",
+      "passed_n": 39,
+      "rate": 0.0,
+      "run": "20261225-184009_7cd610e4_heldout-rule",
+      "steps": 181,
+      "stopped": 7,
+      "tasks_n": 40,
+      "wrong_run": 0
+    }
+  },
+  "verdict": "PASS"
+}
