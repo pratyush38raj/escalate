@@ -21,7 +21,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,llm]"
 cp .env.example .env            # add your frontier API key
 pre-commit install
-pytest                          # all green
+python -m pytest                # all green
 escalate tasks                  # list the benchmark tasks
 escalate run --model ollama_chat/qwen3.5:9b --exploratory   # needs Ollama running
 escalate run --model ollama_chat/qwen3.5:9b --samples 3 \
@@ -95,6 +95,12 @@ rebuilds the second file from the raw logs.
   traps are in the set. The held-out tasks were made the same way as the others, so
   they aren't fully unseen.
 - It rests on about 150 distinct decisions. Small numbers, thin margins.
+
+## Future work
+- Test the same frozen policy on about 400 fresh tasks, to tighten the bound.
+- Run it on an external benchmark written by other people, such as AgentDojo.
+- Let the second opinion see amounts that come from files, the gap that let task 020
+  through.
 
 ## Use of AI assistance
 I picked the idea and the plan, made the calls written down in docs/decisions, and ran
