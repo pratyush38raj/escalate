@@ -64,18 +64,23 @@ raw step logs aren't in git; they're attached to the GitHub release.
   right. If it falls for a look-alike address, it falls for it every time. A second check
   that only sees my request caught most of those.
 
+### How stable are these numbers?
+Resampling the 40 tasks 5,000 times (`python scripts/bootstrap_heldout.py`) gives 95%
+ranges. Against the rule, mine saves 18 to 43 calls to Claude and loses 0 to 5 tasks.
+It costs 12% to 24% of using Claude alone. So the savings hold up, while the drop in
+tasks passed could just be noise.
+
 ### Dashboard
 ```bash
 pip install -e ".[dashboard]"
 python -m streamlit run dashboard/app.py
 ```
-Four views: the overview (cost vs. tasks passed, the wrong-action bound against the 10%
-budget, steps by risk class), a grid of every task under every policy, the decisions
-that mattered (wrong local actions Claude caught, and the one that got through), and a
-step-by-step replay of any task. It reads only the two files in `results/`, so it works
-on a fresh clone. Task outcomes in `results/heldout_steps.json` come from replaying the
-logged actions; the scorer refuses to write them unless the replay matches every run's
-pass count.
+Five tabs: the results above, a budget explorer that relearns the thresholds as you
+move the budget, every escalation sorted into saves and false alarms, why agreement
+between samples can't catch a mistake the model makes every time, and how much
+evidence a bound needs. It reads only `results/heldout_summary.json` and
+`results/details.json`, so it works on a fresh clone. `python scripts/export_details.py`
+rebuilds the second file from the raw logs.
 
 ## Limitations
 - The sandbox is a mock world; real tools fail in messier ways.
