@@ -2,6 +2,15 @@
 
 Format: one section per tagged release. Tags follow the milestones.
 
+## [1.0.0] - 2026-12-26
+First public release. The 40-task held-out test, written up as a pilot.
+### Added
+- Results dashboard with five tabs (`dashboard/app.py`) and the small result files it reads (`results/`).
+- Bootstrap ranges for the held-out results.
+- Raw step logs for every official run, attached to the GitHub release.
+### Changed
+- The quickstart uses `python -m pytest`, and the README has a Future work section.
+
 ## [0.3.0] - 2026-12-26
 Calibrated routing, tested on held-out tasks.
 ### Added

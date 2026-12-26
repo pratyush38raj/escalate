@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "escalate-agent"
-version = "0.0.1"
+version = "1.0.0"
 description = "Risk-aware local/frontier agent runtime: a local model does most steps, risky steps escalate."
 readme = "README.md"
 requires-python = ">=3.11"
