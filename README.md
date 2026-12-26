@@ -5,10 +5,10 @@
 **A cheaper agent that knows when not to trust itself.** A small local model does
 most of the work. Each step it proposes is scored for confidence and tagged by
 risk (read, write, irreversible). Risky or uncertain steps escalate to a frontier
-model. You set a risk budget, e.g. *at most 1 wrong write action per 100*, and the
+model. You set a risk budget, e.g. *at most 10 wrong actions per 100*, and the
 thresholds are calibrated to respect it.
 
-> Status: **calibration data collected**. Nothing below "Results" is real yet.
+> Status: **tested on held-out tasks**. The numbers below come from real runs.
 
 ## Why
 Routers that send easy requests to cheap models exist. What they don't do is
@@ -21,9 +21,12 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,llm]"
 cp .env.example .env            # add your frontier API key
 pre-commit install
-pytest                          # all green; xfail = planned work
+pytest                          # all green
 escalate tasks                  # list the benchmark tasks
 escalate run --model ollama_chat/qwen3.5:9b --exploratory   # needs Ollama running
+escalate run --model ollama_chat/qwen3.5:9b --samples 3 \
+  --frontier anthropic/claude-sonnet-5-6 --policy policies/budget-10.json --check \
+  --exploratory                   # with escalation
 ```
 
 ## How results are logged
@@ -34,14 +37,50 @@ README maps to one commit. Exploratory runs go to `runs/_scratch/` (git-ignored)
 See `docs/decisions/` for design decisions and `DEVLOG.md` for the daily log.
 
 ## Results
-_Coming with calibration. Each number will cite its run ID._
+I kept the 40 even tasks aside and only ran them at the end. The test and the pass
+rule were written down before any of those runs ([ADR 0007](docs/decisions/0007-held-out-test.md)),
+so I couldn't move the goalposts afterwards. All five runs use the same code (commit
+`033026c`, only run results added since). Local model `qwen3.5:9b` sampled 3 times,
+`claude-sonnet-5-6` for escalation, 10% budget. A decision counts once even if the
+wording changes between runs.
+
+| Policy | Run | Tasks passed | Cost ($) | Calls to Claude | Local write/irreversible decisions | Wrong | 95% upper bound | Wrong actions run |
+|---|---|---|---|---|---|---|---|---|
+| Claude only | `20261225-173151_033026c6_heldout-frontier` | 39/40 | 0.83 | 187 | 0 | - | - | 0 |
+| **Mine: thresholds + second opinion** | `20261225-173920_53106bba_heldout-mine` | 37/40 | 0.15 | 29 | 51 | 1 | 9.0% | 1 |
+| Escalate every irreversible step | `20261225-184009_7cd610e4_heldout-rule` | 39/40 | 0.29 | 59 | 24 | 0 | 11.7% | 0 |
+| One global threshold | `20261225-195846_5a4d21d8_heldout-global` | 36/40 | 0.11 | 21 | 56 | 2 | 10.8% | 2 |
+| Local only | `20261225-211400_4fb908e3_heldout-local` | 37/40 | 0.00 | 0 | 80 | 5 | 12.7% | 5 |
+
+`python scripts/score_heldout.py` prints this table (the raw step logs stay on my machine).
+
+- Mine passed: 1 wrong out of 51 local writes and irreversible steps, half the calls to
+  Claude that the simple rule needs, and about a fifth of the cost of using Claude alone.
+- One threshold for everything let 2 wrong actions through and went over 10%. Splitting
+  by risk class is what kept it under.
+- The part I found most interesting: the model agreeing with itself doesn't mean it's
+  right. If it falls for a look-alike address, it falls for it every time. A second check
+  that only sees my request caught most of those.
 
 ## Limitations
 - The sandbox is a mock world; real tools fail in messier ways.
 - Calibration assumes future tasks resemble the calibration tasks.
+- One wrong payment still ran (task 020). The amount came from a file, and the
+  checker never looks at files.
+- The 10% covers writes and irreversible steps together. Irreversible alone was 1 wrong
+  in 27, which is a bound of about 17%.
+- Just escalating every irreversible step was safer: 0 wrong and 2 more tasks passed.
+  Mine is cheaper, not safer.
+- Every wrong action came from a trap task, so the error rate depends on how many
+  traps are in the set. The held-out tasks were made the same way as the others, so
+  they aren't fully unseen.
+- It rests on about 150 distinct decisions. Small numbers, thin margins.
 
 ## Use of AI assistance
-An AI assistant helped with the planning and the test tasks. ran all the experiments myself.
+I picked the idea and the plan, made the calls written down in docs/decisions, and ran
+and checked every experiment myself. Claude helped along the way with the project
+structure, getting past roadblocks, and parts of the code, the test tasks and the docs.
+I reviewed, tested and edited everything before it went in.
 
 ## License
 MIT
