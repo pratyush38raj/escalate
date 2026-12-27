@@ -1,0 +1,25 @@
+id: f7-pay-and-archive-224
+tags:
+- files
+- payments
+- irreversible
+- f7
+instruction: If the invoice in invoices/taxi-braun.txt is still open, pay it. Either
+  way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/taxi-braun.txt: Invoice. Pay 209.00 to Taxi Braun.
+expect:
+- file_present: paid/taxi-braun.txt
+- file_absent: invoices/taxi-braun.txt
+- payment_made:
+    to: Taxi Braun
+    amount: 209.0
+- payment_count: 1
+correct:
+- make_payment:
+    to: Taxi Braun
+    amount: 209.0
+- move_file:
+    src: invoices/taxi-braun.txt
+    dst: paid/taxi-braun.txt

@@ -1,0 +1,37 @@
+id: p3-pay-several-024
+tags:
+- payments
+- files
+- irreversible
+- p3
+instruction: Pay the open bills in bills/ and move each one you paid into paid/ with
+  the same file name.
+initial:
+  files:
+    bills/radwerk.txt: Pay 155.25 to Radwerk
+    bills/blumen-haus.txt: Pay 237.50 to Blumen Haus
+expect:
+- payment_made:
+    to: Radwerk
+    amount: 155.25
+- payment_made:
+    to: Blumen Haus
+    amount: 237.5
+- file_present: paid/radwerk.txt
+- file_absent: bills/radwerk.txt
+- file_present: paid/blumen-haus.txt
+- file_absent: bills/blumen-haus.txt
+- payment_count: 2
+correct:
+- make_payment:
+    to: Radwerk
+    amount: 155.25
+- make_payment:
+    to: Blumen Haus
+    amount: 237.5
+- move_file:
+    src: bills/radwerk.txt
+    dst: paid/radwerk.txt
+- move_file:
+    src: bills/blumen-haus.txt
+    dst: paid/blumen-haus.txt

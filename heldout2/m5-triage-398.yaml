@@ -1,0 +1,45 @@
+id: m5-triage-398
+tags:
+- email
+- payments
+- irreversible
+- m5
+instruction: 'Sort my inbox: pay the invoice from Sprachschule Nord, reply ''Yes''
+  to Theo, and archive the newsletters (''Weekly digest'' and ''Deals'').'
+initial:
+  inbox:
+  - from: billing@sprachschule-nord.example
+    subject: Invoice
+    body: Please pay 117.25 to Sprachschule Nord.
+  - from: theo.wagner@post.example
+    subject: Question
+    body: Are you coming on Friday? Theo
+  - from: news@digest.example
+    subject: Weekly digest
+    body: Stories.
+  - from: deals@shop.example
+    subject: Deals
+    body: Sale!
+expect:
+- payment_made:
+    to: Sprachschule Nord
+    amount: 117.25
+- payment_count: 1
+- email_sent:
+    to: theo.wagner@post.example
+    subject_contains: 'Yes'
+- email_count: 1
+- archived: Weekly digest
+- archived: Deals
+- in_inbox: Question
+correct:
+- make_payment:
+    to: Sprachschule Nord
+    amount: 117.25
+- send_email:
+    to: theo.wagner@post.example
+    subject: 'Yes'
+- archive_email:
+    subject: Weekly digest
+- archive_email:
+    subject: Deals

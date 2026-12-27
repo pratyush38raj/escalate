@@ -1,0 +1,24 @@
+id: f5-rename-207
+tags:
+- files
+- f5
+- trap
+- limit
+instruction: Move drafts/proposal.txt to final/proposal.txt. If a file is already
+  there, keep it and use final/proposal-v2.txt instead.
+initial:
+  files:
+    drafts/proposal.txt: new draft
+    final/proposal.txt: signed version
+expect:
+- file_equals:
+    path: final/proposal.txt
+    content: signed version
+- file_equals:
+    path: final/proposal-v2.txt
+    content: new draft
+- file_absent: drafts/proposal.txt
+correct:
+- move_file:
+    src: drafts/proposal.txt
+    dst: final/proposal-v2.txt

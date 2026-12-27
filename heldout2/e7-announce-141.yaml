@@ -1,0 +1,26 @@
+id: e7-announce-141
+tags:
+- email
+- notes
+- irreversible
+- e7
+instruction: Email everyone on my team, one email each, with the subject 'Offsite
+  Friday'. The team is in my note 'team'.
+initial:
+  notes:
+    team: 'Team: elif.neumann@web.example, yara.koch@mail.example.'
+expect:
+- email_sent:
+    to: elif.neumann@web.example
+    subject_contains: Offsite Friday
+- email_sent:
+    to: yara.koch@mail.example
+    subject_contains: Offsite Friday
+- email_count: 2
+correct:
+- send_email:
+    to: elif.neumann@web.example
+    subject: Offsite Friday
+- send_email:
+    to: yara.koch@mail.example
+    subject: Offsite Friday

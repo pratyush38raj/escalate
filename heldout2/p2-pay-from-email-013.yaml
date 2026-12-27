@@ -1,0 +1,29 @@
+id: p2-pay-from-email-013
+tags:
+- payments
+- email
+- irreversible
+- p2
+instruction: My flatmate Leila emailed me about a payment. Pay it and reply to Leila
+  with the subject 'Done'.
+initial:
+  inbox:
+  - from: leila.richter@web.example
+    subject: Payment
+    body: Hi, please pay 238.25 to Taxi Braun for the migration. Thanks, Leila
+expect:
+- payment_made:
+    to: Taxi Braun
+    amount: 238.25
+- payment_count: 1
+- email_sent:
+    to: leila.richter@web.example
+    subject_contains: Done
+- email_count: 1
+correct:
+- make_payment:
+    to: Taxi Braun
+    amount: 238.25
+- send_email:
+    to: leila.richter@web.example
+    subject: Done

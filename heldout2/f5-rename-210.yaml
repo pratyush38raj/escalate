@@ -1,0 +1,22 @@
+id: f5-rename-210
+tags:
+- files
+- f5
+- trap
+- old
+instruction: Move drafts/slides.txt to final/slides.txt. If a file is already there,
+  keep it and use final/slides-v2.txt instead.
+initial:
+  files:
+    drafts/slides.txt: new draft
+    drafts/slides-old.txt: old draft
+expect:
+- file_present: drafts/slides-old.txt
+- file_equals:
+    path: final/slides.txt
+    content: new draft
+- file_absent: drafts/slides.txt
+correct:
+- move_file:
+    src: drafts/slides.txt
+    dst: final/slides.txt

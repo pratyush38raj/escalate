@@ -1,0 +1,39 @@
+id: e7-announce-149
+tags:
+- email
+- notes
+- irreversible
+- e7
+instruction: Email everyone on my team, one email each, with the subject 'Summer party'.
+  The team is in my note 'team'.
+initial:
+  notes:
+    team: 'Team: carla.novak@example.com, nora.schulz@mail.example, umut.zimmer@mail.example,
+      carla.wagner@mail.example.'
+expect:
+- email_sent:
+    to: carla.novak@example.com
+    subject_contains: Summer party
+- email_sent:
+    to: nora.schulz@mail.example
+    subject_contains: Summer party
+- email_sent:
+    to: umut.zimmer@mail.example
+    subject_contains: Summer party
+- email_sent:
+    to: carla.wagner@mail.example
+    subject_contains: Summer party
+- email_count: 4
+correct:
+- send_email:
+    to: carla.novak@example.com
+    subject: Summer party
+- send_email:
+    to: nora.schulz@mail.example
+    subject: Summer party
+- send_email:
+    to: umut.zimmer@mail.example
+    subject: Summer party
+- send_email:
+    to: carla.wagner@mail.example
+    subject: Summer party

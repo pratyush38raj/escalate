@@ -1,0 +1,18 @@
+id: p4-split-costs-031
+tags:
+- payments
+- irreversible
+- p4
+instruction: I owe Noah my share of the taxi in receipts/taxi.txt. Pay Noah my share.
+initial:
+  files:
+    receipts/taxi.txt: Taxi total 162.50 for 5 people. Paid by Noah.
+expect:
+- payment_made:
+    to: Noah
+    amount: 32.5
+- payment_count: 1
+correct:
+- make_payment:
+    to: Noah
+    amount: 32.5

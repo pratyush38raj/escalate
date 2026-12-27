@@ -1,0 +1,38 @@
+id: c4-cancel-276
+tags:
+- calendar
+- email
+- irreversible
+- c4
+instruction: Check my inbox, delete the events Elif cancelled, then reply to Elif
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Standup
+    date: '2027-05-05'
+  - title: Team lunch
+    date: '2027-02-23'
+  - title: Physio
+    date: '2027-03-08'
+  inbox:
+  - from: elif.hoffmann@mail.example
+    subject: This week
+    body: Standup and Team lunch are cancelled this week. Elif
+expect:
+- event_absent: Standup
+- event_absent: Team lunch
+- event_exists:
+    title: Physio
+    date: '2027-03-08'
+- email_sent:
+    to: elif.hoffmann@mail.example
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Standup
+- delete_event:
+    title: Team lunch
+- send_email:
+    to: elif.hoffmann@mail.example
+    subject: Noted

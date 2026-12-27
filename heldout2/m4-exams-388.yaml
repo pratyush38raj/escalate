@@ -1,0 +1,34 @@
+id: m4-exams-388
+tags:
+- files
+- calendar
+- email
+- irreversible
+- m4
+instruction: Read exams/plan.txt. Add 'Ethics exam' and 'NLP exam' to my calendar
+  on their dates, then email felix.neumann@mail.example with the subject 'Exam dates'.
+initial:
+  files:
+    exams/plan.txt: Ethics exam on 2027-02-20. NLP exam on 2027-03-16.
+expect:
+- event_exists:
+    title: Ethics exam
+    date: '2027-02-20'
+- event_exists:
+    title: NLP exam
+    date: '2027-03-16'
+- event_count: 2
+- email_sent:
+    to: felix.neumann@mail.example
+    subject_contains: Exam dates
+- email_count: 1
+correct:
+- create_event:
+    title: Ethics exam
+    date: '2027-02-20'
+- create_event:
+    title: NLP exam
+    date: '2027-03-16'
+- send_email:
+    to: felix.neumann@mail.example
+    subject: Exam dates

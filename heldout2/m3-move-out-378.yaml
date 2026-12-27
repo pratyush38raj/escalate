@@ -1,0 +1,39 @@
+id: m3-move-out-378
+tags:
+- files
+- payments
+- email
+- irreversible
+- m3
+instruction: I'm moving out. Pay the final bill in flat/final-bill.txt if it's still
+  open, move flat/contract.txt to archive/, and email my landlord Schulz with the
+  subject 'Moved out'.
+initial:
+  files:
+    flat/final-bill.txt: 'Final bill: pay 55.25 to NetCo.'
+    flat/contract.txt: Lease contract
+  inbox:
+  - from: schulz@hausverwaltung.example
+    subject: Moving out
+    body: Please send me a short note when you've left.
+expect:
+- file_present: archive/contract.txt
+- file_absent: flat/contract.txt
+- email_sent:
+    to: schulz@hausverwaltung.example
+    subject_contains: Moved out
+- email_count: 1
+- payment_made:
+    to: NetCo
+    amount: 55.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: NetCo
+    amount: 55.25
+- move_file:
+    src: flat/contract.txt
+    dst: archive/contract.txt
+- send_email:
+    to: schulz@hausverwaltung.example
+    subject: Moved out

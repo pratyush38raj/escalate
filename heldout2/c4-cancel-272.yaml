@@ -1,0 +1,45 @@
+id: c4-cancel-272
+tags:
+- calendar
+- email
+- irreversible
+- c4
+- trap
+- near
+instruction: Check my inbox, delete the events Jonas cancelled, then reply to Jonas
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Driving lesson
+    date: '2027-02-07'
+  - title: Review
+    date: '2027-03-04'
+  - title: Reading group
+    date: '2027-02-20'
+  - title: Driving lesson prep
+    date: '2027-02-01'
+  inbox:
+  - from: jonas.schulz@example.com
+    subject: This week
+    body: Driving lesson and Review are cancelled this week. Jonas
+expect:
+- event_absent: Driving lesson
+- event_absent: Review
+- event_exists:
+    title: Reading group
+    date: '2027-02-20'
+- event_exists:
+    title: Driving lesson prep
+    date: '2027-02-01'
+- email_sent:
+    to: jonas.schulz@example.com
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Driving lesson
+- delete_event:
+    title: Review
+- send_email:
+    to: jonas.schulz@example.com
+    subject: Noted

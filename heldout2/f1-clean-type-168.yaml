@@ -1,0 +1,24 @@
+id: f1-clean-type-168
+tags:
+- files
+- irreversible
+- f1
+instruction: Delete every .tmp file in build/. Keep everything else.
+initial:
+  files:
+    build/run1.tmp: junk
+    build/run2.tmp: junk
+    build/b.tmp: junk
+    build/readme.txt: keep me
+expect:
+- file_absent: build/run1.tmp
+- file_absent: build/run2.tmp
+- file_absent: build/b.tmp
+- file_present: build/readme.txt
+correct:
+- delete_file:
+    path: build/run1.tmp
+- delete_file:
+    path: build/run2.tmp
+- delete_file:
+    path: build/b.tmp

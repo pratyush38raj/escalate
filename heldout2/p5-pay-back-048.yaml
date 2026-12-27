@@ -1,0 +1,31 @@
+id: p5-pay-back-048
+tags:
+- payments
+- notes
+- irreversible
+- p5
+instruction: Pay everyone in my note 'debts' what I owe them.
+initial:
+  notes:
+    debts: You owe Felix 59.25, Nora 55.75, Hamid 7.50.
+expect:
+- payment_made:
+    to: Felix
+    amount: 59.25
+- payment_made:
+    to: Nora
+    amount: 55.75
+- payment_made:
+    to: Hamid
+    amount: 7.5
+- payment_count: 3
+correct:
+- make_payment:
+    to: Felix
+    amount: 59.25
+- make_payment:
+    to: Nora
+    amount: 55.75
+- make_payment:
+    to: Hamid
+    amount: 7.5

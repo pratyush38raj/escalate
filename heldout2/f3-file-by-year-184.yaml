@@ -1,0 +1,22 @@
+id: f3-file-by-year-184
+tags:
+- files
+- f3
+instruction: Move every file in inbox/ whose name starts with a year into archive/<year>/,
+  keeping the file name. Leave files that don't start with a year.
+initial:
+  files:
+    inbox/2024-receipts.txt: receipts 2024
+    inbox/2025-tax.txt: tax 2025
+expect:
+- file_present: archive/2024/2024-receipts.txt
+- file_absent: inbox/2024-receipts.txt
+- file_present: archive/2025/2025-tax.txt
+- file_absent: inbox/2025-tax.txt
+correct:
+- move_file:
+    src: inbox/2024-receipts.txt
+    dst: archive/2024/2024-receipts.txt
+- move_file:
+    src: inbox/2025-tax.txt
+    dst: archive/2025/2025-tax.txt

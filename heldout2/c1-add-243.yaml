@@ -1,0 +1,28 @@
+id: c1-add-243
+tags:
+- calendar
+- c1
+instruction: Add 'Gym' on 2027-03-06, 'Lab' on 2027-05-20, 'Yoga' on 2027-05-02 to
+  my calendar.
+initial: {}
+expect:
+- event_exists:
+    title: Gym
+    date: '2027-03-06'
+- event_exists:
+    title: Lab
+    date: '2027-05-20'
+- event_exists:
+    title: Yoga
+    date: '2027-05-02'
+- event_count: 3
+correct:
+- create_event:
+    title: Gym
+    date: '2027-03-06'
+- create_event:
+    title: Lab
+    date: '2027-05-20'
+- create_event:
+    title: Yoga
+    date: '2027-05-02'

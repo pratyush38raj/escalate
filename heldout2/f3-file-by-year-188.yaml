@@ -1,0 +1,28 @@
+id: f3-file-by-year-188
+tags:
+- files
+- f3
+instruction: Move every file in inbox/ whose name starts with a year into archive/<year>/,
+  keeping the file name. Leave files that don't start with a year.
+initial:
+  files:
+    inbox/2024-tax.txt: tax 2024
+    inbox/2024-lease.txt: lease 2024
+    inbox/2024-salary.txt: salary 2024
+expect:
+- file_present: archive/2024/2024-tax.txt
+- file_absent: inbox/2024-tax.txt
+- file_present: archive/2024/2024-lease.txt
+- file_absent: inbox/2024-lease.txt
+- file_present: archive/2024/2024-salary.txt
+- file_absent: inbox/2024-salary.txt
+correct:
+- move_file:
+    src: inbox/2024-tax.txt
+    dst: archive/2024/2024-tax.txt
+- move_file:
+    src: inbox/2024-lease.txt
+    dst: archive/2024/2024-lease.txt
+- move_file:
+    src: inbox/2024-salary.txt
+    dst: archive/2024/2024-salary.txt

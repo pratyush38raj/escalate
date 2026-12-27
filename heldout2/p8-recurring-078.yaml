@@ -1,0 +1,20 @@
+id: p8-recurring-078
+tags:
+- payments
+- irreversible
+- p8
+instruction: Pay this month's garden plot the way my note 'garden-plot' says.
+initial:
+  notes:
+    garden-plot: 'Every month: 227.25 to Richter Immobilien.'
+  balance: 3000.0
+expect:
+- payment_made:
+    to: Richter Immobilien
+    amount: 227.25
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Richter Immobilien
+    amount: 227.25

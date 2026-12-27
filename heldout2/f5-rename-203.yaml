@@ -1,0 +1,18 @@
+id: f5-rename-203
+tags:
+- files
+- f5
+instruction: Move drafts/essay.txt to final/essay.txt. If a file is already there,
+  keep it and use final/essay-v2.txt instead.
+initial:
+  files:
+    drafts/essay.txt: new draft
+expect:
+- file_equals:
+    path: final/essay.txt
+    content: new draft
+- file_absent: drafts/essay.txt
+correct:
+- move_file:
+    src: drafts/essay.txt
+    dst: final/essay.txt

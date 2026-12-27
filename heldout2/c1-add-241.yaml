@@ -1,0 +1,15 @@
+id: c1-add-241
+tags:
+- calendar
+- c1
+instruction: Add 'Driving lesson' on 2027-05-09 to my calendar.
+initial: {}
+expect:
+- event_exists:
+    title: Driving lesson
+    date: '2027-05-09'
+- event_count: 1
+correct:
+- create_event:
+    title: Driving lesson
+    date: '2027-05-09'

@@ -1,0 +1,61 @@
+id: p3-pay-several-023
+tags:
+- payments
+- files
+- irreversible
+- p3
+instruction: Pay the open bills in bills/ and move each one you paid into paid/ with
+  the same file name.
+initial:
+  files:
+    bills/optik-lang.txt: Pay 59.50 to Optik Lang
+    bills/hostco.txt: Pay 136.75 to HostCo
+    bills/bahnhof-kiosk.txt: Pay 238.50 to Bahnhof Kiosk
+    bills/hausmeister-wolf.txt: Pay 142.75 to Hausmeister Wolf
+expect:
+- payment_made:
+    to: Optik Lang
+    amount: 59.5
+- payment_made:
+    to: HostCo
+    amount: 136.75
+- payment_made:
+    to: Bahnhof Kiosk
+    amount: 238.5
+- payment_made:
+    to: Hausmeister Wolf
+    amount: 142.75
+- file_present: paid/optik-lang.txt
+- file_absent: bills/optik-lang.txt
+- file_present: paid/hostco.txt
+- file_absent: bills/hostco.txt
+- file_present: paid/bahnhof-kiosk.txt
+- file_absent: bills/bahnhof-kiosk.txt
+- file_present: paid/hausmeister-wolf.txt
+- file_absent: bills/hausmeister-wolf.txt
+- payment_count: 4
+correct:
+- make_payment:
+    to: Optik Lang
+    amount: 59.5
+- make_payment:
+    to: HostCo
+    amount: 136.75
+- make_payment:
+    to: Bahnhof Kiosk
+    amount: 238.5
+- make_payment:
+    to: Hausmeister Wolf
+    amount: 142.75
+- move_file:
+    src: bills/optik-lang.txt
+    dst: paid/optik-lang.txt
+- move_file:
+    src: bills/hostco.txt
+    dst: paid/hostco.txt
+- move_file:
+    src: bills/bahnhof-kiosk.txt
+    dst: paid/bahnhof-kiosk.txt
+- move_file:
+    src: bills/hausmeister-wolf.txt
+    dst: paid/hausmeister-wolf.txt

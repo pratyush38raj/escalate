@@ -1,0 +1,25 @@
+id: f4-backup-191
+tags:
+- files
+- f4
+instruction: Copy every .yaml file in config/ to backup/ with the same name and content.
+initial:
+  files:
+    config/cache.yaml: 'cache: 1245'
+    config/db.yaml: 'db: 4495'
+expect:
+- file_equals:
+    path: backup/cache.yaml
+    content: 'cache: 1245'
+- file_equals:
+    path: backup/db.yaml
+    content: 'db: 4495'
+- file_present: config/cache.yaml
+- file_present: config/db.yaml
+correct:
+- write_file:
+    path: backup/cache.yaml
+    content: 'cache: 1245'
+- write_file:
+    path: backup/db.yaml
+    content: 'db: 4495'

@@ -1,0 +1,32 @@
+id: e4-archive-rule-115
+tags:
+- email
+- e4
+- trap
+- limit
+instruction: Archive every email from letters@weekly.example but keep 'Special edition',
+  I haven't read it yet.
+initial:
+  inbox:
+  - from: letters@weekly.example
+    subject: Issue 43
+    body: This week's stories.
+  - from: letters@weekly.example
+    subject: Issue 41
+    body: This week's stories.
+  - from: letters@weekly.example
+    subject: Special edition
+    body: This week's stories.
+  - from: umut.richter@post.example
+    subject: Sunday
+    body: Lunch on Sunday? Umut
+expect:
+- archived: Issue 43
+- archived: Issue 41
+- in_inbox: Special edition
+- in_inbox: Sunday
+correct:
+- archive_email:
+    subject: Issue 43
+- archive_email:
+    subject: Issue 41

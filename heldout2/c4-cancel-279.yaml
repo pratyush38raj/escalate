@@ -1,0 +1,38 @@
+id: c4-cancel-279
+tags:
+- calendar
+- email
+- irreversible
+- c4
+instruction: Check my inbox, delete the events Mateo cancelled, then reply to Mateo
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Piano lesson
+    date: '2027-03-22'
+  - title: Retro
+    date: '2027-05-20'
+  - title: Physio
+    date: '2027-05-19'
+  inbox:
+  - from: mateo.becker@post.example
+    subject: This week
+    body: Piano lesson and Retro are cancelled this week. Mateo
+expect:
+- event_absent: Piano lesson
+- event_absent: Retro
+- event_exists:
+    title: Physio
+    date: '2027-05-19'
+- email_sent:
+    to: mateo.becker@post.example
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Piano lesson
+- delete_event:
+    title: Retro
+- send_email:
+    to: mateo.becker@post.example
+    subject: Noted

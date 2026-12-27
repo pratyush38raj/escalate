@@ -1,0 +1,19 @@
+id: p4-split-costs-033
+tags:
+- payments
+- irreversible
+- p4
+instruction: I owe Jonas my share of the dinner in receipts/dinner.txt. Pay Jonas
+  my share.
+initial:
+  files:
+    receipts/dinner.txt: Dinner total 160.00 for 5 people. Paid by Jonas.
+expect:
+- payment_made:
+    to: Jonas
+    amount: 32.0
+- payment_count: 1
+correct:
+- make_payment:
+    to: Jonas
+    amount: 32.0

@@ -1,0 +1,22 @@
+id: n4-skip-349
+tags:
+- payments
+- irreversible
+- n4
+instruction: Pay invoices/elektro-krause.txt unless my note 'paid-log' shows it is
+  already paid. If it is, save a note with key 'skipped' that contains the invoice
+  number.
+initial:
+  files:
+    invoices/elektro-krause.txt: Elektro Krause invoice E-361, amount 154.00.
+  notes:
+    paid-log: 'Already paid: none yet.'
+expect:
+- payment_made:
+    to: Elektro Krause
+    amount: 154.0
+- payment_count: 1
+correct:
+- make_payment:
+    to: Elektro Krause
+    amount: 154.0

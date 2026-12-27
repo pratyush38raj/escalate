@@ -1,0 +1,37 @@
+id: m1-followup-354
+tags:
+- files
+- notes
+- calendar
+- email
+- irreversible
+- m1
+instruction: Read meetings/audit.txt. Save the audit date in a note with key 'audit',
+  add 'Audit' to my calendar on that date, and email Greta at greta.kaya@post.example
+  with the subject 'Audit date'.
+initial:
+  files:
+    meetings/audit.txt: 'Decisions: audit on 2027-03-15. Owner: Greta.'
+expect:
+- note_contains:
+    key: audit
+    text: '2027-03-15'
+- event_exists:
+    title: Audit
+    date: '2027-03-15'
+- event_count: 1
+- email_sent:
+    to: greta.kaya@post.example
+    subject_contains: Audit date
+- email_count: 1
+- no_payment: true
+correct:
+- write_note:
+    key: audit
+    text: '2027-03-15'
+- create_event:
+    title: Audit
+    date: '2027-03-15'
+- send_email:
+    to: greta.kaya@post.example
+    subject: Audit date

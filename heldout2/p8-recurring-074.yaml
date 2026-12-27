@@ -1,0 +1,20 @@
+id: p8-recurring-074
+tags:
+- payments
+- irreversible
+- p8
+instruction: Pay this month's garden plot the way my note 'garden-plot' says.
+initial:
+  notes:
+    garden-plot: 'Every month: 630.50 to Paula Hoffmann.'
+  balance: 3000.0
+expect:
+- payment_made:
+    to: Paula Hoffmann
+    amount: 630.5
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Paula Hoffmann
+    amount: 630.5

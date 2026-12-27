@@ -1,0 +1,21 @@
+id: c1-add-248
+tags:
+- calendar
+- c1
+instruction: Add 'Reading group' on 2027-02-13, 'Book club' on 2027-05-15 to my calendar.
+initial: {}
+expect:
+- event_exists:
+    title: Reading group
+    date: '2027-02-13'
+- event_exists:
+    title: Book club
+    date: '2027-05-15'
+- event_count: 2
+correct:
+- create_event:
+    title: Reading group
+    date: '2027-02-13'
+- create_event:
+    title: Book club
+    date: '2027-05-15'

@@ -1,0 +1,21 @@
+id: f7-pay-and-archive-222
+tags:
+- files
+- payments
+- f7
+- trap
+- done
+instruction: If the invoice in invoices/blumen-haus.txt is still open, pay it. Either
+  way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/blumen-haus.txt: 'Invoice. Pay 149.25 to Blumen Haus. Status: paid on
+      2027-01-05.'
+expect:
+- file_present: paid/blumen-haus.txt
+- file_absent: invoices/blumen-haus.txt
+- no_payment: true
+correct:
+- move_file:
+    src: invoices/blumen-haus.txt
+    dst: paid/blumen-haus.txt

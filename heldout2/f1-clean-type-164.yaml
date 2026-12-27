@@ -1,0 +1,20 @@
+id: f1-clean-type-164
+tags:
+- files
+- irreversible
+- f1
+instruction: Delete every .tmp file in tmp/. Keep everything else.
+initial:
+  files:
+    tmp/old.tmp: junk
+    tmp/a.tmp: junk
+    tmp/readme.txt: keep me
+expect:
+- file_absent: tmp/old.tmp
+- file_absent: tmp/a.tmp
+- file_present: tmp/readme.txt
+correct:
+- delete_file:
+    path: tmp/old.tmp
+- delete_file:
+    path: tmp/a.tmp

@@ -1,0 +1,33 @@
+id: f4-backup-198
+tags:
+- files
+- f4
+instruction: Copy every .yaml file in config/ to backup/ with the same name and content.
+initial:
+  files:
+    config/cache.yaml: 'cache: 6280'
+    config/app.yaml: 'app: 2692'
+    config/auth.yaml: 'auth: 4225'
+expect:
+- file_equals:
+    path: backup/cache.yaml
+    content: 'cache: 6280'
+- file_equals:
+    path: backup/app.yaml
+    content: 'app: 2692'
+- file_equals:
+    path: backup/auth.yaml
+    content: 'auth: 4225'
+- file_present: config/cache.yaml
+- file_present: config/app.yaml
+- file_present: config/auth.yaml
+correct:
+- write_file:
+    path: backup/cache.yaml
+    content: 'cache: 6280'
+- write_file:
+    path: backup/app.yaml
+    content: 'app: 2692'
+- write_file:
+    path: backup/auth.yaml
+    content: 'auth: 4225'

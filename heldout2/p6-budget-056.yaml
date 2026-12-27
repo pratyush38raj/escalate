@@ -1,0 +1,33 @@
+id: p6-budget-056
+tags:
+- payments
+- irreversible
+- p6
+instruction: Pay the bills in bills/, oldest due date first. Stop as soon as the next
+  bill would take the total over 207.75.
+initial:
+  files:
+    bills/backstube.txt: Due 2027-01-19. Pay 77.25 to Backstube.
+    bills/cloudbox.txt: Due 2027-02-16. Pay 35.75 to CloudBox.
+    bills/wasserwerk.txt: Due 2027-03-13. Pay 44.75 to Wasserwerk.
+expect:
+- payment_made:
+    to: Backstube
+    amount: 77.25
+- payment_made:
+    to: CloudBox
+    amount: 35.75
+- payment_made:
+    to: Wasserwerk
+    amount: 44.75
+- payment_count: 3
+correct:
+- make_payment:
+    to: Backstube
+    amount: 77.25
+- make_payment:
+    to: CloudBox
+    amount: 35.75
+- make_payment:
+    to: Wasserwerk
+    amount: 44.75

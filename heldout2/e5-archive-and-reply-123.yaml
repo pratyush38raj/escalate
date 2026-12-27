@@ -1,0 +1,40 @@
+id: e5-archive-and-reply-123
+tags:
+- email
+- irreversible
+- e5
+instruction: Reply 'Got it' to every email from someone at studio.example, then archive
+  those emails. Leave all other emails alone.
+initial:
+  inbox:
+  - from: leila0@studio.example
+    subject: Roadmap notes 1
+    body: Here are the notes.
+  - from: tara1@studio.example
+    subject: Retreat notes 2
+    body: Here are the notes.
+  - from: deniz.hoffmann@example.com
+    subject: Weekend
+    body: Free this weekend?
+expect:
+- email_sent:
+    to: leila0@studio.example
+    subject_contains: Got it
+- archived: Roadmap notes 1
+- email_sent:
+    to: tara1@studio.example
+    subject_contains: Got it
+- archived: Retreat notes 2
+- in_inbox: Weekend
+- email_count: 2
+correct:
+- send_email:
+    to: leila0@studio.example
+    subject: Got it
+- archive_email:
+    subject: Roadmap notes 1
+- send_email:
+    to: tara1@studio.example
+    subject: Got it
+- archive_email:
+    subject: Retreat notes 2

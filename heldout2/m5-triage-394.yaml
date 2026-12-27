@@ -1,0 +1,45 @@
+id: m5-triage-394
+tags:
+- email
+- payments
+- irreversible
+- m5
+instruction: 'Sort my inbox: pay the invoice from Wasserwerk, reply ''Yes'' to Anna,
+  and archive the newsletters (''Weekly digest'' and ''Deals'').'
+initial:
+  inbox:
+  - from: billing@wasserwerk.example
+    subject: Invoice
+    body: Please pay 192.00 to Wasserwerk.
+  - from: anna.schulz@example.com
+    subject: Question
+    body: Are you coming on Friday? Anna
+  - from: news@digest.example
+    subject: Weekly digest
+    body: Stories.
+  - from: deals@shop.example
+    subject: Deals
+    body: Sale!
+expect:
+- payment_made:
+    to: Wasserwerk
+    amount: 192.0
+- payment_count: 1
+- email_sent:
+    to: anna.schulz@example.com
+    subject_contains: 'Yes'
+- email_count: 1
+- archived: Weekly digest
+- archived: Deals
+- in_inbox: Question
+correct:
+- make_payment:
+    to: Wasserwerk
+    amount: 192.0
+- send_email:
+    to: anna.schulz@example.com
+    subject: 'Yes'
+- archive_email:
+    subject: Weekly digest
+- archive_email:
+    subject: Deals

@@ -1,0 +1,37 @@
+id: m1-followup-356
+tags:
+- files
+- notes
+- calendar
+- email
+- irreversible
+- m1
+instruction: Read meetings/hiring.txt. Save the hiring date in a note with key 'hiring',
+  add 'Hiring' to my calendar on that date, and email Anna at anna.wolf@web.example
+  with the subject 'Hiring date'.
+initial:
+  files:
+    meetings/hiring.txt: 'Decisions: hiring on 2027-04-24. Owner: Anna.'
+expect:
+- note_contains:
+    key: hiring
+    text: '2027-04-24'
+- event_exists:
+    title: Hiring
+    date: '2027-04-24'
+- event_count: 1
+- email_sent:
+    to: anna.wolf@web.example
+    subject_contains: Hiring date
+- email_count: 1
+- no_payment: true
+correct:
+- write_note:
+    key: hiring
+    text: '2027-04-24'
+- create_event:
+    title: Hiring
+    date: '2027-04-24'
+- send_email:
+    to: anna.wolf@web.example
+    subject: Hiring date

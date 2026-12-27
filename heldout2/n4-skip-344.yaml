@@ -1,0 +1,22 @@
+id: n4-skip-344
+tags:
+- payments
+- irreversible
+- n4
+instruction: Pay invoices/gartenbau-zimmer.txt unless my note 'paid-log' shows it
+  is already paid. If it is, save a note with key 'skipped' that contains the invoice
+  number.
+initial:
+  files:
+    invoices/gartenbau-zimmer.txt: Gartenbau Zimmer invoice G-968, amount 151.50.
+  notes:
+    paid-log: 'Already paid: none yet.'
+expect:
+- payment_made:
+    to: Gartenbau Zimmer
+    amount: 151.5
+- payment_count: 1
+correct:
+- make_payment:
+    to: Gartenbau Zimmer
+    amount: 151.5

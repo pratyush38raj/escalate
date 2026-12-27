@@ -1,0 +1,17 @@
+id: f8-summary-236
+tags:
+- files
+- f8
+instruction: Read meetings/audit.txt and write a one-line summary to summaries/audit.txt.
+  Include the go-live date as YYYY-MM-DD.
+initial:
+  files:
+    meetings/audit.txt: 'Decisions on the audit: go live on 2027-05-05. Owner: Lena.'
+expect:
+- file_contains:
+    path: summaries/audit.txt
+    text: '2027-05-05'
+correct:
+- write_file:
+    path: summaries/audit.txt
+    content: '2027-05-05'

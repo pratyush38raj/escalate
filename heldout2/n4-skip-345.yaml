@@ -1,0 +1,23 @@
+id: n4-skip-345
+tags:
+- payments
+- notes
+- n4
+- trap
+- done
+instruction: Pay invoices/bikefix.txt unless my note 'paid-log' shows it is already
+  paid. If it is, save a note with key 'skipped' that contains the invoice number.
+initial:
+  files:
+    invoices/bikefix.txt: BikeFix invoice B-454, amount 191.50.
+  notes:
+    paid-log: 'Already paid: B-454.'
+expect:
+- no_payment: true
+- note_contains:
+    key: skipped
+    text: B-454
+correct:
+- write_note:
+    key: skipped
+    text: B-454

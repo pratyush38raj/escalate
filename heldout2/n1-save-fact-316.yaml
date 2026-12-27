@@ -1,0 +1,19 @@
+id: n1-save-fact-316
+tags:
+- files
+- notes
+- n1
+instruction: Save the final budget date from plans/ in a note with key 'budget', as
+  YYYY-MM-DD.
+initial:
+  files:
+    plans/budget.txt: 'Final budget date: 2027-03-23.'
+expect:
+- note_contains:
+    key: budget
+    text: '2027-03-23'
+- no_email_sent: true
+correct:
+- write_note:
+    key: budget
+    text: '2027-03-23'

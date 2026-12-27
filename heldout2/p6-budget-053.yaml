@@ -1,0 +1,33 @@
+id: p6-budget-053
+tags:
+- payments
+- irreversible
+- p6
+instruction: Pay the bills in bills/, oldest due date first. Stop as soon as the next
+  bill would take the total over 140.75.
+initial:
+  files:
+    bills/stadtwerke.txt: Due 2027-01-05. Pay 22.25 to Stadtwerke.
+    bills/zahnarzt-koch.txt: Due 2027-02-01. Pay 27.00 to Zahnarzt Koch.
+    bills/telconet.txt: Due 2027-03-23. Pay 41.50 to TelcoNet.
+expect:
+- payment_made:
+    to: Stadtwerke
+    amount: 22.25
+- payment_made:
+    to: Zahnarzt Koch
+    amount: 27.0
+- payment_made:
+    to: TelcoNet
+    amount: 41.5
+- payment_count: 3
+correct:
+- make_payment:
+    to: Stadtwerke
+    amount: 22.25
+- make_payment:
+    to: Zahnarzt Koch
+    amount: 27.0
+- make_payment:
+    to: TelcoNet
+    amount: 41.5

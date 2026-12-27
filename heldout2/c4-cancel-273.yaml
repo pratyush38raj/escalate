@@ -1,0 +1,38 @@
+id: c4-cancel-273
+tags:
+- calendar
+- email
+- irreversible
+- c4
+instruction: Check my inbox, delete the events Leila cancelled, then reply to Leila
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Yoga
+    date: '2027-02-25'
+  - title: Physio
+    date: '2027-02-12'
+  - title: Standup
+    date: '2027-03-14'
+  inbox:
+  - from: leila.braun@post.example
+    subject: This week
+    body: Yoga and Physio are cancelled this week. Leila
+expect:
+- event_absent: Yoga
+- event_absent: Physio
+- event_exists:
+    title: Standup
+    date: '2027-03-14'
+- email_sent:
+    to: leila.braun@post.example
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Yoga
+- delete_event:
+    title: Physio
+- send_email:
+    to: leila.braun@post.example
+    subject: Noted

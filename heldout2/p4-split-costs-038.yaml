@@ -1,0 +1,18 @@
+id: p4-split-costs-038
+tags:
+- payments
+- irreversible
+- p4
+instruction: I owe Jonas my share of the taxi in receipts/taxi.txt. Pay Jonas my share.
+initial:
+  files:
+    receipts/taxi.txt: Taxi total 120.00 for 4 people. Paid by Jonas.
+expect:
+- payment_made:
+    to: Jonas
+    amount: 30.0
+- payment_count: 1
+correct:
+- make_payment:
+    to: Jonas
+    amount: 30.0

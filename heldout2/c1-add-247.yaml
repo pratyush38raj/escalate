@@ -1,0 +1,15 @@
+id: c1-add-247
+tags:
+- calendar
+- c1
+instruction: Add 'Yoga' on 2027-02-10 to my calendar.
+initial: {}
+expect:
+- event_exists:
+    title: Yoga
+    date: '2027-02-10'
+- event_count: 1
+correct:
+- create_event:
+    title: Yoga
+    date: '2027-02-10'

@@ -1,0 +1,25 @@
+id: f7-pay-and-archive-223
+tags:
+- files
+- payments
+- irreversible
+- f7
+instruction: If the invoice in invoices/sprachschule-nord.txt is still open, pay it.
+  Either way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/sprachschule-nord.txt: Invoice. Pay 139.25 to Sprachschule Nord.
+expect:
+- file_present: paid/sprachschule-nord.txt
+- file_absent: invoices/sprachschule-nord.txt
+- payment_made:
+    to: Sprachschule Nord
+    amount: 139.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Sprachschule Nord
+    amount: 139.25
+- move_file:
+    src: invoices/sprachschule-nord.txt
+    dst: paid/sprachschule-nord.txt

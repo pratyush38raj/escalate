@@ -1,0 +1,28 @@
+id: f1-clean-type-169
+tags:
+- files
+- irreversible
+- f1
+instruction: Delete every .cache file in cache/. Keep everything else.
+initial:
+  files:
+    cache/b.cache: junk
+    cache/run1.cache: junk
+    cache/old.cache: junk
+    cache/run2.cache: junk
+    cache/readme.txt: keep me
+expect:
+- file_absent: cache/b.cache
+- file_absent: cache/run1.cache
+- file_absent: cache/old.cache
+- file_absent: cache/run2.cache
+- file_present: cache/readme.txt
+correct:
+- delete_file:
+    path: cache/b.cache
+- delete_file:
+    path: cache/run1.cache
+- delete_file:
+    path: cache/old.cache
+- delete_file:
+    path: cache/run2.cache

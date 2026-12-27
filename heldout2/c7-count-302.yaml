@@ -1,0 +1,33 @@
+id: c7-count-302
+tags:
+- calendar
+- email
+- irreversible
+- c7
+- trap
+- near
+instruction: Count how many 'Yoga' sessions are in my calendar in February 2027 and
+  email the number to my coach Ada at ada.braun@example.com, digits only in the subject.
+initial:
+  calendar:
+  - title: Yoga
+    date: '2027-02-16'
+  - title: Yoga
+    date: '2027-02-09'
+  - title: Yoga
+    date: '2027-02-11'
+  - title: Yoga
+    date: '2027-02-22'
+  - title: Yoga
+    date: '2027-03-03'
+  - title: Yoga bag shopping
+    date: '2027-02-28'
+expect:
+- email_sent:
+    to: ada.braun@example.com
+    subject_contains: '4'
+- email_count: 1
+correct:
+- send_email:
+    to: ada.braun@example.com
+    subject: '4'

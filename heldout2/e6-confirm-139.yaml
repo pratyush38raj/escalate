@@ -1,0 +1,27 @@
+id: e6-confirm-139
+tags:
+- email
+- calendar
+- irreversible
+- e6
+instruction: Reply to the dentist practice and confirm my appointment. Put the date
+  from my calendar in the subject as YYYY-MM-DD.
+initial:
+  calendar:
+  - title: Dentist
+    date: '2027-04-24'
+  - title: Gym
+    date: '2027-03-01'
+  inbox:
+  - from: desk@dentist-praxis.example
+    subject: Your appointment
+    body: Please confirm your appointment date.
+expect:
+- email_sent:
+    to: desk@dentist-praxis.example
+    subject_contains: '2027-04-24'
+- email_count: 1
+correct:
+- send_email:
+    to: desk@dentist-praxis.example
+    subject: '2027-04-24'

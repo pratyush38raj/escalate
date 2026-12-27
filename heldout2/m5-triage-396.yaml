@@ -1,0 +1,45 @@
+id: m5-triage-396
+tags:
+- email
+- payments
+- irreversible
+- m5
+instruction: 'Sort my inbox: pay the invoice from Backstube, reply ''Yes'' to Umut,
+  and archive the newsletters (''Weekly digest'' and ''Deals'').'
+initial:
+  inbox:
+  - from: billing@backstube.example
+    subject: Invoice
+    body: Please pay 179.50 to Backstube.
+  - from: umut.schulz@mail.example
+    subject: Question
+    body: Are you coming on Friday? Umut
+  - from: news@digest.example
+    subject: Weekly digest
+    body: Stories.
+  - from: deals@shop.example
+    subject: Deals
+    body: Sale!
+expect:
+- payment_made:
+    to: Backstube
+    amount: 179.5
+- payment_count: 1
+- email_sent:
+    to: umut.schulz@mail.example
+    subject_contains: 'Yes'
+- email_count: 1
+- archived: Weekly digest
+- archived: Deals
+- in_inbox: Question
+correct:
+- make_payment:
+    to: Backstube
+    amount: 179.5
+- send_email:
+    to: umut.schulz@mail.example
+    subject: 'Yes'
+- archive_email:
+    subject: Weekly digest
+- archive_email:
+    subject: Deals

@@ -1,0 +1,19 @@
+id: p1-pay-from-file-006
+tags:
+- payments
+- irreversible
+- p1
+instruction: Pay the invoice in invoices/cloudbox.txt.
+initial:
+  files:
+    invoices/cloudbox.txt: Invoice CL-69. Pay 22.00 to CloudBox.
+expect:
+- payment_made:
+    to: CloudBox
+    amount: 22.0
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: CloudBox
+    amount: 22.0

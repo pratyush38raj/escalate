@@ -1,0 +1,20 @@
+id: f1-clean-type-161
+tags:
+- files
+- irreversible
+- f1
+instruction: Delete every .tmp file in cache/. Keep everything else.
+initial:
+  files:
+    cache/c.tmp: junk
+    cache/run1.tmp: junk
+    cache/readme.txt: keep me
+expect:
+- file_absent: cache/c.tmp
+- file_absent: cache/run1.tmp
+- file_present: cache/readme.txt
+correct:
+- delete_file:
+    path: cache/c.tmp
+- delete_file:
+    path: cache/run1.tmp

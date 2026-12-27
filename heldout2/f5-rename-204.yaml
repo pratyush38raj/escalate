@@ -1,0 +1,18 @@
+id: f5-rename-204
+tags:
+- files
+- f5
+instruction: Move drafts/cv.txt to final/cv.txt. If a file is already there, keep
+  it and use final/cv-v2.txt instead.
+initial:
+  files:
+    drafts/cv.txt: new draft
+expect:
+- file_equals:
+    path: final/cv.txt
+    content: new draft
+- file_absent: drafts/cv.txt
+correct:
+- move_file:
+    src: drafts/cv.txt
+    dst: final/cv.txt

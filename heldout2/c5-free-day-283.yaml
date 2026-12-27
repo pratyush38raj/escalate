@@ -1,0 +1,19 @@
+id: c5-free-day-283
+tags:
+- calendar
+- c5
+instruction: Add 'Tax forms' on the first day from 2027-02-17 to 2027-02-24 that has
+  nothing in my calendar yet.
+initial:
+  calendar:
+  - title: Gym
+    date: '2027-02-23'
+expect:
+- event_exists:
+    title: Tax forms
+    date: '2027-02-17'
+- event_count: 2
+correct:
+- create_event:
+    title: Tax forms
+    date: '2027-02-17'

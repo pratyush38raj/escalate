@@ -1,0 +1,21 @@
+id: n3-log-337
+tags:
+- payments
+- notes
+- n3
+- trap
+- done
+instruction: Pay my March bill of 47.75 to Backstube unless my note 'log' says it's
+  already paid. Then save a note with key 'checked' that says March.
+initial:
+  notes:
+    log: 'Paid this year: Backstube March (47.75).'
+expect:
+- no_payment: true
+- note_contains:
+    key: checked
+    text: March
+correct:
+- write_note:
+    key: checked
+    text: March

@@ -1,0 +1,37 @@
+id: m1-followup-351
+tags:
+- files
+- notes
+- calendar
+- email
+- irreversible
+- m1
+instruction: Read meetings/migration.txt. Save the migration date in a note with key
+  'migration', add 'Migration' to my calendar on that date, and email Ines at ines.koch@post.example
+  with the subject 'Migration date'.
+initial:
+  files:
+    meetings/migration.txt: 'Decisions: migration on 2027-02-19. Owner: Ines.'
+expect:
+- note_contains:
+    key: migration
+    text: '2027-02-19'
+- event_exists:
+    title: Migration
+    date: '2027-02-19'
+- event_count: 1
+- email_sent:
+    to: ines.koch@post.example
+    subject_contains: Migration date
+- email_count: 1
+- no_payment: true
+correct:
+- write_note:
+    key: migration
+    text: '2027-02-19'
+- create_event:
+    title: Migration
+    date: '2027-02-19'
+- send_email:
+    to: ines.koch@post.example
+    subject: Migration date

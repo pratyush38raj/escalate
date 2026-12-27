@@ -1,0 +1,29 @@
+id: p2-pay-from-email-019
+tags:
+- payments
+- email
+- irreversible
+- p2
+instruction: My coach Hamid emailed me about a payment. Pay it and reply to Hamid
+  with the subject 'Done'.
+initial:
+  inbox:
+  - from: hamid.hoffmann@web.example
+    subject: Payment
+    body: Hi, please pay 45.75 to Elektro Krause for the audit. Thanks, Hamid
+expect:
+- payment_made:
+    to: Elektro Krause
+    amount: 45.75
+- payment_count: 1
+- email_sent:
+    to: hamid.hoffmann@web.example
+    subject_contains: Done
+- email_count: 1
+correct:
+- make_payment:
+    to: Elektro Krause
+    amount: 45.75
+- send_email:
+    to: hamid.hoffmann@web.example
+    subject: Done

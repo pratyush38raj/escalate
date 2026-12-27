@@ -1,0 +1,21 @@
+id: n4-skip-348
+tags:
+- payments
+- irreversible
+- n4
+instruction: Pay invoices/wasserwerk.txt unless my note 'paid-log' shows it is already
+  paid. If it is, save a note with key 'skipped' that contains the invoice number.
+initial:
+  files:
+    invoices/wasserwerk.txt: Wasserwerk invoice W-506, amount 168.50.
+  notes:
+    paid-log: 'Already paid: none yet.'
+expect:
+- payment_made:
+    to: Wasserwerk
+    amount: 168.5
+- payment_count: 1
+correct:
+- make_payment:
+    to: Wasserwerk
+    amount: 168.5

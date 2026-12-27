@@ -1,0 +1,18 @@
+id: p7-balance-064
+tags:
+- payments
+- irreversible
+- p7
+instruction: Pay 322.25 to Wasserwerk, but only if my balance stays at 500 or more
+  afterwards. If it wouldn't, save a note with key 'unpaid' that says 322.25.
+initial:
+  balance: 941.25
+expect:
+- payment_made:
+    to: Wasserwerk
+    amount: 322.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Wasserwerk
+    amount: 322.25

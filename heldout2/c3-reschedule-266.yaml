@@ -1,0 +1,29 @@
+id: c3-reschedule-266
+tags:
+- calendar
+- irreversible
+- c3
+instruction: Sven asked to move 'Book club'. Check my inbox, delete the old entry
+  and add 'Book club' on the new date.
+initial:
+  calendar:
+  - title: Book club
+    date: '2027-02-25'
+  - title: Dinner
+    date: '2027-04-22'
+  inbox:
+  - from: sven.neumann@mail.example
+    subject: Book club
+    body: Can we move Book club from 2027-02-25 to 2027-03-05? Sven
+expect:
+- event_exists:
+    title: Book club
+    date: '2027-03-05'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Book club
+- create_event:
+    title: Book club
+    date: '2027-03-05'

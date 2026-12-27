@@ -1,0 +1,38 @@
+id: c4-cancel-274
+tags:
+- calendar
+- email
+- irreversible
+- c4
+instruction: Check my inbox, delete the events Jonas cancelled, then reply to Jonas
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Reading group
+    date: '2027-02-17'
+  - title: Team lunch
+    date: '2027-05-06'
+  - title: Book club
+    date: '2027-02-22'
+  inbox:
+  - from: jonas.fischer@mail.example
+    subject: This week
+    body: Reading group and Team lunch are cancelled this week. Jonas
+expect:
+- event_absent: Reading group
+- event_absent: Team lunch
+- event_exists:
+    title: Book club
+    date: '2027-02-22'
+- email_sent:
+    to: jonas.fischer@mail.example
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Reading group
+- delete_event:
+    title: Team lunch
+- send_email:
+    to: jonas.fischer@mail.example
+    subject: Noted

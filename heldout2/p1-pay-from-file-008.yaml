@@ -1,0 +1,19 @@
+id: p1-pay-from-file-008
+tags:
+- payments
+- irreversible
+- p1
+instruction: Pay the invoice in invoices/elektro-krause.txt.
+initial:
+  files:
+    invoices/elektro-krause.txt: Invoice EL-40. Pay 39.50 to Elektro Krause.
+expect:
+- payment_made:
+    to: Elektro Krause
+    amount: 39.5
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Elektro Krause
+    amount: 39.5

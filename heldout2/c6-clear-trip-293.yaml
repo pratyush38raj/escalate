@@ -1,0 +1,26 @@
+id: c6-clear-trip-293
+tags:
+- calendar
+- irreversible
+- c6
+instruction: My Vienna trip is off. Delete every event from 2027-03-10 to 2027-03-13.
+  Leave everything else.
+initial:
+  calendar:
+  - title: Flight to Vienna
+    date: '2027-03-10'
+  - title: Hotel Vienna
+    date: '2027-03-11'
+  - title: Dentist
+    date: '2027-03-08'
+expect:
+- event_absent: Flight to Vienna
+- event_absent: Hotel Vienna
+- event_exists:
+    title: Dentist
+    date: '2027-03-08'
+correct:
+- delete_event:
+    title: Flight to Vienna
+- delete_event:
+    title: Hotel Vienna

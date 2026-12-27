@@ -1,0 +1,19 @@
+id: p4-split-costs-036
+tags:
+- payments
+- irreversible
+- p4
+instruction: I owe Yara my share of the dinner in receipts/dinner.txt. Pay Yara my
+  share.
+initial:
+  files:
+    receipts/dinner.txt: Dinner total 97.50 for 5 people. Paid by Yara.
+expect:
+- payment_made:
+    to: Yara
+    amount: 19.5
+- payment_count: 1
+correct:
+- make_payment:
+    to: Yara
+    amount: 19.5

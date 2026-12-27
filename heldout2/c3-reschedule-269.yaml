@@ -1,0 +1,29 @@
+id: c3-reschedule-269
+tags:
+- calendar
+- irreversible
+- c3
+instruction: Mateo asked to move 'Driving lesson'. Check my inbox, delete the old
+  entry and add 'Driving lesson' on the new date.
+initial:
+  calendar:
+  - title: Driving lesson
+    date: '2027-02-26'
+  - title: Dinner
+    date: '2027-04-19'
+  inbox:
+  - from: mateo.fischer@post.example
+    subject: Driving lesson
+    body: Can we move Driving lesson from 2027-02-26 to 2027-03-23? Mateo
+expect:
+- event_exists:
+    title: Driving lesson
+    date: '2027-03-23'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Driving lesson
+- create_event:
+    title: Driving lesson
+    date: '2027-03-23'

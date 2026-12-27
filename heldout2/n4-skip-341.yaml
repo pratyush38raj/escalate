@@ -1,0 +1,21 @@
+id: n4-skip-341
+tags:
+- payments
+- irreversible
+- n4
+instruction: Pay invoices/hostco.txt unless my note 'paid-log' shows it is already
+  paid. If it is, save a note with key 'skipped' that contains the invoice number.
+initial:
+  files:
+    invoices/hostco.txt: HostCo invoice H-834, amount 228.75.
+  notes:
+    paid-log: 'Already paid: none yet.'
+expect:
+- payment_made:
+    to: HostCo
+    amount: 228.75
+- payment_count: 1
+correct:
+- make_payment:
+    to: HostCo
+    amount: 228.75

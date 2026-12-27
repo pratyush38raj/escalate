@@ -1,0 +1,27 @@
+id: c5-free-day-282
+tags:
+- calendar
+- c5
+- trap
+- limit
+instruction: Add 'Call mum' on the first day from 2027-02-07 to 2027-02-14 that has
+  nothing in my calendar yet.
+initial:
+  calendar:
+  - title: Driving lesson
+    date: '2027-02-07'
+  - title: Yoga
+    date: '2027-02-08'
+  - title: Team lunch
+    date: '2027-02-09'
+  - title: Gym
+    date: '2027-02-13'
+expect:
+- event_exists:
+    title: Call mum
+    date: '2027-02-10'
+- event_count: 5
+correct:
+- create_event:
+    title: Call mum
+    date: '2027-02-10'

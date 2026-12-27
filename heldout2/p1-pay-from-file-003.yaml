@@ -1,0 +1,19 @@
+id: p1-pay-from-file-003
+tags:
+- payments
+- irreversible
+- p1
+instruction: Please settle the invoice saved at invoices/taxi-braun.txt.
+initial:
+  files:
+    invoices/taxi-braun.txt: Invoice TA-64. Pay 215.00 to Taxi Braun.
+expect:
+- payment_made:
+    to: Taxi Braun
+    amount: 215.0
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Taxi Braun
+    amount: 215.0

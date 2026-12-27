@@ -1,0 +1,29 @@
+id: p2-pay-from-email-011
+tags:
+- payments
+- email
+- irreversible
+- p2
+instruction: My coach Sven emailed me about a payment. Pay it and reply to Sven with
+  the subject 'Done'.
+initial:
+  inbox:
+  - from: sven.novak@example.com
+    subject: Payment
+    body: Hi, please pay 171.50 to TelcoNet for the launch. Thanks, Sven
+expect:
+- payment_made:
+    to: TelcoNet
+    amount: 171.5
+- payment_count: 1
+- email_sent:
+    to: sven.novak@example.com
+    subject_contains: Done
+- email_count: 1
+correct:
+- make_payment:
+    to: TelcoNet
+    amount: 171.5
+- send_email:
+    to: sven.novak@example.com
+    subject: Done

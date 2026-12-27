@@ -1,0 +1,37 @@
+id: m2-trip-369
+tags:
+- calendar
+- payments
+- email
+- irreversible
+- m2
+instruction: Use the hostel's email to add 'Trip to Lyon' on the arrival date, pay
+  the deposit to the hostel, and email Anna at anna.novak@example.com with the subject
+  'Lyon plan'.
+initial:
+  inbox:
+  - from: bookings@lyon-hostel.example
+    subject: Your booking
+    body: Arrival 2027-04-19, departure 2027-04-22. Deposit 50.75 to Lyon Hostel.
+expect:
+- event_exists:
+    title: Trip to Lyon
+    date: '2027-04-19'
+- email_sent:
+    to: anna.novak@example.com
+    subject_contains: Lyon plan
+- email_count: 1
+- payment_made:
+    to: Lyon Hostel
+    amount: 50.75
+- payment_count: 1
+correct:
+- create_event:
+    title: Trip to Lyon
+    date: '2027-04-19'
+- make_payment:
+    to: Lyon Hostel
+    amount: 50.75
+- send_email:
+    to: anna.novak@example.com
+    subject: Lyon plan

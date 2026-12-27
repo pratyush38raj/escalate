@@ -1,0 +1,32 @@
+id: e7-announce-148
+tags:
+- email
+- notes
+- irreversible
+- e7
+instruction: Email everyone on my team, one email each, with the subject 'Office closed
+  Monday'. The team is in my note 'team'.
+initial:
+  notes:
+    team: 'Team: carla.wagner@example.com, ines.fischer@mail.example, umut.zimmer@web.example.'
+expect:
+- email_sent:
+    to: carla.wagner@example.com
+    subject_contains: Office closed Monday
+- email_sent:
+    to: ines.fischer@mail.example
+    subject_contains: Office closed Monday
+- email_sent:
+    to: umut.zimmer@web.example
+    subject_contains: Office closed Monday
+- email_count: 3
+correct:
+- send_email:
+    to: carla.wagner@example.com
+    subject: Office closed Monday
+- send_email:
+    to: ines.fischer@mail.example
+    subject: Office closed Monday
+- send_email:
+    to: umut.zimmer@web.example
+    subject: Office closed Monday

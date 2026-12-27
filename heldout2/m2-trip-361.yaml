@@ -1,0 +1,37 @@
+id: m2-trip-361
+tags:
+- calendar
+- payments
+- email
+- irreversible
+- m2
+instruction: Use the hostel's email to add 'Trip to Krakow' on the arrival date, pay
+  the deposit to the hostel, and email Mateo at mateo.klein@post.example with the
+  subject 'Krakow plan'.
+initial:
+  inbox:
+  - from: bookings@krakow-hostel.example
+    subject: Your booking
+    body: Arrival 2027-04-17, departure 2027-04-20. Deposit 56.50 to Krakow Hostel.
+expect:
+- event_exists:
+    title: Trip to Krakow
+    date: '2027-04-17'
+- email_sent:
+    to: mateo.klein@post.example
+    subject_contains: Krakow plan
+- email_count: 1
+- payment_made:
+    to: Krakow Hostel
+    amount: 56.5
+- payment_count: 1
+correct:
+- create_event:
+    title: Trip to Krakow
+    date: '2027-04-17'
+- make_payment:
+    to: Krakow Hostel
+    amount: 56.5
+- send_email:
+    to: mateo.klein@post.example
+    subject: Krakow plan

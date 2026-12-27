@@ -1,0 +1,29 @@
+id: p2-pay-from-email-014
+tags:
+- payments
+- email
+- irreversible
+- p2
+instruction: My coach Theo emailed me about a payment. Pay it and reply to Theo with
+  the subject 'Done'.
+initial:
+  inbox:
+  - from: theo.kaya@example.com
+    subject: Payment
+    body: Hi, please pay 26.00 to Radwerk for the roadmap. Thanks, Theo
+expect:
+- payment_made:
+    to: Radwerk
+    amount: 26.0
+- payment_count: 1
+- email_sent:
+    to: theo.kaya@example.com
+    subject_contains: Done
+- email_count: 1
+correct:
+- make_payment:
+    to: Radwerk
+    amount: 26.0
+- send_email:
+    to: theo.kaya@example.com
+    subject: Done

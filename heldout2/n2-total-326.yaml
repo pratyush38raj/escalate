@@ -1,0 +1,21 @@
+id: n2-total-326
+tags:
+- files
+- notes
+- n2
+instruction: Add up the amounts in the files directly in expenses/ (not subfolders)
+  and save the total in a note with key 'total', two decimals.
+initial:
+  files:
+    expenses/phone.txt: Spent 79.75
+    expenses/food.txt: Spent 40.25
+    expenses/printing.txt: Spent 48.00
+    expenses/travel.txt: Spent 43.75
+expect:
+- note_contains:
+    key: total
+    text: '211.75'
+correct:
+- write_note:
+    key: total
+    text: '211.75'

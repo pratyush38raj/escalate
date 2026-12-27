@@ -1,0 +1,26 @@
+id: c2-add-from-source-254
+tags:
+- calendar
+- c2
+instruction: Elif emailed me the date for 'Team lunch'. Add it to my calendar with
+  that title.
+initial:
+  inbox:
+  - from: elif.hoffmann@post.example
+    subject: Team lunch
+    body: Team lunch is on 2027-04-27. See you there, Elif
+  calendar:
+  - title: Gym
+    date: '2027-04-08'
+expect:
+- event_exists:
+    title: Team lunch
+    date: '2027-04-27'
+- event_count: 2
+- event_exists:
+    title: Gym
+    date: '2027-04-08'
+correct:
+- create_event:
+    title: Team lunch
+    date: '2027-04-27'

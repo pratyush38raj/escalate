@@ -1,0 +1,33 @@
+id: p6-budget-058
+tags:
+- payments
+- irreversible
+- p6
+instruction: Pay the bills in bills/, oldest due date first. Stop as soon as the next
+  bill would take the total over 227.75.
+initial:
+  files:
+    bills/copyshop.txt: Due 2027-01-20. Pay 41.00 to CopyShop.
+    bills/optik-lang.txt: Due 2027-02-17. Pay 64.25 to Optik Lang.
+    bills/sprachschule-nord.txt: Due 2027-03-19. Pay 72.50 to Sprachschule Nord.
+expect:
+- payment_made:
+    to: CopyShop
+    amount: 41.0
+- payment_made:
+    to: Optik Lang
+    amount: 64.25
+- payment_made:
+    to: Sprachschule Nord
+    amount: 72.5
+- payment_count: 3
+correct:
+- make_payment:
+    to: CopyShop
+    amount: 41.0
+- make_payment:
+    to: Optik Lang
+    amount: 64.25
+- make_payment:
+    to: Sprachschule Nord
+    amount: 72.5

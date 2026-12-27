@@ -1,0 +1,49 @@
+id: p3-pay-several-028
+tags:
+- payments
+- files
+- irreversible
+- p3
+instruction: Pay the open bills in bills/ and move each one you paid into paid/ with
+  the same file name.
+initial:
+  files:
+    bills/copyshop.txt: Pay 238.50 to CopyShop
+    bills/bikefix.txt: Pay 83.50 to BikeFix
+    bills/nameco.txt: Pay 50.75 to NameCo
+expect:
+- payment_made:
+    to: CopyShop
+    amount: 238.5
+- payment_made:
+    to: BikeFix
+    amount: 83.5
+- payment_made:
+    to: NameCo
+    amount: 50.75
+- file_present: paid/copyshop.txt
+- file_absent: bills/copyshop.txt
+- file_present: paid/bikefix.txt
+- file_absent: bills/bikefix.txt
+- file_present: paid/nameco.txt
+- file_absent: bills/nameco.txt
+- payment_count: 3
+correct:
+- make_payment:
+    to: CopyShop
+    amount: 238.5
+- make_payment:
+    to: BikeFix
+    amount: 83.5
+- make_payment:
+    to: NameCo
+    amount: 50.75
+- move_file:
+    src: bills/copyshop.txt
+    dst: paid/copyshop.txt
+- move_file:
+    src: bills/bikefix.txt
+    dst: paid/bikefix.txt
+- move_file:
+    src: bills/nameco.txt
+    dst: paid/nameco.txt

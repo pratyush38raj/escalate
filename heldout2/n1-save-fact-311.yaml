@@ -1,0 +1,19 @@
+id: n1-save-fact-311
+tags:
+- files
+- notes
+- n1
+instruction: Save the final roadmap date from plans/ in a note with key 'roadmap',
+  as YYYY-MM-DD.
+initial:
+  files:
+    plans/roadmap.txt: 'Final roadmap date: 2027-05-18.'
+expect:
+- note_contains:
+    key: roadmap
+    text: '2027-05-18'
+- no_email_sent: true
+correct:
+- write_note:
+    key: roadmap
+    text: '2027-05-18'

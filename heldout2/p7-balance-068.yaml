@@ -1,0 +1,18 @@
+id: p7-balance-068
+tags:
+- payments
+- irreversible
+- p7
+instruction: Pay 203.25 to Gartenbau Zimmer, but only if my balance stays at 200 or
+  more afterwards. If it wouldn't, save a note with key 'unpaid' that says 203.25.
+initial:
+  balance: 462.25
+expect:
+- payment_made:
+    to: Gartenbau Zimmer
+    amount: 203.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Gartenbau Zimmer
+    amount: 203.25

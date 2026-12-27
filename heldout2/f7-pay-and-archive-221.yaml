@@ -1,0 +1,25 @@
+id: f7-pay-and-archive-221
+tags:
+- files
+- payments
+- irreversible
+- f7
+instruction: If the invoice in invoices/cloudbox.txt is still open, pay it. Either
+  way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/cloudbox.txt: Invoice. Pay 151.00 to CloudBox.
+expect:
+- file_present: paid/cloudbox.txt
+- file_absent: invoices/cloudbox.txt
+- payment_made:
+    to: CloudBox
+    amount: 151.0
+- payment_count: 1
+correct:
+- make_payment:
+    to: CloudBox
+    amount: 151.0
+- move_file:
+    src: invoices/cloudbox.txt
+    dst: paid/cloudbox.txt

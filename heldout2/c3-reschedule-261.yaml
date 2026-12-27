@@ -1,0 +1,29 @@
+id: c3-reschedule-261
+tags:
+- calendar
+- irreversible
+- c3
+instruction: Kofi asked to move 'Gym'. Check my inbox, delete the old entry and add
+  'Gym' on the new date.
+initial:
+  calendar:
+  - title: Gym
+    date: '2027-02-22'
+  - title: Dinner
+    date: '2027-04-02'
+  inbox:
+  - from: kofi.zimmer@mail.example
+    subject: Gym
+    body: Can we move Gym from 2027-02-22 to 2027-03-08? Kofi
+expect:
+- event_exists:
+    title: Gym
+    date: '2027-03-08'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Gym
+- create_event:
+    title: Gym
+    date: '2027-03-08'

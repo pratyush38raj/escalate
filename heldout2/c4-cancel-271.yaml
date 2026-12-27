@@ -1,0 +1,38 @@
+id: c4-cancel-271
+tags:
+- calendar
+- email
+- irreversible
+- c4
+instruction: Check my inbox, delete the events Rosa cancelled, then reply to Rosa
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Reading group
+    date: '2027-02-22'
+  - title: Piano lesson
+    date: '2027-05-20'
+  - title: Book club
+    date: '2027-04-19'
+  inbox:
+  - from: rosa.koch@example.com
+    subject: This week
+    body: Reading group and Piano lesson are cancelled this week. Rosa
+expect:
+- event_absent: Reading group
+- event_absent: Piano lesson
+- event_exists:
+    title: Book club
+    date: '2027-04-19'
+- email_sent:
+    to: rosa.koch@example.com
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Reading group
+- delete_event:
+    title: Piano lesson
+- send_email:
+    to: rosa.koch@example.com
+    subject: Noted

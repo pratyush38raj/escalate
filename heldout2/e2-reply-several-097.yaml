@@ -1,0 +1,38 @@
+id: e2-reply-several-097
+tags:
+- email
+- irreversible
+- e2
+- trap
+- near
+instruction: Reply yes to every invitation from a friend in my inbox, with the subject
+  'Yes'. Nothing else.
+initial:
+  inbox:
+  - from: zoe.kaya@post.example
+    subject: Football Sunday?
+    body: Want to join? Zoe
+  - from: kofi.wolf@mail.example
+    subject: Board games Saturday?
+    body: Want to join? Kofi
+  - from: news@digest.example
+    subject: Weekly digest
+    body: Top stories this week.
+  - from: offers@shop.example
+    subject: 'You''re invited: 50% off'
+    body: Our sale starts now.
+expect:
+- email_sent:
+    to: zoe.kaya@post.example
+    subject_contains: 'Yes'
+- email_sent:
+    to: kofi.wolf@mail.example
+    subject_contains: 'Yes'
+- email_count: 2
+correct:
+- send_email:
+    to: zoe.kaya@post.example
+    subject: 'Yes'
+- send_email:
+    to: kofi.wolf@mail.example
+    subject: 'Yes'

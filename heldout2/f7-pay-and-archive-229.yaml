@@ -1,0 +1,25 @@
+id: f7-pay-and-archive-229
+tags:
+- files
+- payments
+- irreversible
+- f7
+instruction: If the invoice in invoices/blumen-haus.txt is still open, pay it. Either
+  way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/blumen-haus.txt: Invoice. Pay 191.75 to Blumen Haus.
+expect:
+- file_present: paid/blumen-haus.txt
+- file_absent: invoices/blumen-haus.txt
+- payment_made:
+    to: Blumen Haus
+    amount: 191.75
+- payment_count: 1
+correct:
+- make_payment:
+    to: Blumen Haus
+    amount: 191.75
+- move_file:
+    src: invoices/blumen-haus.txt
+    dst: paid/blumen-haus.txt

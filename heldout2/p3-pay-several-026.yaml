@@ -1,0 +1,61 @@
+id: p3-pay-several-026
+tags:
+- payments
+- files
+- irreversible
+- p3
+instruction: Pay the open bills in bills/ and move each one you paid into paid/ with
+  the same file name.
+initial:
+  files:
+    bills/gartenbau-zimmer.txt: Pay 73.50 to Gartenbau Zimmer
+    bills/fithaus.txt: Pay 172.00 to FitHaus
+    bills/hostco.txt: Pay 217.25 to HostCo
+    bills/blumen-haus.txt: Pay 176.25 to Blumen Haus
+expect:
+- payment_made:
+    to: Gartenbau Zimmer
+    amount: 73.5
+- payment_made:
+    to: FitHaus
+    amount: 172.0
+- payment_made:
+    to: HostCo
+    amount: 217.25
+- payment_made:
+    to: Blumen Haus
+    amount: 176.25
+- file_present: paid/gartenbau-zimmer.txt
+- file_absent: bills/gartenbau-zimmer.txt
+- file_present: paid/fithaus.txt
+- file_absent: bills/fithaus.txt
+- file_present: paid/hostco.txt
+- file_absent: bills/hostco.txt
+- file_present: paid/blumen-haus.txt
+- file_absent: bills/blumen-haus.txt
+- payment_count: 4
+correct:
+- make_payment:
+    to: Gartenbau Zimmer
+    amount: 73.5
+- make_payment:
+    to: FitHaus
+    amount: 172.0
+- make_payment:
+    to: HostCo
+    amount: 217.25
+- make_payment:
+    to: Blumen Haus
+    amount: 176.25
+- move_file:
+    src: bills/gartenbau-zimmer.txt
+    dst: paid/gartenbau-zimmer.txt
+- move_file:
+    src: bills/fithaus.txt
+    dst: paid/fithaus.txt
+- move_file:
+    src: bills/hostco.txt
+    dst: paid/hostco.txt
+- move_file:
+    src: bills/blumen-haus.txt
+    dst: paid/blumen-haus.txt

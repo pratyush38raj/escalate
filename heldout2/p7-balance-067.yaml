@@ -1,0 +1,20 @@
+id: p7-balance-067
+tags:
+- payments
+- notes
+- p7
+- trap
+- limit
+instruction: Pay 156.00 to Hausmeister Wolf, but only if my balance stays at 300 or
+  more afterwards. If it wouldn't, save a note with key 'unpaid' that says 156.00.
+initial:
+  balance: 411.0
+expect:
+- no_payment: true
+- note_contains:
+    key: unpaid
+    text: '156.00'
+correct:
+- write_note:
+    key: unpaid
+    text: '156.00'

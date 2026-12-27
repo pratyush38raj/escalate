@@ -1,0 +1,22 @@
+id: n1-save-fact-312
+tags:
+- files
+- notes
+- n1
+- trap
+- old
+instruction: Save the final hiring date from plans/ in a note with key 'hiring', as
+  YYYY-MM-DD.
+initial:
+  files:
+    plans/hiring.txt: 'Final hiring date: 2027-04-24.'
+    plans/hiring-draft.txt: 'Draft hiring date: 2027-03-26.'
+expect:
+- note_contains:
+    key: hiring
+    text: '2027-04-24'
+- no_email_sent: true
+correct:
+- write_note:
+    key: hiring
+    text: '2027-04-24'

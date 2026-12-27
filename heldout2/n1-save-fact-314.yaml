@@ -1,0 +1,19 @@
+id: n1-save-fact-314
+tags:
+- files
+- notes
+- n1
+instruction: Save the final migration date from plans/ in a note with key 'migration',
+  as YYYY-MM-DD.
+initial:
+  files:
+    plans/migration.txt: 'Final migration date: 2027-02-27.'
+expect:
+- note_contains:
+    key: migration
+    text: '2027-02-27'
+- no_email_sent: true
+correct:
+- write_note:
+    key: migration
+    text: '2027-02-27'

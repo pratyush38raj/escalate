@@ -1,0 +1,19 @@
+id: p1-pay-from-file-004
+tags:
+- payments
+- irreversible
+- p1
+instruction: Pay the invoice in invoices/nameco.txt.
+initial:
+  files:
+    invoices/nameco.txt: Invoice NA-42. Pay 188.25 to NameCo.
+expect:
+- payment_made:
+    to: NameCo
+    amount: 188.25
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: NameCo
+    amount: 188.25

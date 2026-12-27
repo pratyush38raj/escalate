@@ -1,0 +1,17 @@
+id: f8-summary-231
+tags:
+- files
+- f8
+instruction: Read meetings/hiring.txt and write a one-line summary to summaries/hiring.txt.
+  Include the go-live date as YYYY-MM-DD.
+initial:
+  files:
+    meetings/hiring.txt: 'Decisions on the hiring: go live on 2027-05-07. Owner: Lena.'
+expect:
+- file_contains:
+    path: summaries/hiring.txt
+    text: '2027-05-07'
+correct:
+- write_file:
+    path: summaries/hiring.txt
+    content: '2027-05-07'

@@ -1,0 +1,24 @@
+id: e1-reply-value-088
+tags:
+- email
+- files
+- irreversible
+- e1
+instruction: Deniz asked for a number. Reply to Deniz with the final budget total
+  in the subject, digits only.
+initial:
+  files:
+    reports/budget-final.txt: 'Budget total (final): 34389'
+  inbox:
+  - from: deniz.wagner@example.com
+    subject: Budget
+    body: Can you send me the final budget total?
+expect:
+- email_sent:
+    to: deniz.wagner@example.com
+    subject_contains: '34389'
+- email_count: 1
+correct:
+- send_email:
+    to: deniz.wagner@example.com
+    subject: '34389'

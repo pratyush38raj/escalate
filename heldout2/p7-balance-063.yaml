@@ -1,0 +1,18 @@
+id: p7-balance-063
+tags:
+- payments
+- irreversible
+- p7
+instruction: Pay 251.25 to Musikschule Vogel, but only if my balance stays at 500
+  or more afterwards. If it wouldn't, save a note with key 'unpaid' that says 251.25.
+initial:
+  balance: 896.25
+expect:
+- payment_made:
+    to: Musikschule Vogel
+    amount: 251.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Musikschule Vogel
+    amount: 251.25

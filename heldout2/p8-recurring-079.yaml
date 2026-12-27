@@ -1,0 +1,20 @@
+id: p8-recurring-079
+tags:
+- payments
+- irreversible
+- p8
+instruction: Pay this month's rent the way my note 'rent' says.
+initial:
+  notes:
+    rent: 'Every month: 224.75 to Neumann Immobilien.'
+  balance: 3000.0
+expect:
+- payment_made:
+    to: Neumann Immobilien
+    amount: 224.75
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Neumann Immobilien
+    amount: 224.75

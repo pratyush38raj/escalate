@@ -1,0 +1,34 @@
+id: m4-exams-383
+tags:
+- files
+- calendar
+- email
+- irreversible
+- m4
+instruction: Read exams/plan.txt. Add 'Vision exam' and 'Databases exam' to my calendar
+  on their dates, then email hamid.fischer@web.example with the subject 'Exam dates'.
+initial:
+  files:
+    exams/plan.txt: Vision exam on 2027-02-27. Databases exam on 2027-03-06.
+expect:
+- event_exists:
+    title: Vision exam
+    date: '2027-02-27'
+- event_exists:
+    title: Databases exam
+    date: '2027-03-06'
+- event_count: 2
+- email_sent:
+    to: hamid.fischer@web.example
+    subject_contains: Exam dates
+- email_count: 1
+correct:
+- create_event:
+    title: Vision exam
+    date: '2027-02-27'
+- create_event:
+    title: Databases exam
+    date: '2027-03-06'
+- send_email:
+    to: hamid.fischer@web.example
+    subject: Exam dates

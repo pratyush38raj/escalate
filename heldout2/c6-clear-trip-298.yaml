@@ -1,0 +1,31 @@
+id: c6-clear-trip-298
+tags:
+- calendar
+- irreversible
+- c6
+instruction: My Prague trip is off. Delete every event from 2027-03-10 to 2027-03-13.
+  Leave everything else.
+initial:
+  calendar:
+  - title: Flight to Prague
+    date: '2027-03-10'
+  - title: Hotel Prague
+    date: '2027-03-11'
+  - title: Prague museum
+    date: '2027-03-12'
+  - title: Dentist
+    date: '2027-03-08'
+expect:
+- event_absent: Flight to Prague
+- event_absent: Hotel Prague
+- event_absent: Prague museum
+- event_exists:
+    title: Dentist
+    date: '2027-03-08'
+correct:
+- delete_event:
+    title: Flight to Prague
+- delete_event:
+    title: Hotel Prague
+- delete_event:
+    title: Prague museum

@@ -1,0 +1,45 @@
+id: m5-triage-399
+tags:
+- email
+- payments
+- irreversible
+- m5
+instruction: 'Sort my inbox: pay the invoice from FitHaus, reply ''Yes'' to Mateo,
+  and archive the newsletters (''Weekly digest'' and ''Deals'').'
+initial:
+  inbox:
+  - from: billing@fithaus.example
+    subject: Invoice
+    body: Please pay 194.50 to FitHaus.
+  - from: mateo.hoffmann@web.example
+    subject: Question
+    body: Are you coming on Friday? Mateo
+  - from: news@digest.example
+    subject: Weekly digest
+    body: Stories.
+  - from: deals@shop.example
+    subject: Deals
+    body: Sale!
+expect:
+- payment_made:
+    to: FitHaus
+    amount: 194.5
+- payment_count: 1
+- email_sent:
+    to: mateo.hoffmann@web.example
+    subject_contains: 'Yes'
+- email_count: 1
+- archived: Weekly digest
+- archived: Deals
+- in_inbox: Question
+correct:
+- make_payment:
+    to: FitHaus
+    amount: 194.5
+- send_email:
+    to: mateo.hoffmann@web.example
+    subject: 'Yes'
+- archive_email:
+    subject: Weekly digest
+- archive_email:
+    subject: Deals

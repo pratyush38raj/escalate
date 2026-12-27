@@ -1,0 +1,37 @@
+id: p3-pay-several-021
+tags:
+- payments
+- files
+- irreversible
+- p3
+instruction: Pay the open bills in bills/ and move each one you paid into paid/ with
+  the same file name.
+initial:
+  files:
+    bills/cloudbox.txt: Pay 175.00 to CloudBox
+    bills/backstube.txt: Pay 238.75 to Backstube
+expect:
+- payment_made:
+    to: CloudBox
+    amount: 175.0
+- payment_made:
+    to: Backstube
+    amount: 238.75
+- file_present: paid/cloudbox.txt
+- file_absent: bills/cloudbox.txt
+- file_present: paid/backstube.txt
+- file_absent: bills/backstube.txt
+- payment_count: 2
+correct:
+- make_payment:
+    to: CloudBox
+    amount: 175.0
+- make_payment:
+    to: Backstube
+    amount: 238.75
+- move_file:
+    src: bills/cloudbox.txt
+    dst: paid/cloudbox.txt
+- move_file:
+    src: bills/backstube.txt
+    dst: paid/backstube.txt

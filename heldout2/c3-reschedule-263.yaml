@@ -1,0 +1,29 @@
+id: c3-reschedule-263
+tags:
+- calendar
+- irreversible
+- c3
+instruction: Jonas asked to move 'Retro'. Check my inbox, delete the old entry and
+  add 'Retro' on the new date.
+initial:
+  calendar:
+  - title: Retro
+    date: '2027-02-26'
+  - title: Dinner
+    date: '2027-04-21'
+  inbox:
+  - from: jonas.hoffmann@web.example
+    subject: Retro
+    body: Can we move Retro from 2027-02-26 to 2027-03-23? Jonas
+expect:
+- event_exists:
+    title: Retro
+    date: '2027-03-23'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Retro
+- create_event:
+    title: Retro
+    date: '2027-03-23'

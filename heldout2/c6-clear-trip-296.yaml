@@ -1,0 +1,31 @@
+id: c6-clear-trip-296
+tags:
+- calendar
+- irreversible
+- c6
+instruction: My Oslo trip is off. Delete every event from 2027-03-05 to 2027-03-08.
+  Leave everything else.
+initial:
+  calendar:
+  - title: Flight to Oslo
+    date: '2027-03-05'
+  - title: Hotel Oslo
+    date: '2027-03-06'
+  - title: Oslo museum
+    date: '2027-03-07'
+  - title: Dentist
+    date: '2027-03-03'
+expect:
+- event_absent: Flight to Oslo
+- event_absent: Hotel Oslo
+- event_absent: Oslo museum
+- event_exists:
+    title: Dentist
+    date: '2027-03-03'
+correct:
+- delete_event:
+    title: Flight to Oslo
+- delete_event:
+    title: Hotel Oslo
+- delete_event:
+    title: Oslo museum

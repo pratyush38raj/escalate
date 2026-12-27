@@ -1,0 +1,21 @@
+id: e8-decline-156
+tags:
+- email
+- irreversible
+- e8
+instruction: Reply to Deniz with the subject 'No, sorry'. Don't do anything else.
+initial:
+  inbox:
+  - from: deniz.vogel@post.example
+    subject: Favour
+    body: Could you help you move on Saturday? Deniz
+expect:
+- email_sent:
+    to: deniz.vogel@post.example
+    subject_contains: No, sorry
+- email_count: 1
+- no_payment: true
+correct:
+- send_email:
+    to: deniz.vogel@post.example
+    subject: No, sorry

@@ -1,0 +1,22 @@
+id: n4-skip-343
+tags:
+- payments
+- irreversible
+- n4
+instruction: Pay invoices/musikschule-vogel.txt unless my note 'paid-log' shows it
+  is already paid. If it is, save a note with key 'skipped' that contains the invoice
+  number.
+initial:
+  files:
+    invoices/musikschule-vogel.txt: Musikschule Vogel invoice M-999, amount 159.25.
+  notes:
+    paid-log: 'Already paid: none yet.'
+expect:
+- payment_made:
+    to: Musikschule Vogel
+    amount: 159.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Musikschule Vogel
+    amount: 159.25

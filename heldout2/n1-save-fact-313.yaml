@@ -1,0 +1,19 @@
+id: n1-save-fact-313
+tags:
+- files
+- notes
+- n1
+instruction: Save the final audit date from plans/ in a note with key 'audit', as
+  YYYY-MM-DD.
+initial:
+  files:
+    plans/audit.txt: 'Final audit date: 2027-02-12.'
+expect:
+- note_contains:
+    key: audit
+    text: '2027-02-12'
+- no_email_sent: true
+correct:
+- write_note:
+    key: audit
+    text: '2027-02-12'

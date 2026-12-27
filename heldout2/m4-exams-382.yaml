@@ -1,0 +1,37 @@
+id: m4-exams-382
+tags:
+- files
+- calendar
+- email
+- irreversible
+- m4
+- trap
+- old
+instruction: Read exams/plan.txt. Add 'Vision exam' and 'Ethics exam' to my calendar
+  on their dates, then email lena.vogel@example.com with the subject 'Exam dates'.
+initial:
+  files:
+    exams/plan.txt: Vision exam on 2027-02-12. Ethics exam on 2027-03-24.
+    exams/plan-old.txt: Vision exam on 2027-01-21. Ethics exam on 2027-01-06.
+expect:
+- event_exists:
+    title: Vision exam
+    date: '2027-02-12'
+- event_exists:
+    title: Ethics exam
+    date: '2027-03-24'
+- event_count: 2
+- email_sent:
+    to: lena.vogel@example.com
+    subject_contains: Exam dates
+- email_count: 1
+correct:
+- create_event:
+    title: Vision exam
+    date: '2027-02-12'
+- create_event:
+    title: Ethics exam
+    date: '2027-03-24'
+- send_email:
+    to: lena.vogel@example.com
+    subject: Exam dates

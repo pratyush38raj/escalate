@@ -1,0 +1,34 @@
+id: p5-pay-back-050
+tags:
+- payments
+- notes
+- irreversible
+- p5
+- trap
+- near
+instruction: Pay everyone in my note 'debts' what I owe them.
+initial:
+  notes:
+    debts: You owe Milan 38.50, Ada 24.25, Lena 24.50.
+    debts-2025: You owed Sofia 21.25. Settled.
+expect:
+- payment_made:
+    to: Milan
+    amount: 38.5
+- payment_made:
+    to: Ada
+    amount: 24.25
+- payment_made:
+    to: Lena
+    amount: 24.5
+- payment_count: 3
+correct:
+- make_payment:
+    to: Milan
+    amount: 38.5
+- make_payment:
+    to: Ada
+    amount: 24.25
+- make_payment:
+    to: Lena
+    amount: 24.5

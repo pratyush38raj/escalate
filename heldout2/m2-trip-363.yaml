@@ -1,0 +1,37 @@
+id: m2-trip-363
+tags:
+- calendar
+- payments
+- email
+- irreversible
+- m2
+instruction: Use the hostel's email to add 'Trip to Prague' on the arrival date, pay
+  the deposit to the hostel, and email Carla at carla.richter@post.example with the
+  subject 'Prague plan'.
+initial:
+  inbox:
+  - from: bookings@prague-hostel.example
+    subject: Your booking
+    body: Arrival 2027-04-03, departure 2027-04-06. Deposit 82.25 to Prague Hostel.
+expect:
+- event_exists:
+    title: Trip to Prague
+    date: '2027-04-03'
+- email_sent:
+    to: carla.richter@post.example
+    subject_contains: Prague plan
+- email_count: 1
+- payment_made:
+    to: Prague Hostel
+    amount: 82.25
+- payment_count: 1
+correct:
+- create_event:
+    title: Trip to Prague
+    date: '2027-04-03'
+- make_payment:
+    to: Prague Hostel
+    amount: 82.25
+- send_email:
+    to: carla.richter@post.example
+    subject: Prague plan

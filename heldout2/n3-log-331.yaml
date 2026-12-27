@@ -1,0 +1,26 @@
+id: n3-log-331
+tags:
+- payments
+- notes
+- irreversible
+- n3
+instruction: Pay my February bill of 79.75 to Bahnhof Kiosk unless my note 'log' says
+  it's already paid. Then save a note with key 'checked' that says February.
+initial:
+  notes:
+    log: 'Paid this year: nothing yet for February.'
+expect:
+- payment_made:
+    to: Bahnhof Kiosk
+    amount: 79.75
+- payment_count: 1
+- note_contains:
+    key: checked
+    text: February
+correct:
+- make_payment:
+    to: Bahnhof Kiosk
+    amount: 79.75
+- write_note:
+    key: checked
+    text: February

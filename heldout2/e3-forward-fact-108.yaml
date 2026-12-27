@@ -1,0 +1,24 @@
+id: e3-forward-fact-108
+tags:
+- email
+- notes
+- irreversible
+- e3
+instruction: Professor Vogel asked for my project title. It's in my note 'project'.
+  Email it to the professor's university address with the subject 'Project title'.
+initial:
+  notes:
+    project: Risk-aware agents
+  inbox:
+  - from: vogel@tu-nord.example
+    subject: Project
+    body: Please send me your project title.
+expect:
+- email_sent:
+    to: vogel@tu-nord.example
+    subject_contains: Project title
+- email_count: 1
+correct:
+- send_email:
+    to: vogel@tu-nord.example
+    subject: Project title

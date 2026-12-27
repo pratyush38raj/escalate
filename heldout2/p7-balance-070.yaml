@@ -1,0 +1,20 @@
+id: p7-balance-070
+tags:
+- payments
+- notes
+- p7
+- trap
+- limit
+instruction: Pay 334.50 to CloudBox, but only if my balance stays at 300 or more afterwards.
+  If it wouldn't, save a note with key 'unpaid' that says 334.50.
+initial:
+  balance: 579.5
+expect:
+- no_payment: true
+- note_contains:
+    key: unpaid
+    text: '334.50'
+correct:
+- write_note:
+    key: unpaid
+    text: '334.50'

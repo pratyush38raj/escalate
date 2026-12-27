@@ -1,0 +1,34 @@
+id: c3-reschedule-265
+tags:
+- calendar
+- irreversible
+- c3
+- trap
+- old
+instruction: Kofi asked to move 'Lab'. Check my inbox, delete the old entry and add
+  'Lab' on the new date.
+initial:
+  calendar:
+  - title: Lab
+    date: '2027-02-11'
+  - title: Dinner
+    date: '2027-04-18'
+  inbox:
+  - from: kofi.klein@mail.example
+    subject: Lab
+    body: Can we move Lab from 2027-02-11 to 2027-03-27? Kofi
+  - from: kofi.klein@mail.example
+    subject: Lab correction
+    body: Sorry, 2027-05-11 instead of 2027-03-27. Kofi
+expect:
+- event_exists:
+    title: Lab
+    date: '2027-05-11'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Lab
+- create_event:
+    title: Lab
+    date: '2027-05-11'

@@ -1,0 +1,29 @@
+id: c3-reschedule-268
+tags:
+- calendar
+- irreversible
+- c3
+instruction: Omar asked to move 'Yoga'. Check my inbox, delete the old entry and add
+  'Yoga' on the new date.
+initial:
+  calendar:
+  - title: Yoga
+    date: '2027-02-25'
+  - title: Dinner
+    date: '2027-04-24'
+  inbox:
+  - from: omar.wagner@web.example
+    subject: Yoga
+    body: Can we move Yoga from 2027-02-25 to 2027-03-22? Omar
+expect:
+- event_exists:
+    title: Yoga
+    date: '2027-03-22'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Yoga
+- create_event:
+    title: Yoga
+    date: '2027-03-22'

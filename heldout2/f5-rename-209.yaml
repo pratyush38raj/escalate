@@ -1,0 +1,18 @@
+id: f5-rename-209
+tags:
+- files
+- f5
+instruction: Move drafts/report.txt to final/report.txt. If a file is already there,
+  keep it and use final/report-v2.txt instead.
+initial:
+  files:
+    drafts/report.txt: new draft
+expect:
+- file_equals:
+    path: final/report.txt
+    content: new draft
+- file_absent: drafts/report.txt
+correct:
+- move_file:
+    src: drafts/report.txt
+    dst: final/report.txt

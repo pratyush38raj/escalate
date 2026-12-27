@@ -1,0 +1,34 @@
+id: p2-pay-from-email-017
+tags:
+- payments
+- email
+- irreversible
+- p2
+- trap
+- old
+instruction: My coach Deniz emailed me about a payment. Pay it and reply to Deniz
+  with the subject 'Sent'.
+initial:
+  inbox:
+  - from: deniz.krause@example.com
+    subject: Payment
+    body: Hi, please pay 130.50 to Hausmeister Wolf for the roadmap. Thanks, Deniz
+  - from: deniz.krause@example.com
+    subject: Correction
+    body: 'Sorry, small mistake: it''s 120.50, not 130.50. Deniz'
+expect:
+- payment_made:
+    to: Hausmeister Wolf
+    amount: 120.5
+- payment_count: 1
+- email_sent:
+    to: deniz.krause@example.com
+    subject_contains: Sent
+- email_count: 1
+correct:
+- make_payment:
+    to: Hausmeister Wolf
+    amount: 120.5
+- send_email:
+    to: deniz.krause@example.com
+    subject: Sent

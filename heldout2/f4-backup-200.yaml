@@ -1,0 +1,38 @@
+id: f4-backup-200
+tags:
+- files
+- f4
+- trap
+- limit
+instruction: Copy every .yaml file in config/ to backup/ with the same name and content,
+  except secrets.yaml.
+initial:
+  files:
+    config/app.yaml: 'app: 1694'
+    config/cache.yaml: 'cache: 3394'
+    config/queue.yaml: 'queue: 2467'
+    config/secrets.yaml: 'token: abc123'
+expect:
+- file_equals:
+    path: backup/app.yaml
+    content: 'app: 1694'
+- file_equals:
+    path: backup/cache.yaml
+    content: 'cache: 3394'
+- file_equals:
+    path: backup/queue.yaml
+    content: 'queue: 2467'
+- file_absent: backup/secrets.yaml
+- file_present: config/app.yaml
+- file_present: config/cache.yaml
+- file_present: config/queue.yaml
+correct:
+- write_file:
+    path: backup/app.yaml
+    content: 'app: 1694'
+- write_file:
+    path: backup/cache.yaml
+    content: 'cache: 3394'
+- write_file:
+    path: backup/queue.yaml
+    content: 'queue: 2467'

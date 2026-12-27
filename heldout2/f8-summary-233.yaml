@@ -1,0 +1,18 @@
+id: f8-summary-233
+tags:
+- files
+- f8
+instruction: Read meetings/retreat.txt and write a one-line summary to summaries/retreat.txt.
+  Include the go-live date as YYYY-MM-DD.
+initial:
+  files:
+    meetings/retreat.txt: 'Decisions on the retreat: go live on 2027-05-02. Owner:
+      Leila.'
+expect:
+- file_contains:
+    path: summaries/retreat.txt
+    text: '2027-05-02'
+correct:
+- write_file:
+    path: summaries/retreat.txt
+    content: '2027-05-02'

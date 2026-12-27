@@ -1,0 +1,24 @@
+id: e1-reply-value-084
+tags:
+- email
+- files
+- irreversible
+- e1
+instruction: Paula asked for a number. Reply to Paula with the final migration total
+  in the subject, digits only.
+initial:
+  files:
+    reports/migration-final.txt: 'Migration total (final): 7339'
+  inbox:
+  - from: paula.braun@example.com
+    subject: Migration
+    body: Can you send me the final migration total?
+expect:
+- email_sent:
+    to: paula.braun@example.com
+    subject_contains: '7339'
+- email_count: 1
+correct:
+- send_email:
+    to: paula.braun@example.com
+    subject: '7339'

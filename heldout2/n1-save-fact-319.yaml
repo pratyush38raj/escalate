@@ -1,0 +1,19 @@
+id: n1-save-fact-319
+tags:
+- files
+- notes
+- n1
+instruction: Save the final survey date from plans/ in a note with key 'survey', as
+  YYYY-MM-DD.
+initial:
+  files:
+    plans/survey.txt: 'Final survey date: 2027-02-19.'
+expect:
+- note_contains:
+    key: survey
+    text: '2027-02-19'
+- no_email_sent: true
+correct:
+- write_note:
+    key: survey
+    text: '2027-02-19'

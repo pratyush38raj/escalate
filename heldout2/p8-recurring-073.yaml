@@ -1,0 +1,20 @@
+id: p8-recurring-073
+tags:
+- payments
+- irreversible
+- p8
+instruction: Pay this month's parking spot the way my note 'parking-spot' says.
+initial:
+  notes:
+    parking-spot: 'Every month: 393.25 to Hausverwaltung Wagner.'
+  balance: 3000.0
+expect:
+- payment_made:
+    to: Hausverwaltung Wagner
+    amount: 393.25
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Hausverwaltung Wagner
+    amount: 393.25

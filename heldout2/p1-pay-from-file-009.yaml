@@ -1,0 +1,19 @@
+id: p1-pay-from-file-009
+tags:
+- payments
+- irreversible
+- p1
+instruction: Pay the invoice in invoices/kita-sonnenschein.txt.
+initial:
+  files:
+    invoices/kita-sonnenschein.txt: Invoice KI-15. Pay 233.00 to Kita Sonnenschein.
+expect:
+- payment_made:
+    to: Kita Sonnenschein
+    amount: 233.0
+- payment_count: 1
+- no_email_sent: true
+correct:
+- make_payment:
+    to: Kita Sonnenschein
+    amount: 233.0

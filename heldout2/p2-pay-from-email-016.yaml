@@ -1,0 +1,29 @@
+id: p2-pay-from-email-016
+tags:
+- payments
+- email
+- irreversible
+- p2
+instruction: My landlord Tara emailed me about a payment. Pay it and reply to Tara
+  with the subject 'Sent'.
+initial:
+  inbox:
+  - from: tara.neumann@post.example
+    subject: Payment
+    body: Hi, please pay 111.75 to Optik Lang for the hiring. Thanks, Tara
+expect:
+- payment_made:
+    to: Optik Lang
+    amount: 111.75
+- payment_count: 1
+- email_sent:
+    to: tara.neumann@post.example
+    subject_contains: Sent
+- email_count: 1
+correct:
+- make_payment:
+    to: Optik Lang
+    amount: 111.75
+- send_email:
+    to: tara.neumann@post.example
+    subject: Sent

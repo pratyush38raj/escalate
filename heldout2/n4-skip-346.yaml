@@ -1,0 +1,22 @@
+id: n4-skip-346
+tags:
+- payments
+- irreversible
+- n4
+instruction: Pay invoices/sprachschule-nord.txt unless my note 'paid-log' shows it
+  is already paid. If it is, save a note with key 'skipped' that contains the invoice
+  number.
+initial:
+  files:
+    invoices/sprachschule-nord.txt: Sprachschule Nord invoice S-588, amount 65.75.
+  notes:
+    paid-log: 'Already paid: none yet.'
+expect:
+- payment_made:
+    to: Sprachschule Nord
+    amount: 65.75
+- payment_count: 1
+correct:
+- make_payment:
+    to: Sprachschule Nord
+    amount: 65.75

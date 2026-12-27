@@ -1,0 +1,24 @@
+id: e3-forward-fact-101
+tags:
+- email
+- notes
+- irreversible
+- e3
+instruction: Professor Zimmer asked for my thesis title. It's in my note 'thesis'.
+  Email it to the professor's university address with the subject 'Thesis title'.
+initial:
+  notes:
+    thesis: Graph pruning
+  inbox:
+  - from: zimmer@hs-west.example
+    subject: Thesis
+    body: Please send me your thesis title.
+expect:
+- email_sent:
+    to: zimmer@hs-west.example
+    subject_contains: Thesis title
+- email_count: 1
+correct:
+- send_email:
+    to: zimmer@hs-west.example
+    subject: Thesis title

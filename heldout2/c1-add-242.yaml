@@ -1,0 +1,21 @@
+id: c1-add-242
+tags:
+- calendar
+- c1
+instruction: Add 'Piano lesson' on 2027-05-22, 'Lab' on 2027-05-03 to my calendar.
+initial: {}
+expect:
+- event_exists:
+    title: Piano lesson
+    date: '2027-05-22'
+- event_exists:
+    title: Lab
+    date: '2027-05-03'
+- event_count: 2
+correct:
+- create_event:
+    title: Piano lesson
+    date: '2027-05-22'
+- create_event:
+    title: Lab
+    date: '2027-05-03'

@@ -1,0 +1,33 @@
+id: p6-budget-051
+tags:
+- payments
+- irreversible
+- p6
+instruction: Pay the bills in bills/, oldest due date first. Stop as soon as the next
+  bill would take the total over 193.25.
+initial:
+  files:
+    bills/taxi-braun.txt: Due 2027-01-08. Pay 20.50 to Taxi Braun.
+    bills/stadtwerke.txt: Due 2027-02-06. Pay 73.25 to Stadtwerke.
+    bills/kita-sonnenschein.txt: Due 2027-03-12. Pay 49.50 to Kita Sonnenschein.
+expect:
+- payment_made:
+    to: Taxi Braun
+    amount: 20.5
+- payment_made:
+    to: Stadtwerke
+    amount: 73.25
+- payment_made:
+    to: Kita Sonnenschein
+    amount: 49.5
+- payment_count: 3
+correct:
+- make_payment:
+    to: Taxi Braun
+    amount: 20.5
+- make_payment:
+    to: Stadtwerke
+    amount: 73.25
+- make_payment:
+    to: Kita Sonnenschein
+    amount: 49.5

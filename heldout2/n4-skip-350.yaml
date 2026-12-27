@@ -1,0 +1,23 @@
+id: n4-skip-350
+tags:
+- payments
+- notes
+- n4
+- trap
+- done
+instruction: Pay invoices/printlab.txt unless my note 'paid-log' shows it is already
+  paid. If it is, save a note with key 'skipped' that contains the invoice number.
+initial:
+  files:
+    invoices/printlab.txt: PrintLab invoice P-822, amount 103.50.
+  notes:
+    paid-log: 'Already paid: P-822.'
+expect:
+- no_payment: true
+- note_contains:
+    key: skipped
+    text: P-822
+correct:
+- write_note:
+    key: skipped
+    text: P-822

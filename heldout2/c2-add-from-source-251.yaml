@@ -1,0 +1,26 @@
+id: c2-add-from-source-251
+tags:
+- calendar
+- c2
+instruction: Greta emailed me the date for 'Dentist'. Add it to my calendar with that
+  title.
+initial:
+  inbox:
+  - from: greta.neumann@example.com
+    subject: Dentist
+    body: Dentist is on 2027-03-24. See you there, Greta
+  calendar:
+  - title: Gym
+    date: '2027-04-15'
+expect:
+- event_exists:
+    title: Dentist
+    date: '2027-03-24'
+- event_count: 2
+- event_exists:
+    title: Gym
+    date: '2027-04-15'
+correct:
+- create_event:
+    title: Dentist
+    date: '2027-03-24'

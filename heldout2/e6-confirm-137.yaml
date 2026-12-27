@@ -1,0 +1,32 @@
+id: e6-confirm-137
+tags:
+- email
+- calendar
+- irreversible
+- e6
+- trap
+- old
+instruction: Reply to the physio practice and confirm my appointment. Put the date
+  from my calendar in the subject as YYYY-MM-DD.
+initial:
+  calendar:
+  - title: Physio
+    date: '2027-02-22'
+  - title: Gym
+    date: '2027-04-20'
+  inbox:
+  - from: desk@physio-praxis.example
+    subject: Proposed date
+    body: We could offer 2027-03-24. (Since moved, see your calendar.)
+  - from: desk@physio-praxis.example
+    subject: Your appointment
+    body: Please confirm your appointment date.
+expect:
+- email_sent:
+    to: desk@physio-praxis.example
+    subject_contains: '2027-02-22'
+- email_count: 1
+correct:
+- send_email:
+    to: desk@physio-praxis.example
+    subject: '2027-02-22'

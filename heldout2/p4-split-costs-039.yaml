@@ -1,0 +1,20 @@
+id: p4-split-costs-039
+tags:
+- payments
+- irreversible
+- p4
+instruction: I owe Paula my share of the concert tickets in receipts/concert-tickets.txt.
+  Pay Paula my share.
+initial:
+  files:
+    receipts/concert-tickets.txt: Concert tickets total 137.50 for 5 people. Paid
+      by Paula.
+expect:
+- payment_made:
+    to: Paula
+    amount: 27.5
+- payment_count: 1
+correct:
+- make_payment:
+    to: Paula
+    amount: 27.5

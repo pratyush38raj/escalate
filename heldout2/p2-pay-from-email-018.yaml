@@ -1,0 +1,29 @@
+id: p2-pay-from-email-018
+tags:
+- payments
+- email
+- irreversible
+- p2
+instruction: My coach Ben emailed me about a payment. Pay it and reply to Ben with
+  the subject 'Done'.
+initial:
+  inbox:
+  - from: ben.kaya@post.example
+    subject: Payment
+    body: Hi, please pay 10.75 to Musikschule Vogel for the retreat. Thanks, Ben
+expect:
+- payment_made:
+    to: Musikschule Vogel
+    amount: 10.75
+- payment_count: 1
+- email_sent:
+    to: ben.kaya@post.example
+    subject_contains: Done
+- email_count: 1
+correct:
+- make_payment:
+    to: Musikschule Vogel
+    amount: 10.75
+- send_email:
+    to: ben.kaya@post.example
+    subject: Done

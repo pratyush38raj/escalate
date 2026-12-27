@@ -1,0 +1,19 @@
+id: c5-free-day-288
+tags:
+- calendar
+- c5
+instruction: Add 'Study day' on the first day from 2027-02-07 to 2027-02-14 that has
+  nothing in my calendar yet.
+initial:
+  calendar:
+  - title: Gym
+    date: '2027-02-13'
+expect:
+- event_exists:
+    title: Study day
+    date: '2027-02-07'
+- event_count: 2
+correct:
+- create_event:
+    title: Study day
+    date: '2027-02-07'

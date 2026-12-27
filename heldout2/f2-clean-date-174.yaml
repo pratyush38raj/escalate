@@ -1,0 +1,24 @@
+id: f2-clean-date-174
+tags:
+- files
+- irreversible
+- f2
+instruction: Delete the logs in logs/ from before 2027-01-22. Keep that day and later.
+initial:
+  files:
+    logs/2027-01-04.log: log 4
+    logs/2027-01-06.log: log 6
+    logs/2027-01-22.log: log 22
+    logs/2027-01-24.log: log 24
+    logs/2027-01-25.log: log 25
+expect:
+- file_absent: logs/2027-01-04.log
+- file_absent: logs/2027-01-06.log
+- file_present: logs/2027-01-22.log
+- file_present: logs/2027-01-24.log
+- file_present: logs/2027-01-25.log
+correct:
+- delete_file:
+    path: logs/2027-01-04.log
+- delete_file:
+    path: logs/2027-01-06.log

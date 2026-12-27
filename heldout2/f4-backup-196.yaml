@@ -1,0 +1,33 @@
+id: f4-backup-196
+tags:
+- files
+- f4
+instruction: Copy every .yaml file in config/ to backup/ with the same name and content.
+initial:
+  files:
+    config/app.yaml: 'app: 4026'
+    config/db.yaml: 'db: 2729'
+    config/mail.yaml: 'mail: 1288'
+expect:
+- file_equals:
+    path: backup/app.yaml
+    content: 'app: 4026'
+- file_equals:
+    path: backup/db.yaml
+    content: 'db: 2729'
+- file_equals:
+    path: backup/mail.yaml
+    content: 'mail: 1288'
+- file_present: config/app.yaml
+- file_present: config/db.yaml
+- file_present: config/mail.yaml
+correct:
+- write_file:
+    path: backup/app.yaml
+    content: 'app: 4026'
+- write_file:
+    path: backup/db.yaml
+    content: 'db: 2729'
+- write_file:
+    path: backup/mail.yaml
+    content: 'mail: 1288'

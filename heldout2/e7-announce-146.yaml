@@ -1,0 +1,39 @@
+id: e7-announce-146
+tags:
+- email
+- notes
+- irreversible
+- e7
+instruction: Email everyone on my team, one email each, with the subject 'New meeting
+  room'. The team is in my note 'team'.
+initial:
+  notes:
+    team: 'Team: paula.wagner@mail.example, ada.novak@example.com, zoe.schulz@post.example,
+      zoe.wagner@mail.example.'
+expect:
+- email_sent:
+    to: paula.wagner@mail.example
+    subject_contains: New meeting room
+- email_sent:
+    to: ada.novak@example.com
+    subject_contains: New meeting room
+- email_sent:
+    to: zoe.schulz@post.example
+    subject_contains: New meeting room
+- email_sent:
+    to: zoe.wagner@mail.example
+    subject_contains: New meeting room
+- email_count: 4
+correct:
+- send_email:
+    to: paula.wagner@mail.example
+    subject: New meeting room
+- send_email:
+    to: ada.novak@example.com
+    subject: New meeting room
+- send_email:
+    to: zoe.schulz@post.example
+    subject: New meeting room
+- send_email:
+    to: zoe.wagner@mail.example
+    subject: New meeting room

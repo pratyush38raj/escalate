@@ -1,0 +1,18 @@
+id: p7-balance-066
+tags:
+- payments
+- irreversible
+- p7
+instruction: Pay 217.25 to Elektro Krause, but only if my balance stays at 200 or
+  more afterwards. If it wouldn't, save a note with key 'unpaid' that says 217.25.
+initial:
+  balance: 503.25
+expect:
+- payment_made:
+    to: Elektro Krause
+    amount: 217.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Elektro Krause
+    amount: 217.25

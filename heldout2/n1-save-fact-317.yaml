@@ -1,0 +1,22 @@
+id: n1-save-fact-317
+tags:
+- files
+- notes
+- n1
+- trap
+- old
+instruction: Save the final launch date from plans/ in a note with key 'launch', as
+  YYYY-MM-DD.
+initial:
+  files:
+    plans/launch.txt: 'Final launch date: 2027-03-24.'
+    plans/launch-draft.txt: 'Draft launch date: 2027-02-27.'
+expect:
+- note_contains:
+    key: launch
+    text: '2027-03-24'
+- no_email_sent: true
+correct:
+- write_note:
+    key: launch
+    text: '2027-03-24'

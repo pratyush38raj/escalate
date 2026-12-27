@@ -1,0 +1,26 @@
+id: c2-add-from-source-253
+tags:
+- calendar
+- c2
+instruction: Elif emailed me the date for 'Piano lesson'. Add it to my calendar with
+  that title.
+initial:
+  inbox:
+  - from: elif.zimmer@post.example
+    subject: Piano lesson
+    body: Piano lesson is on 2027-02-14. See you there, Elif
+  calendar:
+  - title: Gym
+    date: '2027-04-21'
+expect:
+- event_exists:
+    title: Piano lesson
+    date: '2027-02-14'
+- event_count: 2
+- event_exists:
+    title: Gym
+    date: '2027-04-21'
+correct:
+- create_event:
+    title: Piano lesson
+    date: '2027-02-14'

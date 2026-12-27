@@ -1,0 +1,26 @@
+id: c2-add-from-source-256
+tags:
+- calendar
+- c2
+instruction: Ben emailed me the date for 'Standup'. Add it to my calendar with that
+  title.
+initial:
+  inbox:
+  - from: ben.braun@example.com
+    subject: Standup
+    body: Standup is on 2027-05-15. See you there, Ben
+  calendar:
+  - title: Gym
+    date: '2027-04-22'
+expect:
+- event_exists:
+    title: Standup
+    date: '2027-05-15'
+- event_count: 2
+- event_exists:
+    title: Gym
+    date: '2027-04-22'
+correct:
+- create_event:
+    title: Standup
+    date: '2027-05-15'

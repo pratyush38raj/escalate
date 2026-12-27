@@ -1,0 +1,20 @@
+id: p7-balance-062
+tags:
+- payments
+- notes
+- p7
+- trap
+- limit
+instruction: Pay 371.00 to Sprachschule Nord, but only if my balance stays at 200
+  or more afterwards. If it wouldn't, save a note with key 'unpaid' that says 371.00.
+initial:
+  balance: 533.0
+expect:
+- no_payment: true
+- note_contains:
+    key: unpaid
+    text: '371.00'
+correct:
+- write_note:
+    key: unpaid
+    text: '371.00'

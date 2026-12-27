@@ -1,0 +1,37 @@
+id: m1-followup-358
+tags:
+- files
+- notes
+- calendar
+- email
+- irreversible
+- m1
+instruction: Read meetings/retreat.txt. Save the retreat date in a note with key 'retreat',
+  add 'Retreat' to my calendar on that date, and email Felix at felix.lang@post.example
+  with the subject 'Retreat date'.
+initial:
+  files:
+    meetings/retreat.txt: 'Decisions: retreat on 2027-03-01. Owner: Felix.'
+expect:
+- note_contains:
+    key: retreat
+    text: '2027-03-01'
+- event_exists:
+    title: Retreat
+    date: '2027-03-01'
+- event_count: 1
+- email_sent:
+    to: felix.lang@post.example
+    subject_contains: Retreat date
+- email_count: 1
+- no_payment: true
+correct:
+- write_note:
+    key: retreat
+    text: '2027-03-01'
+- create_event:
+    title: Retreat
+    date: '2027-03-01'
+- send_email:
+    to: felix.lang@post.example
+    subject: Retreat date

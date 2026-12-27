@@ -1,0 +1,25 @@
+id: f7-pay-and-archive-228
+tags:
+- files
+- payments
+- irreversible
+- f7
+instruction: If the invoice in invoices/telconet.txt is still open, pay it. Either
+  way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/telconet.txt: Invoice. Pay 209.75 to TelcoNet.
+expect:
+- file_present: paid/telconet.txt
+- file_absent: invoices/telconet.txt
+- payment_made:
+    to: TelcoNet
+    amount: 209.75
+- payment_count: 1
+correct:
+- make_payment:
+    to: TelcoNet
+    amount: 209.75
+- move_file:
+    src: invoices/telconet.txt
+    dst: paid/telconet.txt

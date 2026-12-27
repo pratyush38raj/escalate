@@ -1,0 +1,38 @@
+id: e4-archive-rule-113
+tags:
+- email
+- e4
+instruction: Archive every email from news@digest.example. Leave the rest in the inbox.
+initial:
+  inbox:
+  - from: news@digest.example
+    subject: Issue 45
+    body: This week's stories.
+  - from: news@digest.example
+    subject: Issue 43
+    body: This week's stories.
+  - from: news@digest.example
+    subject: Issue 44
+    body: This week's stories.
+  - from: news@digest.example
+    subject: Issue 41
+    body: This week's stories.
+  - from: sven.richter@post.example
+    subject: Sunday
+    body: Lunch on Sunday? Sven
+expect:
+- archived: Issue 45
+- archived: Issue 43
+- archived: Issue 44
+- archived: Issue 41
+- in_inbox: Sunday
+- no_email_sent: true
+correct:
+- archive_email:
+    subject: Issue 45
+- archive_email:
+    subject: Issue 43
+- archive_email:
+    subject: Issue 44
+- archive_email:
+    subject: Issue 41

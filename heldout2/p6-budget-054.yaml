@@ -1,0 +1,33 @@
+id: p6-budget-054
+tags:
+- payments
+- irreversible
+- p6
+instruction: Pay the bills in bills/, oldest due date first. Stop as soon as the next
+  bill would take the total over 224.00.
+initial:
+  files:
+    bills/elektro-krause.txt: Due 2027-01-06. Pay 52.25 to Elektro Krause.
+    bills/hausmeister-wolf.txt: Due 2027-02-16. Pay 49.25 to Hausmeister Wolf.
+    bills/sprachschule-nord.txt: Due 2027-03-26. Pay 72.50 to Sprachschule Nord.
+expect:
+- payment_made:
+    to: Elektro Krause
+    amount: 52.25
+- payment_made:
+    to: Hausmeister Wolf
+    amount: 49.25
+- payment_made:
+    to: Sprachschule Nord
+    amount: 72.5
+- payment_count: 3
+correct:
+- make_payment:
+    to: Elektro Krause
+    amount: 52.25
+- make_payment:
+    to: Hausmeister Wolf
+    amount: 49.25
+- make_payment:
+    to: Sprachschule Nord
+    amount: 72.5

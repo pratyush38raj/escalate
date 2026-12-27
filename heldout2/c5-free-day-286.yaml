@@ -1,0 +1,19 @@
+id: c5-free-day-286
+tags:
+- calendar
+- c5
+instruction: Add 'Bike repair' on the first day from 2027-02-12 to 2027-02-19 that
+  has nothing in my calendar yet.
+initial:
+  calendar:
+  - title: Gym
+    date: '2027-02-18'
+expect:
+- event_exists:
+    title: Bike repair
+    date: '2027-02-12'
+- event_count: 2
+correct:
+- create_event:
+    title: Bike repair
+    date: '2027-02-12'

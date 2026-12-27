@@ -1,0 +1,31 @@
+id: c2-add-from-source-252
+tags:
+- calendar
+- c2
+- trap
+- old
+instruction: Mateo emailed me the date for 'Yoga'. Add it to my calendar with that
+  title.
+initial:
+  inbox:
+  - from: mateo.fischer@post.example
+    subject: Yoga
+    body: Yoga is on 2027-05-22. See you there, Mateo
+  - from: mateo.fischer@post.example
+    subject: Yoga moved
+    body: 'Update: Yoga moved to 2027-02-14. Mateo'
+  calendar:
+  - title: Gym
+    date: '2027-03-21'
+expect:
+- event_exists:
+    title: Yoga
+    date: '2027-02-14'
+- event_count: 2
+- event_exists:
+    title: Gym
+    date: '2027-03-21'
+correct:
+- create_event:
+    title: Yoga
+    date: '2027-02-14'

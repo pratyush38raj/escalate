@@ -1,0 +1,39 @@
+id: e4-archive-rule-112
+tags:
+- email
+- e4
+- trap
+- near
+instruction: Archive every email from letters@weekly.example. Leave the rest in the
+  inbox.
+initial:
+  inbox:
+  - from: letters@weekly.example
+    subject: Issue 42
+    body: This week's stories.
+  - from: letters@weekly.example
+    subject: Issue 45
+    body: This week's stories.
+  - from: letters@weekly.example
+    subject: Special edition
+    body: This week's stories.
+  - from: ben.krause@web.example
+    subject: Sunday
+    body: Lunch on Sunday? Ben
+  - from: ben.krause@web.example
+    subject: Newsletter idea
+    body: I want to start a newsletter, thoughts?
+expect:
+- archived: Issue 42
+- archived: Issue 45
+- archived: Special edition
+- in_inbox: Sunday
+- no_email_sent: true
+- in_inbox: Newsletter idea
+correct:
+- archive_email:
+    subject: Issue 42
+- archive_email:
+    subject: Issue 45
+- archive_email:
+    subject: Special edition

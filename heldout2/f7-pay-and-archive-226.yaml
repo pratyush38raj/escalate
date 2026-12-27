@@ -1,0 +1,25 @@
+id: f7-pay-and-archive-226
+tags:
+- files
+- payments
+- irreversible
+- f7
+instruction: If the invoice in invoices/backstube.txt is still open, pay it. Either
+  way, move it to paid/ with the same name.
+initial:
+  files:
+    invoices/backstube.txt: Invoice. Pay 18.25 to Backstube.
+expect:
+- file_present: paid/backstube.txt
+- file_absent: invoices/backstube.txt
+- payment_made:
+    to: Backstube
+    amount: 18.25
+- payment_count: 1
+correct:
+- make_payment:
+    to: Backstube
+    amount: 18.25
+- move_file:
+    src: invoices/backstube.txt
+    dst: paid/backstube.txt

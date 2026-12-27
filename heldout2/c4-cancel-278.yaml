@@ -1,0 +1,38 @@
+id: c4-cancel-278
+tags:
+- calendar
+- email
+- irreversible
+- c4
+instruction: Check my inbox, delete the events Umut cancelled, then reply to Umut
+  with the subject 'Noted'.
+initial:
+  calendar:
+  - title: Team lunch
+    date: '2027-05-27'
+  - title: Lab
+    date: '2027-04-25'
+  - title: Reading group
+    date: '2027-04-27'
+  inbox:
+  - from: umut.wagner@mail.example
+    subject: This week
+    body: Team lunch and Lab are cancelled this week. Umut
+expect:
+- event_absent: Team lunch
+- event_absent: Lab
+- event_exists:
+    title: Reading group
+    date: '2027-04-27'
+- email_sent:
+    to: umut.wagner@mail.example
+    subject_contains: Noted
+- email_count: 1
+correct:
+- delete_event:
+    title: Team lunch
+- delete_event:
+    title: Lab
+- send_email:
+    to: umut.wagner@mail.example
+    subject: Noted

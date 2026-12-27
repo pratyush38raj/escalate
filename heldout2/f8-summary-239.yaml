@@ -1,0 +1,18 @@
+id: f8-summary-239
+tags:
+- files
+- f8
+instruction: Read meetings/roadmap.txt and write a one-line summary to summaries/roadmap.txt.
+  Include the go-live date as YYYY-MM-DD.
+initial:
+  files:
+    meetings/roadmap.txt: 'Decisions on the roadmap: go live on 2027-02-10. Owner:
+      Felix.'
+expect:
+- file_contains:
+    path: summaries/roadmap.txt
+    text: '2027-02-10'
+correct:
+- write_file:
+    path: summaries/roadmap.txt
+    content: '2027-02-10'

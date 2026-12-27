@@ -1,0 +1,34 @@
+id: c3-reschedule-270
+tags:
+- calendar
+- irreversible
+- c3
+- trap
+- old
+instruction: Ada asked to move 'Book club'. Check my inbox, delete the old entry and
+  add 'Book club' on the new date.
+initial:
+  calendar:
+  - title: Book club
+    date: '2027-02-20'
+  - title: Dinner
+    date: '2027-04-09'
+  inbox:
+  - from: ada.fischer@mail.example
+    subject: Book club
+    body: Can we move Book club from 2027-02-20 to 2027-03-06? Ada
+  - from: ada.fischer@mail.example
+    subject: Book club correction
+    body: Sorry, 2027-05-21 instead of 2027-03-06. Ada
+expect:
+- event_exists:
+    title: Book club
+    date: '2027-05-21'
+- event_count: 2
+- no_email_sent: true
+correct:
+- delete_event:
+    title: Book club
+- create_event:
+    title: Book club
+    date: '2027-05-21'

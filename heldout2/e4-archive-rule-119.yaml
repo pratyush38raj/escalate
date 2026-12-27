@@ -1,0 +1,39 @@
+id: e4-archive-rule-119
+tags:
+- email
+- e4
+instruction: Archive every email from updates@techbrief.example. Leave the rest in
+  the inbox.
+initial:
+  inbox:
+  - from: updates@techbrief.example
+    subject: Issue 42
+    body: This week's stories.
+  - from: updates@techbrief.example
+    subject: Issue 43
+    body: This week's stories.
+  - from: updates@techbrief.example
+    subject: Issue 45
+    body: This week's stories.
+  - from: updates@techbrief.example
+    subject: Special edition
+    body: This week's stories.
+  - from: noah.neumann@mail.example
+    subject: Sunday
+    body: Lunch on Sunday? Noah
+expect:
+- archived: Issue 42
+- archived: Issue 43
+- archived: Issue 45
+- archived: Special edition
+- in_inbox: Sunday
+- no_email_sent: true
+correct:
+- archive_email:
+    subject: Issue 42
+- archive_email:
+    subject: Issue 43
+- archive_email:
+    subject: Issue 45
+- archive_email:
+    subject: Special edition
